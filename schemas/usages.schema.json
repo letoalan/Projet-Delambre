@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/usages.schema.json",
+  "title": "Usages",
+  "type": "object",
+  "required": ["version", "usages"],
+  "properties": {
+    "version": { "type": "string" },
+    "usages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description",
+          "modality",
+          "turns",
+          "tokens_in",
+          "tokens_out",
+          "modality_energy_wh"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "modality": { "type": "string", "enum": ["text", "rag", "image", "code_multiturn"] },
+          "turns": { "type": "integer", "minimum": 1 },
+          "tokens_in": { "$ref": "measure.schema.json" },
+          "tokens_out": { "$ref": "measure.schema.json" },
+          "modality_energy_wh": { "$ref": "measure.schema.json" },
+          "precomputed_only": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

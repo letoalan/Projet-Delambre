@@ -1,0 +1,28 @@
+{
+  "zone_id": "ashburn",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "1er pôle mondial (« Data Center Alley »)",
+    "estimated_market_share": "~12 à 15 % de la capacité cloud mondiale (ordre de grandeur)",
+    "connectivity_role": "Nœud transatlantique historique (MAE-East) reliant l'Amérique du Nord à l'Europe.",
+    "geopolitics_note": "Concentration majeure des hyperscalers américains (AWS us-east-1, Azure, GCP)."
+  },
+  "documents": [
+    {
+      "id": "doc:ashburn:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Ashburn / N. Virginia dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

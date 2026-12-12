@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "src:mlenergy-2025",
+      "name": "ML.ENERGY Benchmark — LLM Inference Energy",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://ml.energy/leaderboard/"
+    },
+    {
+      "id": "src:ecologits-2025",
+      "name": "EcoLogits Methodology (GenAI Impact)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-SA-4.0",
+      "max_age_days": 365,
+      "url": "https://ecologits.ai/latest/methodology/"
+    },
+    {
+      "id": "src:reasoning-2025",
+      "name": "Études publiques 2025 sur l'énergie par requête (DeepSeek-R1, GPT-4o, Qwen 2.5)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2505.09598"
+    },
+    {
+      "id": "src:ember-grid-2025",
+      "name": "Ember Yearly Electricity Data — Intensités carbone location-based",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://ember-energy.org/data/yearly-electricity-data/"
+    },
+    {
+      "id": "src:wue-literature-2025",
+      "name": "Rapports environnementaux opérateurs cloud & littérature WUE / EWIF",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2304.03271"
+    },
+    {
+      "id": "src:wri-aqueduct-4",
+      "name": "WRI Aqueduct 4.0 Water Risk Atlas",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 730,
+      "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+    },
+    {
+      "id": "src:era5-1991-2020",
+      "name": "Copernicus Climate Change Service — ERA5 normales 1991–2020",
+      "retrieved": "2026-12-12",
+      "license": "Copernicus License",
+      "max_age_days": 1095,
+      "url": "https://cds.climate.copernicus.eu/"
+    },
+    {
+      "id": "src:alibaba-cloud-docs",
+      "name": "Alibaba Cloud Model Studio — Régions et étendues de service déclarées",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 180,
+      "url": "https://www.alibabacloud.com/help/en/model-studio/"
+    },
+    {
+      "id": "src:deepseek-privacy",
+      "name": "DeepSeek — Politique de confidentialité et conditions d'API",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 180,
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+    },
+    {
+      "id": "src:e3-registries",
+      "name": "Registres officiels d'urbanisme, enquêtes publiques et portails d'État (liens sortants)",
+      "retrieved": "2026-12-12",
+      "license": "Documents publics (liens sortants)",
+      "max_age_days": 365,
+      "url": "https://www.georisques.gouv.fr/"
+    },
+    {
+      "id": "src:google-gemini-2025",
+      "name": "Google — Measuring the environmental impact of delivering AI at Google Scale (août 2025)",
+      "retrieved": "2026-12-12",
+      "license": "Publication scientifique ouverte",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2508.15734"
+    },
+    {
+      "id": "src:openai-disclosure-2026",
+      "name": "OpenAI — Déclarations officielles énergie par requête (0,33–0,34 Wh médian / 2,9 Wh moyen) et gammes Sol/Terra/Luna 2026",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 365,
+      "url": "https://openai.com/"
+    },
+    {
+      "id": "src:frontier-2026",
+      "name": "Benchmarks indépendants & fiches techniques 2025–2026 (How Hungry is AI?, Artificial Analysis, Anthropic Mythos/Fable, xAI Grok 4, Meta Llama 4, Mistral Large 4)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0 / Documentation publique",
+      "max_age_days": 365,
+      "url": "https://artificialanalysis.ai/"
+    },
+    {
+      "id": "src:cn-frontier-2026",
+      "name": "Fiches techniques & benchmarks 2026 des modèles frontières chinois (DeepSeek V3/V4/R1, Qwen 3 MoE, Kimi K2 1T, GLM-5 744B)",
+      "retrieved": "2026-12-12",
+      "license": "Apache-2.0 / MIT / Documentation publique",
+      "max_age_days": 365,
+      "url": "https://qwenlm.github.io/"
+    },
+    {
+      "id": "src:wikimedia-commons",
+      "name": "Wikimedia Commons — Photographies libres d'infrastructures de centres de données",
+      "retrieved": "2026-12-12",
+      "license": "CC BY-SA 4.0 / CC BY",
+      "max_age_days": 1095,
+      "url": "https://commons.wikimedia.org/"
+    }
+  ]
+}

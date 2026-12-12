@@ -1,0 +1,358 @@
+{
+  "version": "0.1.0",
+  "built_at": "2026-12-12T23:09:01+00:00",
+  "files": {
+    "usages.json": {
+      "sha256": "283fdcd1febb059dc54249ef09b3f4c4f2bb34b4c88eb8fa2d1d97835c32d6cc",
+      "bytes": 11498
+    },
+    "models.json": {
+      "sha256": "47153dae8f6028b753727a306d3d93c5c74404f12fff728e71922c24471467b5",
+      "bytes": 40342
+    },
+    "zones.json": {
+      "sha256": "d3780a1afe0ce388cc270a0a1e7169128359568c98be207d8a39c8192fd7112d",
+      "bytes": 11454
+    },
+    "grid.json": {
+      "sha256": "9bd0326faaf26e8cccab52b9e7a342c1e891c57f539ed390fdda3986acefdb9a",
+      "bytes": 7788
+    },
+    "water.json": {
+      "sha256": "258e3f461c60d2016cb832c0f699174e2572d34dbe35cae5043134c054564d38",
+      "bytes": 13644
+    },
+    "evidence_rules.json": {
+      "sha256": "b308ac95eafc8494a0f6ecd626641c3e617bfcc690307ee797384060968016b1",
+      "bytes": 2644
+    },
+    "scenarios/cn-scenarios.json": {
+      "sha256": "b6b12354e6133c1aadffa58cd3560cae4fb738d10ea326ce67ada3651a0729da",
+      "bytes": 66939
+    },
+    "context/ashburn.json": {
+      "sha256": "e0d5c739b0034bcb1b73776b086a74a37f7f517ef571204c32566cf8b6720c72",
+      "bytes": 5356
+    },
+    "context/dallas.json": {
+      "sha256": "0465ba48e1a81ce15c1ec2c11d7263ef4c7958b07e7d1821a4fd19587c22166a",
+      "bytes": 5146
+    },
+    "context/dublin.json": {
+      "sha256": "d3790d6ef7ccc2e21c15cdf6ae6ee3725ffe3b6c7e2cdfd033bafed9b97cd49f",
+      "bytes": 2737
+    },
+    "context/londres.json": {
+      "sha256": "58fad0471eed58ad2efa8dc2920a72746bfa4901582e842650d089b134c3113b",
+      "bytes": 5215
+    },
+    "context/marseille.json": {
+      "sha256": "d229a3a977887842b4126139d5255e68f819ed1769ba3a7d8e32c6707bd9583d",
+      "bytes": 5368
+    },
+    "context/gironde.json": {
+      "sha256": "231a3d86a140f0641808e96a6f58e1de1801b4003dd98263fd772e593fad1c5b",
+      "bytes": 2733
+    },
+    "context/mumbai.json": {
+      "sha256": "a4d322e5c06e2fa65ae44336a52b85a67485e95295451b264732b915e3ab6c46",
+      "bytes": 2714
+    },
+    "context/singapour.json": {
+      "sha256": "b7a2e6e6683384fe480167bbe78cec0c6ee3db94bb0dcf00ddb88a0272aaf6e1",
+      "bytes": 2777
+    },
+    "context/sydney.json": {
+      "sha256": "cc5bc080990bd87973f1a26e47a8d4154459e810cbc81acd344af30ce852d157",
+      "bytes": 2688
+    },
+    "context/chine_nord.json": {
+      "sha256": "737cef47b3662689079efba7069f7b082f833855e3027c6a4c8454dc0cd7dffc",
+      "bytes": 2669
+    },
+    "docs/ashburn/E0.json": {
+      "sha256": "a872e818d6aae6675cab4ae9f6514a98594f4ac1cb8c14d8513daccefa2d9f48",
+      "bytes": 1153
+    },
+    "docs/ashburn/E1.json": {
+      "sha256": "815e59498b35266c59a594a3a18bff8d13abb5976fdd275755022a23f48a7485",
+      "bytes": 1179
+    },
+    "docs/ashburn/E2.json": {
+      "sha256": "2039230cf09217ba287aeeae93750650519d4f8780d5b8cf43e39fe5799325d5",
+      "bytes": 1119
+    },
+    "docs/ashburn/E3.json": {
+      "sha256": "ed45e341a085e8ba9cf8f01820b2be6c530da20d2c104167a3c7b3a0985f46fe",
+      "bytes": 1151
+    },
+    "docs/dallas/E0.json": {
+      "sha256": "afb145e9c1f52c4787706c658520371c0f7bbaf439b86432885bcd690110420d",
+      "bytes": 1111
+    },
+    "docs/dallas/E1.json": {
+      "sha256": "e6acf2fafd4800aa74915b42e4027b9edc949449a2252a935a223a57531eb7d2",
+      "bytes": 1156
+    },
+    "docs/dallas/E2.json": {
+      "sha256": "153091290373401585de57b1f1afa46046c7f0d9a09928cb16ebb6be1737c7d5",
+      "bytes": 1151
+    },
+    "docs/dallas/E3.json": {
+      "sha256": "6856c6d973460a7b9d56efd4ce899c518aaccb5e4da75d170e190fc99d2628e4",
+      "bytes": 341
+    },
+    "docs/dublin/E0.json": {
+      "sha256": "c0dfda91aca90e8bcdfeaa4975994db748d2dc70a5597154672f1c315cf50a13",
+      "bytes": 1094
+    },
+    "docs/dublin/E1.json": {
+      "sha256": "afbb7829c6b4e729d99410ab6dc0aa02de85d8ca93993c017133b3fecb3a376b",
+      "bytes": 1103
+    },
+    "docs/dublin/E2.json": {
+      "sha256": "1c386d4fbc48a25e1744b0cb7049ac075bcf5699192a1c1622214f7b6b11e863",
+      "bytes": 1089
+    },
+    "docs/dublin/E3.json": {
+      "sha256": "6f3cfbcf593d333b84200199b8043734be788ca14979360d48573138e93691e6",
+      "bytes": 1135
+    },
+    "docs/londres/E0.json": {
+      "sha256": "2290869d381cf774246e5ca919eeed56a9ea2b560385dc273b352db2b524c7e2",
+      "bytes": 1102
+    },
+    "docs/londres/E1.json": {
+      "sha256": "3c6908023c24fefe46c084a6d537d293aab19d57da8ee2b824432e8ff2d5c94d",
+      "bytes": 1155
+    },
+    "docs/londres/E2.json": {
+      "sha256": "3ce2fda0a283321636f582078ea7f75bded97292a4a3ab00fa65662ea8c68a85",
+      "bytes": 1110
+    },
+    "docs/londres/E3.json": {
+      "sha256": "78662812890171ca721f1e68123df3c89c8955343093b00f51e5a1f37662c870",
+      "bytes": 1119
+    },
+    "docs/marseille/E0.json": {
+      "sha256": "cd83d78e7bb9b2240777d7b71ac00321a30ccf1148beb716b3e709569ca99899",
+      "bytes": 1157
+    },
+    "docs/marseille/E1.json": {
+      "sha256": "dd6ac9e1db35080ba636d875d4acce16128b8b371ef6aa0cfdaed3795b911c0a",
+      "bytes": 1134
+    },
+    "docs/marseille/E2.json": {
+      "sha256": "dfc8e8ac49c43c520c60611d23928a0656d46b63b69657a00d78e3423c851e1e",
+      "bytes": 1159
+    },
+    "docs/marseille/E3.json": {
+      "sha256": "270f139f960e53399aa63e2e0a01f1e83f4f76d93889a3995f9b29a4124b5d9d",
+      "bytes": 1192
+    },
+    "docs/gironde/E0.json": {
+      "sha256": "4c14c241fa5b2ca7a04bf3349d3b432644525ba11ef869019d02f1593eba54bd",
+      "bytes": 1156
+    },
+    "docs/gironde/E1.json": {
+      "sha256": "2d274f149fd3ddceb85f58b291dbe4fb91504b128ef298135d77aa390d21e4c1",
+      "bytes": 1148
+    },
+    "docs/gironde/E2.json": {
+      "sha256": "327cb97d248b7e9afdc9feacc4cd92b195d2d610064ef4ae4e3c60343d007086",
+      "bytes": 1187
+    },
+    "docs/gironde/E3.json": {
+      "sha256": "9608dde415d6ef443ffeb1ff4f84a5b41211896ea3387b340892b6cea89fc3d7",
+      "bytes": 1204
+    },
+    "docs/mumbai/E0.json": {
+      "sha256": "fe5035df2532abd1c3cb9e0a2fbb78a8a3020608786cc18fd024efe9b488065a",
+      "bytes": 1104
+    },
+    "docs/mumbai/E1.json": {
+      "sha256": "d3598bd4083d51b079104b909ea5c1c7fb1f8bffc4b10be9b39c462fe469a962",
+      "bytes": 1179
+    },
+    "docs/mumbai/E2.json": {
+      "sha256": "34a1728f7f61a78b57806df26da6569d6e185443ad2caff25efe619f9785d865",
+      "bytes": 1093
+    },
+    "docs/mumbai/E3.json": {
+      "sha256": "d23b750fd91a27bc99d38aec3ead9633296bf8e8eda3d01efd7fbfd331b31ac1",
+      "bytes": 1195
+    },
+    "docs/singapour/E0.json": {
+      "sha256": "210f6c7988ad3703cdc44d8b925a8be073f702e92f7f22e07bf7e454abf83fe3",
+      "bytes": 1100
+    },
+    "docs/singapour/E1.json": {
+      "sha256": "353b0fd8a0ad41991603eba762a13f8cee0a8281d2602fa3cc4fc42a6b12b923",
+      "bytes": 1081
+    },
+    "docs/singapour/E2.json": {
+      "sha256": "30d9ac21122178bd79d1a0859cee70bc7a34605c2c94a5428439748036fb6860",
+      "bytes": 1133
+    },
+    "docs/singapour/E3.json": {
+      "sha256": "eb30dbd59e38b8337b23614478e03ce22d3d61c187aacf27c226c725a05c8b03",
+      "bytes": 354
+    },
+    "docs/sydney/E0.json": {
+      "sha256": "11085254b2ace294309b54f7f8ce87423587440a10f2c8df9f73b2bcc41b5bb1",
+      "bytes": 1124
+    },
+    "docs/sydney/E1.json": {
+      "sha256": "ecfe7b422d30799a2715688617e32fcfb725a3381f3469051f950f997f4b3607",
+      "bytes": 1151
+    },
+    "docs/sydney/E2.json": {
+      "sha256": "d2187b110d5ba80123521dd832ec5e2cf6f9d5515318b824bbaf882780c04434",
+      "bytes": 1068
+    },
+    "docs/sydney/E3.json": {
+      "sha256": "46d368c95eec2f23fa4b706a6a18b5133478acb43bfed315ce9242d8cb9f7b5b",
+      "bytes": 1188
+    },
+    "docs/chine_nord/E0.json": {
+      "sha256": "a8a40af9e717e82a55a56a00c6bbfab19ae39fabd3d47dae8751db4241f075cb",
+      "bytes": 1162
+    },
+    "docs/chine_nord/E1.json": {
+      "sha256": "50a323d3021d77dbc78bb15c2d761fc004a3d96e63a3a467412f4eadbb7517bc",
+      "bytes": 1209
+    },
+    "docs/chine_nord/E2.json": {
+      "sha256": "0920bee3658ee1fda5709222d081da6b5aac6b6612662e1f5fbd218a09011d76",
+      "bytes": 1209
+    },
+    "docs/chine_nord/E3.json": {
+      "sha256": "137c936d32e517f464560149337c782a10b00c52db13705e828622b976a47919",
+      "bytes": 326
+    }
+  },
+  "sources": [
+    {
+      "id": "src:mlenergy-2025",
+      "name": "ML.ENERGY Benchmark — LLM Inference Energy",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://ml.energy/leaderboard/"
+    },
+    {
+      "id": "src:ecologits-2025",
+      "name": "EcoLogits Methodology (GenAI Impact)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-SA-4.0",
+      "max_age_days": 365,
+      "url": "https://ecologits.ai/latest/methodology/"
+    },
+    {
+      "id": "src:reasoning-2025",
+      "name": "Études publiques 2025 sur l'énergie par requête (DeepSeek-R1, GPT-4o, Qwen 2.5)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2505.09598"
+    },
+    {
+      "id": "src:ember-grid-2025",
+      "name": "Ember Yearly Electricity Data — Intensités carbone location-based",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://ember-energy.org/data/yearly-electricity-data/"
+    },
+    {
+      "id": "src:wue-literature-2025",
+      "name": "Rapports environnementaux opérateurs cloud & littérature WUE / EWIF",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2304.03271"
+    },
+    {
+      "id": "src:wri-aqueduct-4",
+      "name": "WRI Aqueduct 4.0 Water Risk Atlas",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0",
+      "max_age_days": 730,
+      "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+    },
+    {
+      "id": "src:era5-1991-2020",
+      "name": "Copernicus Climate Change Service — ERA5 normales 1991–2020",
+      "retrieved": "2026-12-12",
+      "license": "Copernicus License",
+      "max_age_days": 1095,
+      "url": "https://cds.climate.copernicus.eu/"
+    },
+    {
+      "id": "src:alibaba-cloud-docs",
+      "name": "Alibaba Cloud Model Studio — Régions et étendues de service déclarées",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 180,
+      "url": "https://www.alibabacloud.com/help/en/model-studio/"
+    },
+    {
+      "id": "src:deepseek-privacy",
+      "name": "DeepSeek — Politique de confidentialité et conditions d'API",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 180,
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+    },
+    {
+      "id": "src:e3-registries",
+      "name": "Registres officiels d'urbanisme, enquêtes publiques et portails d'État (liens sortants)",
+      "retrieved": "2026-12-12",
+      "license": "Documents publics (liens sortants)",
+      "max_age_days": 365,
+      "url": "https://www.georisques.gouv.fr/"
+    },
+    {
+      "id": "src:google-gemini-2025",
+      "name": "Google — Measuring the environmental impact of delivering AI at Google Scale (août 2025)",
+      "retrieved": "2026-12-12",
+      "license": "Publication scientifique ouverte",
+      "max_age_days": 365,
+      "url": "https://arxiv.org/abs/2508.15734"
+    },
+    {
+      "id": "src:openai-disclosure-2026",
+      "name": "OpenAI — Déclarations officielles énergie par requête (0,33–0,34 Wh médian / 2,9 Wh moyen) et gammes Sol/Terra/Luna 2026",
+      "retrieved": "2026-12-12",
+      "license": "Documentation publique",
+      "max_age_days": 365,
+      "url": "https://openai.com/"
+    },
+    {
+      "id": "src:frontier-2026",
+      "name": "Benchmarks indépendants & fiches techniques 2025–2026 (How Hungry is AI?, Artificial Analysis, Anthropic Mythos/Fable, xAI Grok 4, Meta Llama 4, Mistral Large 4)",
+      "retrieved": "2026-12-12",
+      "license": "CC-BY-4.0 / Documentation publique",
+      "max_age_days": 365,
+      "url": "https://artificialanalysis.ai/"
+    },
+    {
+      "id": "src:cn-frontier-2026",
+      "name": "Fiches techniques & benchmarks 2026 des modèles frontières chinois (DeepSeek V3/V4/R1, Qwen 3 MoE, Kimi K2 1T, GLM-5 744B)",
+      "retrieved": "2026-12-12",
+      "license": "Apache-2.0 / MIT / Documentation publique",
+      "max_age_days": 365,
+      "url": "https://qwenlm.github.io/"
+    },
+    {
+      "id": "src:wikimedia-commons",
+      "name": "Wikimedia Commons — Photographies libres d'infrastructures de centres de données",
+      "retrieved": "2026-12-12",
+      "license": "CC BY-SA 4.0 / CC BY",
+      "max_age_days": 1095,
+      "url": "https://commons.wikimedia.org/"
+    }
+  ],
+  "non_determinable_fields": [],
+  "stale_sources": []
+}

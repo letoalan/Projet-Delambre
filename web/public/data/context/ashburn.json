@@ -1,0 +1,140 @@
+{
+  "zone_id": "ashburn",
+  "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
+  "climate_1991_2020": {
+    "annual_mean_c": {
+      "min": 12.8,
+      "central": 13.6,
+      "max": 14.4,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-annual",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "normale_1991_2020"
+      ]
+    },
+    "summer_mean_c": {
+      "min": 23.0,
+      "central": 24.1,
+      "max": 25.2,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-summer",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "saison_chaude"
+      ]
+    },
+    "days_above_30c": {
+      "min": 25.0,
+      "central": 38.0,
+      "max": 52.0,
+      "unit": "jours/an",
+      "proof": "contexte",
+      "method": "era5-1991-2020-tmax30",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "chaleur_estivale"
+      ]
+    }
+  },
+  "water_stress": {
+    "aqueduct_category": "Faible à moyen",
+    "aqueduct_score": {
+      "min": 1.0,
+      "central": 1.4,
+      "max": 1.9,
+      "unit": "score 0-5",
+      "proof": "contexte",
+      "method": "wri-aqueduct-4.0-bws",
+      "sources": [
+        {
+          "id": "src:wri-aqueduct-4",
+          "retrieved": "2026-12-12",
+          "license": "CC-BY-4.0",
+          "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "bassin_versant"
+      ]
+    }
+  },
+  "basin_notes": "Bassin du Potomac : pression modérée à l'échelle du bassin, forte concentration locale de centres de données dans le comté de Loudoun.",
+  "media": {
+    "available": true,
+    "unavailable_reason": null,
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Data_centers_in_Ashburn.jpg?width=1000",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Data_centers_in_Ashburn.jpg",
+    "caption": "Vue aérienne de centres de données dans le comté de Loudoun (« Data Center Alley », Ashburn, Virginie).",
+    "credit": "Wikimedia Commons — Data centers in Ashburn",
+    "license": "CC BY-SA 4.0",
+    "date": "2023",
+    "view_type": "aerienne",
+    "landscape_summary": "Paysage typique de « Data Center Alley » : juxtapositions de halles aveugles de très grande emprise au sol, toitures techniques dédiées au refroidissement et transition rapide entre zones d'activités et couronne périurbaine.",
+    "annotations": [
+      {
+        "id": "ash-1",
+        "x_pct": 48,
+        "y_pct": 46,
+        "category": "foncier",
+        "label": "Emprise foncière hyperscale",
+        "clue_prompt": "Comparez la taille de ces bâtiments rectangulaires aveugles aux routes et véhicules voisins.",
+        "explanation": "Chaque bâtiment couvre plusieurs hectares sans fenêtres : l'organisation spatiale est dictée par les rangées de baies serveurs et les couloirs techniques, consommant d'importantes surfaces artificialisées."
+      },
+      {
+        "id": "ash-2",
+        "x_pct": 63,
+        "y_pct": 38,
+        "category": "froid",
+        "label": "Toitures techniques & groupes froid",
+        "clue_prompt": "Observez les rangées d'équipements réguliers alignés sur les toits plats et le long des façades.",
+        "explanation": "Les groupes frigorifiques (chillers) et condenseurs évacuent en continu la chaleur dégagée par les serveurs. Leur densité visuelle traduit la puissance électrique dissipée en chaleur."
+      },
+      {
+        "id": "ash-3",
+        "x_pct": 28,
+        "y_pct": 58,
+        "category": "energie",
+        "label": "Cours techniques & secours électrique",
+        "clue_prompt": "Repérez les zones clôturées accolées aux bâtiments abritant des blocs métalliques alignés.",
+        "explanation": "Les transformateurs haute/moyenne tension et les groupes électrogènes diesel de secours garantissent la continuité d'alimentation (Tier III/IV) en cas d'incident sur le réseau PJM."
+      },
+      {
+        "id": "ash-4",
+        "x_pct": 78,
+        "y_pct": 24,
+        "category": "insertion",
+        "label": "Interface périurbaine & voirie",
+        "clue_prompt": "Regardez ce qui entoure immédiatement le cluster : boisements résiduels, axes routiers et lotissements.",
+        "explanation": "À Loudoun County, l'extension rapide des campus cloud au contact de quartiers résidentiels explique les débats publics sur les lignes haute tension, le bruit et le paysage périurbain."
+      }
+    ]
+  }
+}

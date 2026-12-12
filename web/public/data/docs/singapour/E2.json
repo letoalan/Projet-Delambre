@@ -1,0 +1,28 @@
+{
+  "zone_id": "singapour",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "~1 000 MW plafonnés et alloués par l'État",
+    "cluster_sites_count": "> 70 sites (souvent multi-étages)",
+    "cooling_typology": "Refroidissement tropical haute efficacité ; recours partiel à l'eau recyclée (NEWater).",
+    "local_tensions": "Rareté foncière absolue poussant les nouveaux projets vers Johor (Malaisie) et Batam (Indonésie)."
+  },
+  "documents": [
+    {
+      "id": "doc:singapour:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Singapour)",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Singapour (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

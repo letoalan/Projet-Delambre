@@ -1,0 +1,94 @@
+{
+  "zone_id": "singapour",
+  "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
+  "climate_1991_2020": {
+    "annual_mean_c": {
+      "min": 27.0,
+      "central": 27.6,
+      "max": 28.2,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-annual",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "normale_1991_2020"
+      ]
+    },
+    "summer_mean_c": {
+      "min": 27.6,
+      "central": 28.2,
+      "max": 28.8,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-summer",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "saison_chaude"
+      ]
+    },
+    "days_above_30c": {
+      "min": 260.0,
+      "central": 295.0,
+      "max": 325.0,
+      "unit": "jours/an",
+      "proof": "contexte",
+      "method": "era5-1991-2020-tmax30",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "chaleur_estivale"
+      ]
+    }
+  },
+  "water_stress": {
+    "aqueduct_category": "Élevé (dépendance structurelle)",
+    "aqueduct_score": {
+      "min": 3.0,
+      "central": 3.6,
+      "max": 4.2,
+      "unit": "score 0-5",
+      "proof": "contexte",
+      "method": "wri-aqueduct-4.0-bws",
+      "sources": [
+        {
+          "id": "src:wri-aqueduct-4",
+          "retrieved": "2026-12-12",
+          "license": "CC-BY-4.0",
+          "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "bassin_versant"
+      ]
+    }
+  },
+  "basin_notes": "Cité-État à surface réduite, approvisionnement diversifié (NEWater, dessalement, importations) sous gestion publique stricte.",
+  "media": {
+    "available": false,
+    "unavailable_reason": "Les campus de Jurong et Loyang font l'objet de restrictions photographiques et ne disposent pas d'image libre vérifiée en v1 — l'absence d'image locale reflète aussi la discrétion des infrastructures."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "zone_id": "dallas",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "Top 5 nord-américain",
+    "estimated_market_share": "~3 à 4 % de la capacité mondiale",
+    "connectivity_role": "Carrefour fibre sud-central reliant les côtes Est/Ouest et l'Amérique latine.",
+    "geopolitics_note": "Forte croissance liée aux méga-clusters IA et à la disponibilité foncière au Texas."
+  },
+  "documents": [
+    {
+      "id": "doc:dallas:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Dallas–Fort Worth (ERCOT) dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

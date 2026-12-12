@@ -1,0 +1,140 @@
+{
+  "zone_id": "marseille",
+  "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
+  "climate_1991_2020": {
+    "annual_mean_c": {
+      "min": 14.8,
+      "central": 15.6,
+      "max": 16.4,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-annual",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "normale_1991_2020"
+      ]
+    },
+    "summer_mean_c": {
+      "min": 22.8,
+      "central": 23.9,
+      "max": 25.0,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-summer",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "saison_chaude"
+      ]
+    },
+    "days_above_30c": {
+      "min": 35.0,
+      "central": 52.0,
+      "max": 70.0,
+      "unit": "jours/an",
+      "proof": "contexte",
+      "method": "era5-1991-2020-tmax30",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "chaleur_estivale"
+      ]
+    }
+  },
+  "water_stress": {
+    "aqueduct_category": "Moyen à élevé",
+    "aqueduct_score": {
+      "min": 2.1,
+      "central": 2.7,
+      "max": 3.3,
+      "unit": "score 0-5",
+      "proof": "contexte",
+      "method": "wri-aqueduct-4.0-bws",
+      "sources": [
+        {
+          "id": "src:wri-aqueduct-4",
+          "retrieved": "2026-12-12",
+          "license": "CC-BY-4.0",
+          "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "bassin_versant"
+      ]
+    }
+  },
+  "basin_notes": "Façade méditerranéenne et bassin Rhône-Méditerranée : tensions estivales ; certains sites recourent au refroidissement maritime (boucle eau de mer).",
+  "media": {
+    "available": true,
+    "unavailable_reason": null,
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Digital_Realty_MRS2_MRS3_MSR4_Marseille.jpg?width=1000",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Digital_Realty_MRS2_MRS3_MSR4_Marseille.jpg",
+    "caption": "Campus de centres de données Digital Realty (MRS2, MRS3, MRS4) sur le Grand Port Maritime de Marseille.",
+    "credit": "Wikimedia Commons — Digital Realty MRS2 MRS3 MSR4 Marseille",
+    "license": "CC BY-SA 4.0",
+    "date": "2023",
+    "view_type": "sol",
+    "landscape_summary": "Réutilisation d'emprises industrialo-portuaires au plus près de l'atterrissage des câbles sous-marins : architecture technique compacte, proximité maritime permettant le refroidissement à l'eau de mer et cohabitation avec le port.",
+    "annotations": [
+      {
+        "id": "mrs-1",
+        "x_pct": 46,
+        "y_pct": 45,
+        "category": "foncier",
+        "label": "Bâtiments techniques sur emprise portuaire",
+        "clue_prompt": "Observez le gabarit massif et fermé des bâtiments MRS2–MRS4 dans l'environnement portuaire.",
+        "explanation": "L'implantation sur le Grand Port Maritime réutilise des terrains industriels existants (dont d'anciennes infrastructures portuaires) à quelques centaines de mètres des chambres d'atterrissage de câbles."
+      },
+      {
+        "id": "mrs-2",
+        "x_pct": 66,
+        "y_pct": 34,
+        "category": "froid",
+        "label": "Refroidissement & lien à l'eau de mer",
+        "clue_prompt": "Repérez les échangeurs et gaines techniques visibles sur les façades et toitures.",
+        "explanation": "À Marseille, plusieurs campus sont raccordés à une boucle d'eau de mer (géothermie marine / Thassalia) pour évacuer la chaleur tout en réduisant le recours à l'eau douce potable."
+      },
+      {
+        "id": "mrs-3",
+        "x_pct": 24,
+        "y_pct": 68,
+        "category": "securite",
+        "label": "Double périmètre portuaire & site",
+        "clue_prompt": "Regardez les clôtures, portails et accès contrôlés séparant la voirie du campus.",
+        "explanation": "Ces infrastructures critiques cumulent la sûreté portuaire et le contrôle d'accès propre aux opérateurs d'interconnexion internationale."
+      },
+      {
+        "id": "mrs-4",
+        "x_pct": 80,
+        "y_pct": 60,
+        "category": "insertion",
+        "label": "Interface ville-port & débat local",
+        "clue_prompt": "Imaginez l'articulation entre ces installations numériques fermées et les quartiers nord de Marseille.",
+        "explanation": "La montée en puissance du hub marseillais suscite des débats documentés en enquête publique sur le partage de la puissance électrique, la valorisation de la chaleur fatale et les emplois locaux."
+      }
+    ]
+  }
+}

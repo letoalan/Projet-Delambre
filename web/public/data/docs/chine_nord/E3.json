@@ -1,0 +1,10 @@
+{
+  "zone_id": "chine_nord",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": false,
+  "unavailable_reason": "Absence de registres d'enquêtes publiques site par site accessibles et vérifiables en source ouverte.",
+  "scale_data": {},
+  "documents": []
+}

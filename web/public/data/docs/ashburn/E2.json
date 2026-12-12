@@ -1,0 +1,28 @@
+{
+  "zone_id": "ashburn",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "> 3 500 MW en service (comté de Loudoun)",
+    "cluster_sites_count": "> 200 bâtiments recensés",
+    "cooling_typology": "Mix refroidissement évaporatif et boucles fermées à air sec.",
+    "local_tensions": "Artificialisation, bruit des groupes électrogènes diesel, lignes haute tension en zone résidentielle."
+  },
+  "documents": [
+    {
+      "id": "doc:ashburn:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Ashburn / N. Virginia)",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Ashburn / N. Virginia (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

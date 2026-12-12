@@ -1,0 +1,28 @@
+{
+  "zone_id": "gironde",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "Projet unique de grande échelle (~100 à 250 MW annoncés)",
+    "cluster_sites_count": "1 campus hyperscale en instruction (Gauriaguet)",
+    "cooling_typology": "Systèmes en circuit fermé mis en avant dans le dossier, discutés en enquête publique.",
+    "local_tensions": "Conflit documenté sur l'usage de l'eau (nappes profondes en déficit) et la consommation d'espaces naturels."
+  },
+  "documents": [
+    {
+      "id": "doc:gironde:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Gironde (Gauriaguet))",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Gironde (Gauriaguet) (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

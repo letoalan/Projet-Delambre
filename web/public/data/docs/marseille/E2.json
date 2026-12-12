@@ -1,0 +1,28 @@
+{
+  "zone_id": "marseille",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "~150 à 250 MW en service et extension",
+    "cluster_sites_count": "~10 sites majeurs (zone portuaire et métropole)",
+    "cooling_typology": "Plusieurs sites reliés à une boucle d'eau de mer (Thassalia / refroidissement marin) limitant l'eau douce.",
+    "local_tensions": "Débats locaux sur l'emprise portuaire, la chaleur fatale et le partage de la puissance électrique."
+  },
+  "documents": [
+    {
+      "id": "doc:marseille:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Marseille)",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Marseille (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

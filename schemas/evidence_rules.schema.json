@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/evidence_rules.schema.json",
+  "title": "EvidenceRules",
+  "type": "object",
+  "required": ["version", "calibration_status", "proof_levels", "localization_signals", "excluded_scope"],
+  "properties": {
+    "version": { "type": "string" },
+    "calibration_status": { "const": "non_calibree" },
+    "proof_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "rank", "description"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["mesure", "declare", "modelise", "contexte", "rapporte", "non_determinable"]
+          },
+          "label": { "type": "string" },
+          "rank": { "type": "integer", "minimum": 0 },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "localization_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "weight", "role", "notes"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "role": { "type": "string", "enum": ["positif", "exclusion", "neutre_indetermine"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excluded_scope": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/models.schema.json",
+  "title": "Models",
+  "type": "object",
+  "required": ["version", "models"],
+  "properties": {
+    "version": { "type": "string" },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "family",
+          "size_class",
+          "size_disclosed",
+          "reasoning",
+          "energy_per_input_token_wh",
+          "energy_per_output_token_wh",
+          "default_zone_weights"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "family": { "type": "string" },
+          "size_class": { "type": "string" },
+          "size_disclosed": { "type": "boolean" },
+          "reasoning": { "type": "boolean" },
+          "energy_per_input_token_wh": { "$ref": "measure.schema.json" },
+          "energy_per_output_token_wh": { "$ref": "measure.schema.json" },
+          "default_zone_weights": {
+            "type": "object",
+            "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "localization_status": {
+            "type": "string",
+            "enum": ["regional_declare", "multi_region_estime", "non_determinable"]
+          },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

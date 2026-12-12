@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/water.schema.json",
+  "title": "Water",
+  "type": "object",
+  "required": ["version", "display_policy", "zones"],
+  "properties": {
+    "version": { "type": "string" },
+    "display_policy": { "const": "single_total_range" },
+    "zones": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["zone_id", "accounting_basis", "wue_site_l_per_kwh", "grid_water_l_per_kwh"],
+        "properties": {
+          "zone_id": { "type": "string" },
+          "accounting_basis": { "type": "string", "enum": ["consommation", "prelevement", "mixte"] },
+          "wue_site_l_per_kwh": { "$ref": "measure.schema.json" },
+          "grid_water_l_per_kwh": { "$ref": "measure.schema.json" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

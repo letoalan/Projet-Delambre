@@ -1,0 +1,32 @@
+{
+  "zone_id": "singapour",
+  "scale": "E1",
+  "question": "De quelle électricité dispose-t-il ?",
+  "resolution": "Zone de réseau électrique",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "grid_operator": "Energy Market Authority (EMA)",
+    "mix_pct": {
+      "gaz": 94,
+      "solaire": 3,
+      "autres": 3
+    },
+    "grid_tension": "Contraintes foncières et énergétiques extrêmes (~7 % de l'électricité nationale).",
+    "policy_frame": "Moratoire 2019–2022 remplacé par des appels à projets sélectifs (PUE ≤ 1,3 exigé)."
+  },
+  "documents": [
+    {
+      "id": "doc:singapour:e1:ember",
+      "title": "Ember — Mix électrique et intensité carbone (SG)",
+      "publisher": "Ember Energy",
+      "date": "2025-06-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "summary": "Structure de production électrique et intensité location-based pour la zone réseau SG.",
+      "scale_match": "E1",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

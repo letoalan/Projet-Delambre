@@ -1,0 +1,28 @@
+{
+  "zone_id": "londres",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "2e pôle européen (FLAP-D)",
+    "estimated_market_share": "~3 % de la capacité mondiale",
+    "connectivity_role": "Hub financier et internet européen majeur (LINX, câbles Atlantique/Mer du Nord).",
+    "geopolitics_note": "Soumis à une forte pression réglementaire et réseau dans le corridor M4 (Slough)."
+  },
+  "documents": [
+    {
+      "id": "doc:londres:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Londres (Slough) dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

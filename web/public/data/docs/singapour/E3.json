@@ -1,0 +1,10 @@
+{
+  "zone_id": "singapour",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": false,
+  "unavailable_reason": "Allocation foncière et énergétique centralisée par l'État (IMDA/EDB) sans dossiers d'enquêtes publiques site par site ouverts.",
+  "scale_data": {},
+  "documents": []
+}

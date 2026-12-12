@@ -1,0 +1,30 @@
+{
+  "zone_id": "marseille",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Autorisations environnementales ICPE & enquêtes publiques",
+    "key_dossier_facts": [
+      "Arrêtés préfectoraux fixant les volumes de fioul de secours et les seuils de rejets.",
+      "Documentation publique des boucles de refroidissement marin et de valorisation de chaleur fatale."
+    ],
+    "public_consultation": "Dossiers d'enquête publique et avis de l'Autorité environnementale publiés."
+  },
+  "documents": [
+    {
+      "id": "doc:marseille:e3:icpe",
+      "title": "Portail Géorisques / ICPE & Enquêtes publiques Bouches-du-Rhône",
+      "publisher": "Préfecture des Bouches-du-Rhône / MTE",
+      "date": "2025-11-10",
+      "language": "fr",
+      "proof": "declare",
+      "url": "https://www.georisques.gouv.fr/risques/installations/donnees",
+      "summary": "Arrêtés préfectoraux ICPE, études d'impact et dossiers d'enquête publique sur le port de Marseille.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

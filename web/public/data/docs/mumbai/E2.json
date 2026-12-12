@@ -1,0 +1,28 @@
+{
+  "zone_id": "mumbai",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "~500 à 700 MW (Navi Mumbai / Thane)",
+    "cluster_sites_count": "> 40 sites",
+    "cooling_typology": "Groupes frigorifiques haute capacité sous climat tropical chaud et humide (PUE/WUE élevés).",
+    "local_tensions": "Pression hydrique extrême hors mousson et densité urbaine très forte."
+  },
+  "documents": [
+    {
+      "id": "doc:mumbai:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Mumbai / Navi Mumbai)",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Mumbai / Navi Mumbai (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

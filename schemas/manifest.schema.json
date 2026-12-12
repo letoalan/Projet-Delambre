@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/manifest.schema.json",
+  "title": "Manifest",
+  "type": "object",
+  "required": ["version", "built_at", "files", "sources", "non_determinable_fields", "stale_sources"],
+  "properties": {
+    "version": { "type": "string" },
+    "built_at": { "type": "string" },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sha256", "bytes"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "retrieved", "license", "max_age_days", "url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^src:" },
+          "name": { "type": "string" },
+          "retrieved": { "type": "string", "format": "date" },
+          "license": { "type": "string" },
+          "max_age_days": { "type": "integer", "minimum": 1 },
+          "url": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "non_determinable_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "path", "reason"],
+        "properties": {
+          "file": { "type": "string" },
+          "path": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stale_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "retrieved", "max_age_days", "age_days"],
+        "properties": {
+          "id": { "type": "string" },
+          "retrieved": { "type": "string" },
+          "max_age_days": { "type": "integer" },
+          "age_days": { "type": "integer" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+{
+  "zone_id": "singapour",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "1er hub d'Asie du Sud-Est",
+    "estimated_market_share": "~2 à 3 % de la capacité mondiale",
+    "connectivity_role": "Carrefour stratégique entre océan Indien, Chine, Japon et Australie.",
+    "geopolitics_note": "Région internationale clé pour les API occidentales et asiatiques (Alibaba Cloud, AWS, GCP)."
+  },
+  "documents": [
+    {
+      "id": "doc:singapour:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Singapour dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

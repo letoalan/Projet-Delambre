@@ -1,0 +1,30 @@
+{
+  "zone_id": "ashburn",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Zonage & audiences publiques du comté de Loudoun",
+    "key_dossier_facts": [
+      "Encadrement des distances aux habitations et seuils acoustiques des groupes électrogènes.",
+      "Publication des permis de construire et permis qualité de l'air (Virginia DEQ)."
+    ],
+    "public_consultation": "Audiences publiques du Board of Supervisors ouvertes et archivées en ligne."
+  },
+  "documents": [
+    {
+      "id": "doc:ashburn:e3:loudoun",
+      "title": "Loudoun County — Data Center Planning & Public Hearings",
+      "publisher": "Loudoun County Government (Virginia)",
+      "date": "2025-11-01",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://www.loudoun.gov/5427/Data-Centers",
+      "summary": "Registre public d'urbanisme, zonage et comptes-rendus d'audiences publiques sur l'implantation des centres de données.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "zone_id": "dublin",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Registres d'urbanisme et évaluations EIAR (An Bord Pleanála)",
+    "key_dossier_facts": [
+      "Plusieurs refus ou conditions strictes liés à la capacité du réseau EirGrid.",
+      "Rapports EIAR détaillant surfaces, puissances de secours et bilans gaz/électricité."
+    ],
+    "public_consultation": "Observations citoyennes et décisions motivées accessibles publiquement."
+  },
+  "documents": [
+    {
+      "id": "doc:dublin:e3:planning",
+      "title": "South Dublin & Kildare County Council — Planning Register",
+      "publisher": "An Bord Pleanála / Autorités locales irlandaises",
+      "date": "2025-10-15",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://www.pleanala.ie/",
+      "summary": "Décisions d'urbanisme et évaluations d'impact environnemental (EIAR) des campus de Dublin et Naas.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

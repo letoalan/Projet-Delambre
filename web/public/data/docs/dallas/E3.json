@@ -1,0 +1,10 @@
+{
+  "zone_id": "dallas",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": false,
+  "unavailable_reason": "Permis locaux fragmentés entre municipalités du Metroplex et absence de portail environnemental unifié vérifié en v1.",
+  "scale_data": {},
+  "documents": []
+}

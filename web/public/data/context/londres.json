@@ -1,0 +1,140 @@
+{
+  "zone_id": "londres",
+  "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
+  "climate_1991_2020": {
+    "annual_mean_c": {
+      "min": 10.4,
+      "central": 11.2,
+      "max": 12.0,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-annual",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "normale_1991_2020"
+      ]
+    },
+    "summer_mean_c": {
+      "min": 16.8,
+      "central": 17.8,
+      "max": 18.8,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-summer",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "saison_chaude"
+      ]
+    },
+    "days_above_30c": {
+      "min": 2.0,
+      "central": 6.0,
+      "max": 12.0,
+      "unit": "jours/an",
+      "proof": "contexte",
+      "method": "era5-1991-2020-tmax30",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "chaleur_estivale"
+      ]
+    }
+  },
+  "water_stress": {
+    "aqueduct_category": "Élevé",
+    "aqueduct_score": {
+      "min": 2.8,
+      "central": 3.4,
+      "max": 3.9,
+      "unit": "score 0-5",
+      "proof": "contexte",
+      "method": "wri-aqueduct-4.0-bws",
+      "sources": [
+        {
+          "id": "src:wri-aqueduct-4",
+          "retrieved": "2026-12-12",
+          "license": "CC-BY-4.0",
+          "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "bassin_versant"
+      ]
+    }
+  },
+  "basin_notes": "Bassin de la Tamise (Slough) : zone classée en stress hydrique élevé dans le sud-est de l'Angleterre.",
+  "media": {
+    "available": true,
+    "unavailable_reason": null,
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_View_of_Slough_Trading_Estate.JPG?width=1000",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Slough_Trading_Estate.JPG",
+    "caption": "Vue aérienne de Slough Trading Estate (à l'ouest de Londres), plus grande concentration de centres de données d'Europe.",
+    "credit": "Wikimedia Commons — Aerial View of Slough Trading Estate",
+    "license": "CC BY-SA 3.0",
+    "date": "2010",
+    "view_type": "aerienne",
+    "landscape_summary": "Zone industrielle historique reconvertie en cluster cloud majeur : parcellaire dense en damier, proximité immédiate de quartiers d'habitation et contrainte forte sur le réseau électrique de l'ouest londonien.",
+    "annotations": [
+      {
+        "id": "lon-1",
+        "x_pct": 48,
+        "y_pct": 48,
+        "category": "foncier",
+        "label": "Densité du parcellaire industriel",
+        "clue_prompt": "Observez la trame géométrique serrée des bâtiments et l'absence d'espaces libres.",
+        "explanation": "Slough Trading Estate concentre des dizaines de centres de données sur un foncier industriel contraint : les nouveaux campus doivent se construire en hauteur (multi-étages)."
+      },
+      {
+        "id": "lon-2",
+        "x_pct": 25,
+        "y_pct": 30,
+        "category": "insertion",
+        "label": "Contact direct avec l'habitat londonien",
+        "clue_prompt": "Comparez le tissu industriel central avec les rangées de maisons mitoyennes en périphérie.",
+        "explanation": "La proximité immédiate entre logements et centres de données explique la concurrence documentée sur la capacité du réseau électrique local entre projets immobiliers et cloud."
+      },
+      {
+        "id": "lon-3",
+        "x_pct": 68,
+        "y_pct": 55,
+        "category": "energie",
+        "label": "Nœud énergétique & raccordements",
+        "clue_prompt": "Repérez les grandes emprises techniques et axes d'infrastructure traversant le parc.",
+        "explanation": "La concentration de centaines de mégawatts sur quelques kilomètres carrés crée des goulots d'étranglement sur les postes sources du réseau National Grid (NESO)."
+      },
+      {
+        "id": "lon-4",
+        "x_pct": 56,
+        "y_pct": 74,
+        "category": "securite",
+        "label": "Accessibilité routière (corridor M4)",
+        "clue_prompt": "Identifiez les axes routiers structurants bordant la zone d'activités.",
+        "explanation": "Le corridor M4 relie Londres, Heathrow et les nœuds fibre transatlantiques : la faible latence vers la City financière explique l'ancrage historique de ce cluster."
+      }
+    ]
+  }
+}

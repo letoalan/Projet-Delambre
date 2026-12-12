@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/scenario.schema.json",
+  "title": "PrecomputedScenarios",
+  "type": "object",
+  "required": ["version", "id", "title", "description", "entries"],
+  "properties": {
+    "version": { "type": "string" },
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "usage_id",
+          "model_id",
+          "zone_id",
+          "context_multiplier",
+          "energy_wh",
+          "co2_g",
+          "water_ml",
+          "water_site_ml",
+          "water_grid_ml",
+          "variance_shares"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "usage_id": { "type": "string" },
+          "model_id": { "type": "string" },
+          "zone_id": { "type": "string" },
+          "context_multiplier": { "type": "number", "minimum": 1 },
+          "energy_wh": { "$ref": "measure.schema.json" },
+          "co2_g": { "$ref": "measure.schema.json" },
+          "water_ml": { "$ref": "measure.schema.json" },
+          "water_site_ml": { "$ref": "measure.schema.json" },
+          "water_grid_ml": { "$ref": "measure.schema.json" },
+          "variance_shares": {
+            "type": "object",
+            "required": ["model", "usage", "pue", "grid"],
+            "properties": {
+              "model": { "type": "number", "minimum": 0, "maximum": 1 },
+              "usage": { "type": "number", "minimum": 0, "maximum": 1 },
+              "pue": { "type": "number", "minimum": 0, "maximum": 1 },
+              "grid": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "additionalProperties": false
+          },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

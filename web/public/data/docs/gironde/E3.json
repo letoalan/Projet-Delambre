@@ -1,0 +1,30 @@
+{
+  "zone_id": "gironde",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Avis MRAe Nouvelle-Aquitaine & enquête publique (Gauriaguet)",
+    "key_dossier_facts": [
+      "Avis MRAe pointant les enjeux de consommation électrique, d'eau et de compensation écologique.",
+      "Pièces détaillant l'artificialisation des sols et le raccordement au réseau RTE."
+    ],
+    "public_consultation": "Enquête publique locale ayant suscité une forte participation citoyenne."
+  },
+  "documents": [
+    {
+      "id": "doc:gironde:e3:mrae",
+      "title": "Avis MRAe Nouvelle-Aquitaine & Enquête publique Gauriaguet",
+      "publisher": "Mission Régionale d'Autorité environnementale (MRAe)",
+      "date": "2025-10-05",
+      "language": "fr",
+      "proof": "declare",
+      "url": "https://www.mrae.developpement-durable.gouv.fr/nouvelle-aquitaine-r20.html",
+      "summary": "Avis environnemental et pièces d'enquête publique documentant les enjeux d'eau et d'artificialisation.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

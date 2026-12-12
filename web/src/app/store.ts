@@ -1,0 +1,154 @@
+import { create } from "zustand";
+import { normalizeWeightsWithEdit, type VarianceShares } from "../core/calc";
+import type { ScaleId } from "../core/schemas";
+import type { DelambreDataset } from "../services/dataLoader";
+
+export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark";
+export type WeightMode = "sourced" | "manual";
+
+export interface DelambreState {
+  dataset: DelambreDataset | null;
+  loading: boolean;
+  error: string | null;
+
+  usageId: string;
+  modelId: string;
+  contextMultiplier: number;
+  weightMode: WeightMode;
+  zoneWeights: Record<string, number>;
+
+  activeZoneId: string;
+  pinnedZoneId: string | null;
+  activeScale: ScaleId;
+  viewMode: MainViewMode;
+  reducedMotion: boolean;
+  externalImageryUrl: string;
+  activeFactorFilter: keyof VarianceShares | null;
+  compareZoneIds: string[];
+
+  setDataset: (dataset: DelambreDataset) => void;
+  setError: (error: string) => void;
+  setUsageId: (id: string) => void;
+  setModelId: (id: string) => void;
+  setContextMultiplier: (mult: number) => void;
+  setWeightMode: (mode: WeightMode) => void;
+  setZoneWeight: (zoneId: string, weight: number) => void;
+  setActiveZoneId: (zoneId: string) => void;
+  togglePinZone: (zoneId: string) => void;
+  setActiveScale: (scale: ScaleId) => void;
+  setViewMode: (mode: MainViewMode) => void;
+  toggleReducedMotion: () => void;
+  setExternalImageryUrl: (url: string) => void;
+  setActiveFactorFilter: (factor: keyof VarianceShares | null) => void;
+  setCompareZoneIds: (ids: string[]) => void;
+}
+
+const prefersReducedMotion =
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export const useDelambreStore = create<DelambreState>((set) => ({
+  dataset: null,
+  loading: true,
+  error: null,
+
+  usageId: "requete_type",
+  modelId: "openai_terra_gpt5",
+  contextMultiplier: 1,
+  weightMode: "sourced",
+  zoneWeights: { ashburn: 0.5, dallas: 0.3, dublin: 0.2 },
+
+  activeZoneId: "ashburn",
+  pinnedZoneId: null,
+  activeScale: "E0",
+  viewMode: "globe",
+  reducedMotion: prefersReducedMotion,
+  externalImageryUrl: "",
+  activeFactorFilter: null,
+  compareZoneIds: ["ashburn", "marseille", "chine_nord"],
+
+  setDataset: (dataset) => {
+    const firstModel = dataset.models.find((m) => m.id === "openai_terra_gpt5") ?? dataset.models[0];
+    const firstZone = Object.keys(firstModel.default_zone_weights)[0] ?? dataset.zones[0].id;
+    set({
+      dataset,
+      loading: false,
+      error: null,
+      usageId: dataset.usages[0].id,
+      modelId: firstModel.id,
+      weightMode: "sourced",
+      zoneWeights: { ...firstModel.default_zone_weights },
+      activeZoneId: firstZone,
+    });
+  },
+  setError: (error) => set({ error, loading: false }),
+  setUsageId: (usageId) => set({ usageId }),
+  setModelId: (modelId) =>
+    set((state) => {
+      const model = state.dataset?.models.find((m) => m.id === modelId);
+      const nextWeights = model ? { ...model.default_zone_weights } : state.zoneWeights;
+      const topZone =
+        Object.entries(nextWeights).sort((a, b) => b[1] - a[1])[0]?.[0] ?? state.activeZoneId;
+      const zoneObj = state.dataset?.zones.find((z) => z.id === topZone);
+      const nextScale =
+        state.activeScale === "E3" && zoneObj && !zoneObj.e3_available ? "E2" : state.activeScale;
+      return {
+        modelId,
+        weightMode: "sourced",
+        zoneWeights: nextWeights,
+        activeZoneId: topZone,
+        activeScale: nextScale,
+      };
+    }),
+  setContextMultiplier: (contextMultiplier) => set({ contextMultiplier }),
+  setWeightMode: (weightMode) =>
+    set((state) => {
+      if (weightMode === "sourced" && state.dataset) {
+        const model = state.dataset.models.find((m) => m.id === state.modelId);
+        if (model) {
+          return { weightMode, zoneWeights: { ...model.default_zone_weights } };
+        }
+      }
+      return { weightMode };
+    }),
+  setZoneWeight: (zoneId, weight) =>
+    set((state) => {
+      const allIds = state.dataset?.zones.map((z) => z.id) ?? Object.keys(state.zoneWeights);
+      return {
+        weightMode: "manual",
+        zoneWeights: normalizeWeightsWithEdit(state.zoneWeights, zoneId, weight, allIds),
+      };
+    }),
+  setActiveZoneId: (activeZoneId) =>
+    set((state) => {
+      const zoneObj = state.dataset?.zones.find((z) => z.id === activeZoneId);
+      // §1.2 : ne jamais laisser E3 actif sur une zone où E3 n'est pas disponible
+      const nextScale =
+        state.activeScale === "E3" && zoneObj && !zoneObj.e3_available ? "E2" : state.activeScale;
+      return { activeZoneId, activeScale: nextScale };
+    }),
+  togglePinZone: (zoneId) =>
+    set((state) => ({
+      pinnedZoneId: state.pinnedZoneId === zoneId ? null : zoneId,
+    })),
+  setActiveScale: (activeScale) =>
+    set((state) => {
+      if (activeScale === "E3") {
+        const zoneObj = state.dataset?.zones.find((z) => z.id === state.activeZoneId);
+        if (zoneObj && !zoneObj.e3_available) {
+          return { activeScale: "E2" };
+        }
+      }
+      return { activeScale };
+    }),
+  setViewMode: (viewMode) => set({ viewMode }),
+  toggleReducedMotion: () => set((state) => ({ reducedMotion: !state.reducedMotion })),
+  setExternalImageryUrl: (externalImageryUrl) => set({ externalImageryUrl }),
+  setActiveFactorFilter: (activeFactorFilter) =>
+    set((state) => ({
+      activeFactorFilter:
+        state.activeFactorFilter === activeFactorFilter ? null : activeFactorFilter,
+    })),
+  setCompareZoneIds: (compareZoneIds) => set({ compareZoneIds: compareZoneIds.slice(0, 3) }),
+}));

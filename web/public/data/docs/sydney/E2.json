@@ -1,0 +1,28 @@
+{
+  "zone_id": "sydney",
+  "scale": "E2",
+  "question": "Quelles pressions locales ?",
+  "resolution": "Agglomération / bassin",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "installed_capacity_mw": "~700 à 900 MW (Ouest de Sydney / Macquarie Park)",
+    "cluster_sites_count": "> 50 sites",
+    "cooling_typology": "Boucles fermées et refroidissement hybride sous climat tempéré chaud.",
+    "local_tensions": "Gestion des pics estivaux, eau potable urbaine et riverains des zones industrielles."
+  },
+  "documents": [
+    {
+      "id": "doc:sydney:e2:aqueduct",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Sydney)",
+      "publisher": "World Resources Institute / Copernicus",
+      "date": "2025-01-15",
+      "language": "en",
+      "proof": "contexte",
+      "url": "https://www.wri.org/aqueduct",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Sydney (contexte ≠ effet individuel).",
+      "scale_match": "E2",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

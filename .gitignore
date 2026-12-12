@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Web
+node_modules/
+web/dist/
+web/.vite/
+coverage/
+
+# Secrets / Environnement
+.env
+.env.local
+.env.*.local
+
+# Rapports CI locaux
+build_report.json
+e3_links_report.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

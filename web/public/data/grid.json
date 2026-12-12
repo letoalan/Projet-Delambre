@@ -1,0 +1,241 @@
+{
+  "version": "0.1.0",
+  "accounting_method": "location-based",
+  "grids": {
+    "US-PJM-VA": {
+      "grid_zone": "US-PJM-VA",
+      "label": "Réseau PJM — Virginie du Nord",
+      "carbon_intensity_g_per_kwh": {
+        "min": 280.0,
+        "central": 345.0,
+        "max": 420.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Gaz naturel majoritaire, nucléaire important, part croissante de solaire et charbon résiduel.",
+      "reference_year": 2024
+    },
+    "US-TEX-ERCO": {
+      "grid_zone": "US-TEX-ERCO",
+      "label": "Réseau ERCOT — Texas",
+      "carbon_intensity_g_per_kwh": {
+        "min": 300.0,
+        "central": 370.0,
+        "max": 450.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Gaz naturel, forte part éolienne et solaire, charbon en recul mais réseau isolé en forte tension.",
+      "reference_year": 2024
+    },
+    "IE": {
+      "grid_zone": "IE",
+      "label": "Réseau EirGrid — Irlande",
+      "carbon_intensity_g_per_kwh": {
+        "min": 210.0,
+        "central": 275.0,
+        "max": 340.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Éolien important (~35–40 %) complété par du gaz naturel ; forte part des centres de données dans la demande nationale.",
+      "reference_year": 2024
+    },
+    "GB": {
+      "grid_zone": "GB",
+      "label": "Réseau National Grid ESO — Grande-Bretagne",
+      "carbon_intensity_g_per_kwh": {
+        "min": 110.0,
+        "central": 155.0,
+        "max": 215.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Éolien offshore/onshore, gaz naturel, nucléaire et interconnexions européennes ; sortie du charbon.",
+      "reference_year": 2024
+    },
+    "FR": {
+      "grid_zone": "FR",
+      "label": "Réseau RTE — France métropolitaine",
+      "carbon_intensity_g_per_kwh": {
+        "min": 32.0,
+        "central": 52.0,
+        "max": 85.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Nucléaire majoritaire, hydraulique, éolien et solaire ; intensité carbone parmi les plus basses d'Europe.",
+      "reference_year": 2024
+    },
+    "IN-WE": {
+      "grid_zone": "IN-WE",
+      "label": "Réseau Western Grid — Inde (Maharashtra)",
+      "carbon_intensity_g_per_kwh": {
+        "min": 580.0,
+        "central": 680.0,
+        "max": 790.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Charbon largement majoritaire avec développement rapide du solaire et de l'éolien.",
+      "reference_year": 2024
+    },
+    "SG": {
+      "grid_zone": "SG",
+      "label": "Réseau EMA — Singapour",
+      "carbon_intensity_g_per_kwh": {
+        "min": 360.0,
+        "central": 408.0,
+        "max": 455.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Gaz naturel très majoritaire (> 90 %), complément solaire local et importations régionales émergentes.",
+      "reference_year": 2024
+    },
+    "AU-NSW": {
+      "grid_zone": "AU-NSW",
+      "label": "Réseau NEM — Nouvelle-Galles du Sud (Sydney)",
+      "carbon_intensity_g_per_kwh": {
+        "min": 470.0,
+        "central": 560.0,
+        "max": 660.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "rapporte",
+        "method": "ember-annual-location-based-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_annuelle_reseau"
+        ]
+      },
+      "mix_summary": "Charbon encore prépondérant en transition vers le solaire distribué et l'éolien.",
+      "reference_year": 2024
+    },
+    "CN-NC": {
+      "grid_zone": "CN-NC",
+      "label": "Réseau Chine du Nord (Pékin / Hebei)",
+      "carbon_intensity_g_per_kwh": {
+        "min": 490.0,
+        "central": 560.0,
+        "max": 640.0,
+        "unit": "gCO2eq/kWh",
+        "proof": "modelise",
+        "method": "ember-national-proxy-v1",
+        "sources": [
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "moyenne_nationale_proxy"
+        ],
+        "notes": "Moyenne nationale Chine issue d'Ember Yearly Electricity Data (CC-BY-4.0) utilisée comme approximation en attendant une source provinciale Chine du Nord. Preuve plafonnée à modelise (section 7.6)."
+      },
+      "mix_summary": "Moyenne nationale Ember (charbon majoritaire en recul progressif face au solaire, à l'éolien et à l'hydraulique) ; maille provinciale à affiner.",
+      "reference_year": 2024
+    }
+  }
+}

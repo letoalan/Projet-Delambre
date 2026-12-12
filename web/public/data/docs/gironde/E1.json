@@ -1,0 +1,35 @@
+{
+  "zone_id": "gironde",
+  "scale": "E1",
+  "question": "De quelle électricité dispose-t-il ?",
+  "resolution": "Zone de réseau électrique",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "grid_operator": "RTE (France métropolitaine)",
+    "mix_pct": {
+      "nucleaire": 65,
+      "hydraulique": 13,
+      "eolien": 10,
+      "solaire": 5,
+      "gaz": 5,
+      "autres": 2
+    },
+    "grid_tension": "Attractivité du réseau français bas carbone ; nécessité de postes sources dédiés pour les grands projets.",
+    "policy_frame": "Procédures d'autorisation environnementale et avis MRAe obligatoires."
+  },
+  "documents": [
+    {
+      "id": "doc:gironde:e1:ember",
+      "title": "Ember — Mix électrique et intensité carbone (FR)",
+      "publisher": "Ember Energy",
+      "date": "2025-06-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "summary": "Structure de production électrique et intensité location-based pour la zone réseau FR.",
+      "scale_match": "E1",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

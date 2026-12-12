@@ -1,0 +1,28 @@
+{
+  "zone_id": "dublin",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "Top 4 européen (pôle FLAP-D)",
+    "estimated_market_share": "~2 à 3 % de la capacité mondiale (~15 % Europe)",
+    "connectivity_role": "Point d'atterrissage des câbles transatlantiques entre États-Unis et UE.",
+    "geopolitics_note": "Siège européen fiscal et cloud de plusieurs géants américains."
+  },
+  "documents": [
+    {
+      "id": "doc:dublin:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Dublin / Naas dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

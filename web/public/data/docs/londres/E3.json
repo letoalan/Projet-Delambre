@@ -1,0 +1,30 @@
+{
+  "zone_id": "londres",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Permis d'urbanisme (Slough Borough Council)",
+    "key_dossier_facts": [
+      "Dossiers publics précisant emprise au sol, hauteur des bâtiments et raccordements électriques.",
+      "Études acoustiques et plans de gestion des eaux pluviales joints aux demandes."
+    ],
+    "public_consultation": "Consultation publique en ligne sur chaque demande de permis."
+  },
+  "documents": [
+    {
+      "id": "doc:londres:e3:slough",
+      "title": "Slough Borough Council — Planning Applications Portal",
+      "publisher": "Slough Borough Council",
+      "date": "2025-09-20",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://www.slough.gov.uk/planning-building-control",
+      "summary": "Dossiers de permis de construire et études de raccordement pour la zone industrielle de Slough Trading Estate.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

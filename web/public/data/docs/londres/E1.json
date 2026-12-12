@@ -1,0 +1,34 @@
+{
+  "zone_id": "londres",
+  "scale": "E1",
+  "question": "De quelle électricité dispose-t-il ?",
+  "resolution": "Zone de réseau électrique",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "grid_operator": "National Energy System Operator (NESO)",
+    "mix_pct": {
+      "eolien": 34,
+      "gaz": 31,
+      "nucleaire": 15,
+      "solaire": 6,
+      "autres": 14
+    },
+    "grid_tension": "Goulots d'étranglement à l'ouest de Londres (Slough) retardant certains projets immobiliers et cloud.",
+    "policy_frame": "Sortie totale du charbon actée ; classement des centres de données comme infrastructure critique."
+  },
+  "documents": [
+    {
+      "id": "doc:londres:e1:ember",
+      "title": "Ember — Mix électrique et intensité carbone (GB)",
+      "publisher": "Ember Energy",
+      "date": "2025-06-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "summary": "Structure de production électrique et intensité location-based pour la zone réseau GB.",
+      "scale_match": "E1",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

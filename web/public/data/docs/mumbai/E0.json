@@ -1,0 +1,28 @@
+{
+  "zone_id": "mumbai",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "1er pôle d'Asie du Sud",
+    "estimated_market_share": "~2 % de la capacité mondiale (très forte croissance)",
+    "connectivity_role": "Atterrissage principal des câbles sous-marins de l'océan Indien.",
+    "geopolitics_note": "Exigences de localisation des données en Inde stimulant les campus hyperscale."
+  },
+  "documents": [
+    {
+      "id": "doc:mumbai:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Mumbai / Navi Mumbai dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

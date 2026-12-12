@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "calibration_status": "non_calibree",
+  "proof_levels": [
+    {
+      "id": "mesure",
+      "label": "Mesuré",
+      "rank": 5,
+      "description": "Mesure directe instrumentée et publiée avec protocole vérifiable."
+    },
+    {
+      "id": "declare",
+      "label": "Déclaré",
+      "rank": 4,
+      "description": "Information déclarée officiellement par le fournisseur ou l'opérateur."
+    },
+    {
+      "id": "rapporte",
+      "label": "Rapporté",
+      "rank": 3,
+      "description": "Donnée statistique rapportée par un organisme tiers reconnu (ex. Ember, RTE, ERCOT)."
+    },
+    {
+      "id": "modelise",
+      "label": "Modélisé",
+      "rank": 2,
+      "description": "Estimation issue d'une formule ou d'un modèle sourcé avec fourchette explicite."
+    },
+    {
+      "id": "contexte",
+      "label": "Contexte",
+      "rank": 1,
+      "description": "Indicateur territorial (climat, stress hydrique) — ne mesure pas un effet individuel."
+    },
+    {
+      "id": "non_determinable",
+      "label": "Non déterminable",
+      "rank": 0,
+      "description": "Donnée absente, non vérifiée ou périmètre non résolu ; aucune valeur de repli silencieuse."
+    }
+  ],
+  "localization_signals": [
+    {
+      "id": "regional_endpoint",
+      "label": "Région déclarée par le fournisseur (endpoint régional)",
+      "weight": 0.7,
+      "role": "positif",
+      "notes": "Indice principal lorsqu'une clé ou un endpoint régional explicite est documenté."
+    },
+    {
+      "id": "global_endpoint",
+      "label": "Endpoint global / inference_geo=global",
+      "weight": 0.05,
+      "role": "neutre_indetermine",
+      "notes": "Poids quasi nul : conduit au statut non_determinable sans indice complémentaire."
+    },
+    {
+      "id": "ip_asn_cfray",
+      "label": "Recoupement plages IP cloud, ASN, en-tête Cf-Ray",
+      "weight": 0.25,
+      "role": "positif",
+      "notes": "Signale le point d'entrée réseau uniquement, pas nécessairement le GPU d'inférence."
+    },
+    {
+      "id": "network_latency",
+      "label": "Latence réseau (handshake)",
+      "weight": 0.0,
+      "role": "exclusion",
+      "notes": "Sert uniquement à exclure des zones physiquement impossibles, jamais à localiser positivement."
+    }
+  ],
+  "excluded_scope": [
+    "Fabrication du matériel (ACV amont des serveurs et GPU)",
+    "Entraînement initial et fine-tuning des modèles",
+    "Transport réseau (câbles, routeurs, cœur de réseau)",
+    "Terminal de l'utilisateur (ordinateur, tablette, écran)",
+    "Comptabilité carbone market-based (garanties d'origine / PPA)"
+  ]
+}

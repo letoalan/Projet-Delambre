@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/context.schema.json",
+  "title": "ZoneContext",
+  "type": "object",
+  "required": [
+    "zone_id",
+    "disclaimer",
+    "climate_1991_2020",
+    "water_stress",
+    "basin_notes"
+  ],
+  "properties": {
+    "zone_id": { "type": "string", "minLength": 1 },
+    "disclaimer": { "type": "string", "minLength": 1 },
+    "climate_1991_2020": {
+      "type": "object",
+      "required": ["annual_mean_c", "summer_mean_c", "days_above_30c"],
+      "properties": {
+        "annual_mean_c": { "$ref": "measure.schema.json" },
+        "summer_mean_c": { "$ref": "measure.schema.json" },
+        "days_above_30c": { "$ref": "measure.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "water_stress": {
+      "type": "object",
+      "required": ["aqueduct_category", "aqueduct_score"],
+      "properties": {
+        "aqueduct_category": { "type": "string" },
+        "aqueduct_score": { "$ref": "measure.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "basin_notes": { "type": "string" },
+    "media": {
+      "type": "object",
+      "required": ["available"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "unavailable_reason": { "type": ["string", "null"] },
+        "url": { "type": "string" },
+        "source_url": { "type": "string" },
+        "caption": { "type": "string" },
+        "credit": { "type": "string" },
+        "license": { "type": "string" },
+        "date": { "type": "string" },
+        "view_type": { "type": "string", "enum": ["aerienne", "sol"] },
+        "landscape_summary": { "type": "string" },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "x_pct", "y_pct", "category", "label", "clue_prompt", "explanation"],
+            "properties": {
+              "id": { "type": "string" },
+              "x_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "y_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "category": {
+                "type": "string",
+                "enum": ["froid", "energie", "foncier", "securite", "insertion"]
+              },
+              "label": { "type": "string" },
+              "clue_prompt": { "type": "string" },
+              "explanation": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "available": { "const": true } } },
+          "then": {
+            "required": ["url", "source_url", "caption", "credit", "license", "date", "view_type", "annotations"]
+          },
+          "else": {
+            "required": ["unavailable_reason"]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

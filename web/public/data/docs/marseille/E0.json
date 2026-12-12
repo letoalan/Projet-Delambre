@@ -1,0 +1,28 @@
+{
+  "zone_id": "marseille",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "Top 10 mondial en connectivité sous-marine",
+    "estimated_market_share": "< 1 % de la capacité mondiale, mais rôle stratégique de transit",
+    "connectivity_role": "Plus de 15 câbles sous-marins reliant l'Europe à l'Afrique, au Moyen-Orient et à l'Asie.",
+    "geopolitics_note": "Porte d'entrée méditerranéenne souveraine en plein essor pour l'IA en France."
+  },
+  "documents": [
+    {
+      "id": "doc:marseille:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Marseille dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

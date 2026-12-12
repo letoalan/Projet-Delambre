@@ -1,0 +1,30 @@
+{
+  "zone_id": "mumbai",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "Autorisations environnementales (portail PARIVESH — Maharashtra)",
+    "key_dossier_facts": [
+      "Déclarations de surface bâtie, besoins en eau et capacité des générateurs de secours.",
+      "Conditions de recyclage des eaux usées (STP) imposées dans les certificats environnementaux."
+    ],
+    "public_consultation": "Fiches d'instruction et décisions consultables sur le portail national PARIVESH."
+  },
+  "documents": [
+    {
+      "id": "doc:mumbai:e3:parivesh",
+      "title": "PARIVESH — Environmental Clearances (Maharashtra)",
+      "publisher": "Ministry of Environment, Forest and Climate Change (India)",
+      "date": "2025-08-18",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://parivesh.nic.in/",
+      "summary": "Portail officiel des autorisations environnementales publiques pour les projets industriels et centres de données à Navi Mumbai.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "zone_id": "dallas",
+  "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
+  "climate_1991_2020": {
+    "annual_mean_c": {
+      "min": 18.4,
+      "central": 19.3,
+      "max": 20.2,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-annual",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "normale_1991_2020"
+      ]
+    },
+    "summer_mean_c": {
+      "min": 27.8,
+      "central": 29.0,
+      "max": 30.2,
+      "unit": "°C",
+      "proof": "contexte",
+      "method": "era5-1991-2020-summer",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "saison_chaude"
+      ]
+    },
+    "days_above_30c": {
+      "min": 80.0,
+      "central": 102.0,
+      "max": 125.0,
+      "unit": "jours/an",
+      "proof": "contexte",
+      "method": "era5-1991-2020-tmax30",
+      "sources": [
+        {
+          "id": "src:era5-1991-2020",
+          "retrieved": "2026-12-12",
+          "license": "Copernicus License",
+          "url": "https://cds.climate.copernicus.eu/"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "chaleur_estivale"
+      ]
+    }
+  },
+  "water_stress": {
+    "aqueduct_category": "Moyen à élevé",
+    "aqueduct_score": {
+      "min": 2.3,
+      "central": 2.9,
+      "max": 3.5,
+      "unit": "score 0-5",
+      "proof": "contexte",
+      "method": "wri-aqueduct-4.0-bws",
+      "sources": [
+        {
+          "id": "src:wri-aqueduct-4",
+          "retrieved": "2026-12-12",
+          "license": "CC-BY-4.0",
+          "url": "https://www.wri.org/data/aqueduct-global-maps-40-data"
+        }
+      ],
+      "scope": [
+        "contexte_territorial",
+        "bassin_versant"
+      ]
+    }
+  },
+  "basin_notes": "Bassin de la Trinity River : variabilité saisonnière marquée et épisodes de sécheresse fréquents au Texas.",
+  "media": {
+    "available": true,
+    "unavailable_reason": null,
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Equinix_DA11_Exterior.jpg?width=1000",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Equinix_DA11_Exterior.jpg",
+    "caption": "Façade extérieure du centre de données Equinix DA11 à Dallas (Texas).",
+    "credit": "Wikimedia Commons — Equinix DA11 Exterior",
+    "license": "CC BY-SA 4.0",
+    "date": "2020",
+    "view_type": "sol",
+    "landscape_summary": "Architecture de centre de données métropolitain de haute densité : volume massif, façades quasiment aveugles, périmètre sécurisé et dispositifs de dissipation thermique dimensionnés pour les étés texans.",
+    "annotations": [
+      {
+        "id": "dal-1",
+        "x_pct": 50,
+        "y_pct": 42,
+        "category": "foncier",
+        "label": "Façade aveugle & volume industriel",
+        "clue_prompt": "Combien de fenêtres observez-vous sur la partie principale du bâtiment ?",
+        "explanation": "L'absence d'ouvertures vitrées limite les apports solaires (cruciaux à Dallas avec > 100 jours/an au-dessus de 30 °C) et renforce la sécurité physique des salles informatiques."
+      },
+      {
+        "id": "dal-2",
+        "x_pct": 74,
+        "y_pct": 30,
+        "category": "froid",
+        "label": "Zone technique de refroidissement",
+        "clue_prompt": "Repérez les grilles d'aération et les superstructures techniques en partie haute.",
+        "explanation": "Sous le climat chaud du Texas, l'évacuation de la chaleur exige des systèmes de refroidissement puissants qui pèsent directement sur le PUE et la consommation d'eau du site."
+      },
+      {
+        "id": "dal-3",
+        "x_pct": 32,
+        "y_pct": 72,
+        "category": "securite",
+        "label": "Périmètre sécurisé & contrôle d'accès",
+        "clue_prompt": "Observez les abords immédiats, clôtures, bornes et entrées filtrées au premier plan.",
+        "explanation": "Un centre de données est une enclave fermée : clôtures périmétriques, sas véhicules et faible nombre d'emplois sur site contrastent avec la taille du bâtiment."
+      },
+      {
+        "id": "dal-4",
+        "x_pct": 18,
+        "y_pct": 58,
+        "category": "insertion",
+        "label": "Insertion dans le tissu urbain de Dallas",
+        "clue_prompt": "Notez la faible animation humaine autour de ce bâtiment malgré son importance numérique.",
+        "explanation": "L'infrastructure cloud s'insère dans des corridors industriels et autoroutiers du Metroplex, proche des nœuds fibre (Infomart) et des sous-stations du réseau ERCOT."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "zone_id": "chine_nord",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "2e puissance mondiale de calcul IA",
+    "estimated_market_share": "~15 à 20 % de la capacité mondiale (estimation agrégée)",
+    "connectivity_role": "Dorsale nationale chinoise et programme « Eastern Data, Western Computing ».",
+    "geopolitics_note": "Écosystème cloud domestique (Alibaba, ByteDance, Tencent, DeepSeek) sous cadre souverain."
+  },
+  "documents": [
+    {
+      "id": "doc:chine_nord:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Chine (Pékin / Chine du Nord) dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

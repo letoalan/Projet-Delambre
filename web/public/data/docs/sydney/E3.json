@@ -1,0 +1,30 @@
+{
+  "zone_id": "sydney",
+  "scale": "E3",
+  "question": "Que disent les dossiers ?",
+  "resolution": "Campus / site documenté",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "case_type": "NSW Major Projects — Études d'impact (EIS) et décisions d'État",
+    "key_dossier_facts": [
+      "Dossiers complets : puissance IT, consommation d'eau estimée, bilan GES et trafic chantier.",
+      "Réponses formelles des promoteurs aux observations des riverains et agences publiques."
+    ],
+    "public_consultation": "Exposition publique systématique avec publication intégrale des contributions."
+  },
+  "documents": [
+    {
+      "id": "doc:sydney:e3:nsw",
+      "title": "NSW Major Projects Planning Portal — Data Centres",
+      "publisher": "New South Wales Department of Planning",
+      "date": "2025-11-12",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://www.planningportal.nsw.gov.au/major-projects",
+      "summary": "Études d'impact environnemental (EIS), réponses publiques et décisions d'approbation de l'État de Nouvelle-Galles du Sud.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

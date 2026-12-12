@@ -1,0 +1,411 @@
+{
+  "version": "0.1.0",
+  "usages": [
+    {
+      "id": "requete_type",
+      "label": "Requête texte type",
+      "description": "Question courte et réponse structurée d'environ 1 page.",
+      "modality": "text",
+      "turns": 1,
+      "tokens_in": {
+        "min": 80.0,
+        "central": 200.0,
+        "max": 500.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "prompt_entree"
+        ],
+        "notes": "Question d'élève ou synthèse courte."
+      },
+      "tokens_out": {
+        "min": 150.0,
+        "central": 400.0,
+        "max": 800.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "generation_sortie"
+        ]
+      },
+      "modality_energy_wh": {
+        "min": 0.0,
+        "central": 0.0,
+        "max": 0.0,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "terme_modalite"
+        ]
+      },
+      "precomputed_only": false
+    },
+    {
+      "id": "ocr_rag",
+      "label": "OCR + RAG sur dossier",
+      "description": "Extraction d'un document PDF et question avec passages injectés en contexte.",
+      "modality": "rag",
+      "turns": 1,
+      "tokens_in": {
+        "min": 2500.0,
+        "central": 6000.0,
+        "max": 14000.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "prompt_entree",
+          "contexte_rag"
+        ],
+        "notes": "Inclut les extraits récupérés dans la fenêtre de contexte."
+      },
+      "tokens_out": {
+        "min": 250.0,
+        "central": 550.0,
+        "max": 1100.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "generation_sortie"
+        ]
+      },
+      "modality_energy_wh": {
+        "min": 0.04,
+        "central": 0.12,
+        "max": 0.3,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "ocr_et_indexation"
+        ],
+        "notes": "Surcoût OCR + recherche vectorielle."
+      },
+      "precomputed_only": false
+    },
+    {
+      "id": "texte_long",
+      "label": "Analyse de texte long",
+      "description": "Lecture d'un texte de 20 à 50 pages puis rédaction d'un commentaire détaillé.",
+      "modality": "text",
+      "turns": 1,
+      "tokens_in": {
+        "min": 12000.0,
+        "central": 28000.0,
+        "max": 60000.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "prompt_entree",
+          "contexte_long"
+        ]
+      },
+      "tokens_out": {
+        "min": 600.0,
+        "central": 1400.0,
+        "max": 2800.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "generation_sortie"
+        ]
+      },
+      "modality_energy_wh": {
+        "min": 0.0,
+        "central": 0.0,
+        "max": 0.0,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "terme_modalite"
+        ]
+      },
+      "precomputed_only": false
+    },
+    {
+      "id": "image_gen",
+      "label": "Génération d'image (précalculée)",
+      "description": "Création d'une image 1024×1024 par modèle de diffusion (données précalculées uniquement en v1).",
+      "modality": "image",
+      "turns": 1,
+      "tokens_in": {
+        "min": 20.0,
+        "central": 60.0,
+        "max": 150.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "prompt_entree"
+        ]
+      },
+      "tokens_out": {
+        "min": 0.0,
+        "central": 0.0,
+        "max": 0.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "generation_sortie"
+        ]
+      },
+      "modality_energy_wh": {
+        "min": 0.8,
+        "central": 2.4,
+        "max": 5.5,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "ml-energy-diffusion-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "diffusion_image"
+        ],
+        "notes": "Hors calcul réel en v1 : fourchette précalculée issue de la littérature."
+      },
+      "precomputed_only": true
+    },
+    {
+      "id": "vibe_coding",
+      "label": "Vibe coding (session 10 tours)",
+      "description": "Itérations de programmation avec cumul de l'historique et des fichiers à chaque tour.",
+      "modality": "code_multiturn",
+      "turns": 10,
+      "tokens_in": {
+        "min": 25000.0,
+        "central": 75000.0,
+        "max": 180000.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "prompt_entree",
+          "cumul_contexte_multitours"
+        ],
+        "notes": "Somme triangulaire des tokens de contexte renvoyés sur 10 tours."
+      },
+      "tokens_out": {
+        "min": 2500.0,
+        "central": 6500.0,
+        "max": 15000.0,
+        "unit": "tokens",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "generation_sortie"
+        ]
+      },
+      "modality_energy_wh": {
+        "min": 0.0,
+        "central": 0.0,
+        "max": 0.0,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-usage-v1",
+        "sources": [
+          {
+            "id": "src:mlenergy-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ml.energy/leaderboard/"
+          },
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          }
+        ],
+        "scope": [
+          "terme_modalite"
+        ]
+      },
+      "precomputed_only": false
+    }
+  ]
+}

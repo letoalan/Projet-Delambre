@@ -1,0 +1,28 @@
+{
+  "zone_id": "gironde",
+  "scale": "E0",
+  "question": "Où se concentre le calcul ?",
+  "resolution": "Pays / marchés mondiaux",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "global_rank": "Pôle émergent français (hors métropole parisienne)",
+    "estimated_market_share": "Projet isolé (< 0,2 % mondial)",
+    "connectivity_role": "Proximité de câbles transatlantiques atterrissant sur la côte aquitaine (Amitié).",
+    "geopolitics_note": "Illustre la déconcentration des méga-projets IA hors Île-de-France vers le réseau RTE décarboné."
+  },
+  "documents": [
+    {
+      "id": "doc:gironde:e0:iea",
+      "title": "IEA — Electricity & Data Centres Global Overview",
+      "publisher": "Agence Internationale de l'Énergie (IEA)",
+      "date": "2025-04-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
+      "summary": "Concentration mondiale des capacités de calcul et place de Gironde (Gauriaguet) dans les grands marchés cloud.",
+      "scale_match": "E0",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

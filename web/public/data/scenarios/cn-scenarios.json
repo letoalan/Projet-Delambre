@@ -1,0 +1,2135 @@
+{
+  "version": "0.1.0",
+  "id": "cn-scenarios",
+  "title": "Chantier modèles chinois — Scénarios A, B et C",
+  "description": "Comparaison de la chaîne modèle → zone → énergie → carbone → eau sur des modèles chinois (API DeepSeek, Qwen multi-régions Alibaba Cloud, poids ouverts hébergés ailleurs).",
+  "entries": [
+    {
+      "id": "cn-a-deepseek-r1-chine",
+      "label": "Scénario A1 — DeepSeek-R1 / V4 (raisonnement MoE, zone Chine estimée)",
+      "usage_id": "requete_type",
+      "model_id": "deepseek_r1_v4",
+      "zone_id": "chine_nord",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 2.1888,
+        "central": 24.5025,
+        "max": 119.195,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 1.072512,
+        "central": 13.7214,
+        "max": 76.2848,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 4.066932,
+        "central": 84.942,
+        "max": 725.102917,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.564852,
+        "central": 16.335,
+        "max": 188.725417,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 3.50208,
+        "central": 68.607,
+        "max": 536.3775,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4612,
+        "usage": 0.4071,
+        "pue": 0.0648,
+        "grid": 0.0669
+      },
+      "notes": "Zone estimée, fiabilité réduite : moyenne nationale Ember Chine (preuve modelise)."
+    },
+    {
+      "id": "cn-a-deepseek-v3-chine",
+      "label": "Scénario A2 — DeepSeek-V3 / V4 (généraliste MoE, zone Chine estimée)",
+      "usage_id": "requete_type",
+      "model_id": "deepseek_v3_v4",
+      "zone_id": "chine_nord",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.1764,
+        "central": 1.2366,
+        "max": 6.4015,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.086436,
+        "central": 0.692496,
+        "max": 4.09696,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.327763,
+        "central": 4.28688,
+        "max": 38.942458,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.045523,
+        "central": 0.8244,
+        "max": 10.135708,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.28224,
+        "central": 3.46248,
+        "max": 28.80675,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:deepseek-privacy",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4481,
+        "usage": 0.4191,
+        "pue": 0.0653,
+        "grid": 0.0675
+      },
+      "notes": "Isole le surcoût de la chaîne de pensée face à DeepSeek-R1/V4 sur la même zone."
+    },
+    {
+      "id": "cn-a-kimi-k2-chine",
+      "label": "Scénario A3 — Kimi K2 (Moonshot AI, MoE 1T / 32B actifs)",
+      "usage_id": "requete_type",
+      "model_id": "kimi_k2",
+      "zone_id": "chine_nord",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.16644,
+        "central": 1.3932,
+        "max": 8.42425,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.081556,
+        "central": 0.780192,
+        "max": 5.39152,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.309256,
+        "central": 4.82976,
+        "max": 51.247521,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.042952,
+        "central": 0.9288,
+        "max": 13.338396,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.266304,
+        "central": 3.90096,
+        "max": 37.909125,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.5051,
+        "usage": 0.3755,
+        "pue": 0.0587,
+        "grid": 0.0607
+      },
+      "notes": "Modèle frontière agentique 1T MoE (32B actifs par token)."
+    },
+    {
+      "id": "cn-a-glm5-chine",
+      "label": "Scénario A4 — GLM-5 (Zhipu AI, MoE 744B / 42B actifs, MIT)",
+      "usage_id": "requete_type",
+      "model_id": "glm5_zhipu",
+      "zone_id": "chine_nord",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.21528,
+        "central": 1.7982,
+        "max": 10.602,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.105487,
+        "central": 1.006992,
+        "max": 6.78528,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.400004,
+        "central": 6.23376,
+        "max": 64.4955,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.055556,
+        "central": 1.1988,
+        "max": 16.7865,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.344448,
+        "central": 5.03496,
+        "max": 47.709,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0 / Documentation publique",
+            "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4977,
+        "usage": 0.3811,
+        "pue": 0.0596,
+        "grid": 0.0616
+      },
+      "notes": "Modèle ouvert MIT entraîné sur accélérateurs Huawei Ascend."
+    },
+    {
+      "id": "cn-b-qwen3-30b-singapour",
+      "label": "Scénario B1 — Qwen 3 30B-A3B MoE sur Alibaba Cloud Singapour",
+      "usage_id": "requete_type",
+      "model_id": "qwen3_30b_ali",
+      "zone_id": "singapour",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.035868,
+        "central": 0.24024,
+        "max": 1.15292,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.012912,
+        "central": 0.098018,
+        "max": 0.524579,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.037177,
+        "central": 0.48776,
+        "max": 4.205323,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.008482,
+        "central": 0.1274,
+        "max": 1.323023,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.028694,
+        "central": 0.36036,
+        "max": 2.8823,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.444,
+        "usage": 0.4417,
+        "pue": 0.0524,
+        "grid": 0.0619
+      },
+      "notes": "Même modèle (Qwen 3 30B-A3B), région Singapour déclarée."
+    },
+    {
+      "id": "cn-b-qwen3-30b-virginie",
+      "label": "Scénario B2 — Qwen 3 30B-A3B MoE sur Alibaba Cloud Virginie (Ashburn)",
+      "usage_id": "requete_type",
+      "model_id": "qwen3_30b_ali",
+      "zone_id": "ashburn",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.032928,
+        "central": 0.22204,
+        "max": 1.07502,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.00922,
+        "central": 0.076604,
+        "max": 0.451508,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.052064,
+        "central": 0.610792,
+        "max": 5.021879,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.005965,
+        "central": 0.1001,
+        "max": 1.151807,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.046099,
+        "central": 0.510692,
+        "max": 3.870072,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4228,
+        "usage": 0.4206,
+        "pue": 0.0539,
+        "grid": 0.1027
+      },
+      "notes": "Même modèle (Qwen 3 30B-A3B), région États-Unis Est déclarée : isole l'effet de réseau."
+    },
+    {
+      "id": "cn-b-qwen3-30b-pekin",
+      "label": "Scénario B3 — Qwen 3 30B-A3B MoE sur Alibaba Cloud Pékin",
+      "usage_id": "requete_type",
+      "model_id": "qwen3_30b_ali",
+      "zone_id": "chine_nord",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.03528,
+        "central": 0.2457,
+        "max": 1.20745,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.017287,
+        "central": 0.137592,
+        "max": 0.772768,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.065553,
+        "central": 0.85176,
+        "max": 7.345321,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.009105,
+        "central": 0.1638,
+        "max": 1.911796,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.056448,
+        "central": 0.68796,
+        "max": 5.433525,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4328,
+        "usage": 0.4306,
+        "pue": 0.0672,
+        "grid": 0.0694
+      },
+      "notes": "Même modèle (Qwen 3 30B-A3B), région Pékin déclarée : moyenne nationale Ember Chine."
+    },
+    {
+      "id": "cn-b-qwen3-235b-singapour",
+      "label": "Scénario B4 — Qwen 3 235B-A22B MoE (flagship) sur Alibaba Cloud Singapour",
+      "usage_id": "requete_type",
+      "model_id": "qwen3_235b_ali",
+      "zone_id": "singapour",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.095648,
+        "central": 0.66,
+        "max": 3.552,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.034433,
+        "central": 0.26928,
+        "max": 1.61616,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.099138,
+        "central": 1.34,
+        "max": 12.956066,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.022619,
+        "central": 0.35,
+        "max": 4.076066,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "consommation"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.076518,
+        "central": 0.99,
+        "max": 8.88,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "consommation"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.4805,
+        "usage": 0.4128,
+        "pue": 0.0489,
+        "grid": 0.0578
+      },
+      "notes": "Compare l'effet de taille active (3B vs 22B actifs) sur la même région déclarée."
+    },
+    {
+      "id": "cn-c-open-marseille",
+      "label": "Scénario C — Poids ouverts chinois (Qwen 3 / Kimi K2) hébergés en France (Marseille)",
+      "usage_id": "requete_type",
+      "model_id": "qwen3_30b_ali",
+      "zone_id": "marseille",
+      "context_multiplier": 1.0,
+      "energy_wh": {
+        "min": 0.03381,
+        "central": 0.2275,
+        "max": 1.0906,
+        "unit": "Wh",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "co2_g": {
+        "min": 0.001082,
+        "central": 0.01183,
+        "max": 0.092701,
+        "unit": "gCO2eq",
+        "proof": "modelise",
+        "method": "delambre-interval-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          },
+          {
+            "id": "src:ember-grid-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://ember-energy.org/data/yearly-electricity-data/"
+          }
+        ],
+        "scope": [
+          "location_based",
+          "inference_gpu",
+          "pue_inclus"
+        ]
+      },
+      "water_ml": {
+        "min": 0.057719,
+        "central": 0.66066,
+        "max": 5.277556,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-total-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "production_electricite",
+          "mixte"
+        ]
+      },
+      "water_site_ml": {
+        "min": 0.003622,
+        "central": 0.06916,
+        "max": 0.806096,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-site-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "refroidissement_site",
+          "mixte"
+        ]
+      },
+      "water_grid_ml": {
+        "min": 0.054096,
+        "central": 0.5915,
+        "max": 4.47146,
+        "unit": "mL",
+        "proof": "modelise",
+        "method": "delambre-water-grid-v1",
+        "sources": [
+          {
+            "id": "src:ecologits-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://ecologits.ai/latest/methodology/"
+          },
+          {
+            "id": "src:cn-frontier-2026",
+            "retrieved": "2026-12-12",
+            "license": "Apache-2.0 / MIT / Documentation publique",
+            "url": "https://qwenlm.github.io/"
+          },
+          {
+            "id": "src:alibaba-cloud-docs",
+            "retrieved": "2026-12-12",
+            "license": "Documentation publique",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/"
+          },
+          {
+            "id": "src:reasoning-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2505.09598"
+          },
+          {
+            "id": "src:wue-literature-2025",
+            "retrieved": "2026-12-12",
+            "license": "CC-BY-4.0",
+            "url": "https://arxiv.org/abs/2304.03271"
+          }
+        ],
+        "scope": [
+          "production_electricite",
+          "mixte"
+        ]
+      },
+      "variance_shares": {
+        "model": 0.367,
+        "usage": 0.3651,
+        "pue": 0.0439,
+        "grid": 0.224
+      },
+      "notes": "Le fournisseur d'accueil (ici France) détermine le lieu et le mix électrique, pas le concepteur du modèle."
+    }
+  ]
+}

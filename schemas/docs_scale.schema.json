@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/docs_scale.schema.json",
+  "title": "ScaleDocuments",
+  "type": "object",
+  "required": ["zone_id", "scale", "question", "resolution", "available", "documents"],
+  "properties": {
+    "zone_id": { "type": "string", "minLength": 1 },
+    "scale": { "type": "string", "enum": ["E0", "E1", "E2", "E3"] },
+    "question": { "type": "string" },
+    "resolution": { "type": "string" },
+    "available": { "type": "boolean" },
+    "unavailable_reason": { "type": ["string", "null"] },
+    "scale_data": {
+      "type": "object",
+      "description": "Indicateurs structurés propres à l'échelle (E0 mondial, E1 réseau/mix, E2 cluster, E3 dossier site)."
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "publisher", "date", "language", "proof", "url", "summary", "scale_match"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "date": { "type": "string" },
+          "language": { "type": "string" },
+          "proof": {
+            "type": "string",
+            "enum": ["mesure", "declare", "modelise", "contexte", "rapporte", "non_determinable"]
+          },
+          "url": { "type": "string" },
+          "summary": { "type": "string" },
+          "scale_match": { "type": "string", "enum": ["E0", "E1", "E2", "E3"] },
+          "verified_date": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

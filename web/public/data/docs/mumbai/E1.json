@@ -1,0 +1,35 @@
+{
+  "zone_id": "mumbai",
+  "scale": "E1",
+  "question": "De quelle électricité dispose-t-il ?",
+  "resolution": "Zone de réseau électrique",
+  "available": true,
+  "unavailable_reason": null,
+  "scale_data": {
+    "grid_operator": "POSOCO / Western Regional Load Despatch Centre",
+    "mix_pct": {
+      "charbon": 71,
+      "solaire": 11,
+      "eolien": 9,
+      "hydraulique": 5,
+      "nucleaire": 2,
+      "gaz": 2
+    },
+    "grid_tension": "Intensité carbone élevée ; forte croissance de la demande urbaine et industrielle du Maharashtra.",
+    "policy_frame": "Incitations publiques aux PPA renouvelables (hors périmètre location-based affiché ici)."
+  },
+  "documents": [
+    {
+      "id": "doc:mumbai:e1:ember",
+      "title": "Ember — Mix électrique et intensité carbone (IN-WE)",
+      "publisher": "Ember Energy",
+      "date": "2025-06-01",
+      "language": "en",
+      "proof": "rapporte",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "summary": "Structure de production électrique et intensité location-based pour la zone réseau IN-WE.",
+      "scale_match": "E1",
+      "verified_date": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/grid.schema.json",
+  "title": "Grid",
+  "type": "object",
+  "required": ["version", "accounting_method", "grids"],
+  "properties": {
+    "version": { "type": "string" },
+    "accounting_method": { "const": "location-based" },
+    "grids": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["grid_zone", "label", "carbon_intensity_g_per_kwh", "mix_summary"],
+        "properties": {
+          "grid_zone": { "type": "string" },
+          "label": { "type": "string" },
+          "carbon_intensity_g_per_kwh": { "$ref": "measure.schema.json" },
+          "mix_summary": { "type": "string" },
+          "reference_year": { "type": ["integer", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
