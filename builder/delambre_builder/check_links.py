@@ -26,7 +26,7 @@ def check_url(url: str, timeout: float = 10.0) -> dict[str, Any]:
             return {"url": url, "ok": False, "status": err.code, "error": str(err), "method": method}
         except URLError as err:
             return {"url": url, "ok": False, "status": None, "error": str(err.reason), "method": method}
-        except Exception as err:
+        except (OSError, ValueError) as err:
             return {"url": url, "ok": False, "status": None, "error": str(err), "method": method}
     return {"url": url, "ok": False, "status": None, "error": "Échec HEAD/GET"}
 
