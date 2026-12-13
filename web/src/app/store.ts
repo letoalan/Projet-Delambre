@@ -5,6 +5,7 @@ import type { DelambreDataset } from "../services/dataLoader";
 
 export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark";
 export type WeightMode = "sourced" | "manual";
+export type MobileTab = "map" | "params" | "docs" | "more";
 
 export interface DelambreState {
   dataset: DelambreDataset | null;
@@ -21,6 +22,7 @@ export interface DelambreState {
   pinnedZoneId: string | null;
   activeScale: ScaleId;
   viewMode: MainViewMode;
+  mobileTab: MobileTab;
   reducedMotion: boolean;
   externalImageryUrl: string;
   activeFactorFilter: keyof VarianceShares | null;
@@ -37,6 +39,7 @@ export interface DelambreState {
   togglePinZone: (zoneId: string) => void;
   setActiveScale: (scale: ScaleId) => void;
   setViewMode: (mode: MainViewMode) => void;
+  setMobileTab: (tab: MobileTab) => void;
   toggleReducedMotion: () => void;
   setExternalImageryUrl: (url: string) => void;
   setActiveFactorFilter: (factor: keyof VarianceShares | null) => void;
@@ -63,6 +66,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
   pinnedZoneId: null,
   activeScale: "E0",
   viewMode: "globe",
+  mobileTab: "map",
   reducedMotion: prefersReducedMotion,
   externalImageryUrl: "",
   activeFactorFilter: null,
@@ -143,6 +147,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
       return { activeScale };
     }),
   setViewMode: (viewMode) => set({ viewMode }),
+  setMobileTab: (mobileTab) => set({ mobileTab }),
   toggleReducedMotion: () => set((state) => ({ reducedMotion: !state.reducedMotion })),
   setExternalImageryUrl: (externalImageryUrl) => set({ externalImageryUrl }),
   setActiveFactorFilter: (activeFactorFilter) =>

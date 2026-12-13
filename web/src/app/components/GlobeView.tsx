@@ -108,6 +108,7 @@ export const GlobeView: React.FC<Props> = ({
   const [mapReady, setMapReady] = useState(false);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [cardOpen, setCardOpen] = useState(true);
+  const [sheetExpanded, setSheetExpanded] = useState(false);
   const [showSources, setShowSources] = useState(false);
   const [showImageryInput, setShowImageryInput] = useState(false);
   const [markerScreen, setMarkerScreen] = useState<{ x: number; y: number } | null>(null);
@@ -120,6 +121,7 @@ export const GlobeView: React.FC<Props> = ({
     pinnedZoneId,
     togglePinZone,
     weightMode,
+    setMobileTab,
   } = useDelambreStore();
 
   const updateProjectionCoords = useCallback(() => {
@@ -405,114 +407,148 @@ export const GlobeView: React.FC<Props> = ({
         </aside>
       )}
 
-      {/* §1.1 — Fiche flottante unique ancrée à la zone active */}
+      {/* §1.1 — Fiche flottante unique ancrée à la zone active (bottom sheet repliable sur smartphone) */}
       {cardOpen && (
         <aside
-          className={isNarrow ? "floating-infographic bottom-sheet" : "floating-infographic"}
+          className={
+            isNarrow
+              ? sheetExpanded
+                ? "floating-infographic bottom-sheet is-expanded"
+                : "floating-infographic bottom-sheet is-collapsed"
+              : "floating-infographic"
+          }
           style={isNarrow ? undefined : { left: `${cardLeft}px`, top: `${cardTop}px`, width: `${cardWidth}px` }}
           aria-live="polite"
           aria-label={`Fiche d'estimation pour ${activeZone.name}`}
         >
-          {/* 1. Nom de la zone et échelle */}
-          <div className="info-head">
-            <div>
-              <h3>
-                {activeZone.name} · {SCALE_LABELS[activeScale]}
-              </h3>
-              <p className="subtext">
-                {activeZone.country} · Réseau {activeZone.grid_zone}
-              </p>
-            </div>
+          {isNarrow && (
             <button
               type="button"
-              className="icon-close-btn"
-              onClick={() => setCardOpen(false)}
-              aria-label="Fermer la fiche flottante (Échap)"
-              title="Fermer (Échap)"
+              className="sheet-handle-btn"
+              onClick={() => setSheetExpanded((v) => !v)}
+              aria-expanded={sheetExpanded}
             >
-              ✕
+              <span className="sheet-handle-bar" aria-hidden="true" />
+              <span className="sheet-handle-label">
+                {activeZone.name} · {SCALE_LABELS[activeScale]} —{" "}
+                {sheetExpanded ? "Réduire ▾" : "Voir les fourchettes ▴"}
+              </span>
             </button>
-          </div>
-
-          {activeZone.estimated_zone_warning && (
-            <p className="badge badge-warn">
-              {activeZone.warning_banner ?? "Zone estimée, fiabilité réduite"}
-            </p>
           )}
 
-          {/* 2. Trois barres de fourchette (énergie, CO₂, eau totale) */}
-          {activeCalc && (
-            <div className="floating-bars">
-              <RangeBarChart
-                label="Énergie (PUE inclus)"
-                interval={activeCalc.energyWh}
-                unit="Wh"
-                proof={activeCalc.proof}
-                compact
-              />
-              <RangeBarChart
-                label="CO₂ (location-based)"
-                interval={activeCalc.co2G}
-                unit="gCO₂eq"
-                proof={activeCalc.co2G ? activeCalc.proof : "non_determinable"}
-                missingReason={activeCalc.co2NonDeterminableReason}
-                compact
-              />
-              <RangeBarChart
-                label={`Eau totale (${activeCalc.waterBasis})`}
-                interval={activeCalc.waterTotalMl}
-                unit="mL"
-                proof={activeCalc.proof}
-                compact
-              />
-            </div>
-          )}
+          {(!isNarrow || sheetExpanded) && (
+            <>
+              {/* 1. Nom de la zone et échelle */}
+              <div className="info-head">
+                <div>
+                  <h3>
+                    {activeZone.name} · {SCALE_LABELS[activeScale]}
+                  </h3>
+                  <p className="subtext">
+                    {activeZone.country} · Réseau {activeZone.grid_zone}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="icon-close-btn"
+                  onClick={() => (isNarrow ? setSheetExpanded(false) : setCardOpen(false))}
+                  aria-label="Fermer la fiche flottante (Échap)"
+                  title="Fermer (Échap)"
+                >
+                  ✕
+                </button>
+              </div>
 
-          {/* 3. Badge de preuve + 4. Ligne Zone probable — source · date */}
-          <div className="floating-meta-row">
-            <ProofBadge proof={activeCalc?.proof ?? "non_determinable"} />
-            <span className="subtext">
-              Zone : probable ({weightPct} %) — {weightSourceLabel}
-            </span>
-          </div>
+              {activeZone.estimated_zone_warning && (
+                <p className="badge badge-warn">
+                  {activeZone.warning_banner ?? "Zone estimée, fiabilité réduite"}
+                </p>
+              )}
 
-          {/* §1.2 — Carte ancrée « E3 non disponible : pourquoi » */}
-          {!activeZone.e3_available && activeZone.e3_unavailable_reason && (
-            <div className="e3-locked-note" role="note">
-              <strong>🔒 E3 non disponible :</strong> {activeZone.e3_unavailable_reason}
-            </div>
-          )}
+              {/* 2. Trois barres de fourchette (énergie, CO₂, eau totale) */}
+              {activeCalc && (
+                <div className="floating-bars">
+                  <RangeBarChart
+                    label="Énergie (PUE inclus)"
+                    interval={activeCalc.energyWh}
+                    unit="Wh"
+                    proof={activeCalc.proof}
+                    compact
+                  />
+                  <RangeBarChart
+                    label="CO₂ (location-based)"
+                    interval={activeCalc.co2G}
+                    unit="gCO₂eq"
+                    proof={activeCalc.co2G ? activeCalc.proof : "non_determinable"}
+                    missingReason={activeCalc.co2NonDeterminableReason}
+                    compact
+                  />
+                  <RangeBarChart
+                    label={`Eau totale (${activeCalc.waterBasis})`}
+                    interval={activeCalc.waterTotalMl}
+                    unit="mL"
+                    proof={activeCalc.proof}
+                    compact
+                  />
+                </div>
+              )}
 
-          {/* 5. Boutons Sources et Épingler */}
-          <div className="floating-actions">
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => setShowSources((v) => !v)}
-              aria-expanded={showSources}
-            >
-              {showSources ? "Masquer sources" : "Sources"}
-            </button>
-            <button
-              type="button"
-              className={pinnedZoneId === activeZone.id ? "btn-primary" : "btn-ghost"}
-              onClick={() => togglePinZone(activeZone.id)}
-              aria-pressed={pinnedZoneId === activeZone.id}
-            >
-              {pinnedZoneId === activeZone.id ? "📌 Épinglée" : "Épingler"}
-            </button>
-          </div>
+              {/* 3. Badge de preuve + 4. Ligne Zone probable — source · date */}
+              <div className="floating-meta-row">
+                <ProofBadge proof={activeCalc?.proof ?? "non_determinable"} />
+                <span className="subtext">
+                  Zone : probable ({weightPct} %) — {weightSourceLabel}
+                </span>
+              </div>
 
-          {showSources && (
-            <div className="sources-drawer">
-              <p className="subtext">
-                <strong>Méthode :</strong> fourchettes par intervalles (ML.ENERGY, EcoLogits, Ember
-                Yearly Electricity Data, littérature WUE/EWIF) · collecte 2026-12-12.
-              </p>
-              <p className="subtext">
-                <strong>Régions cloud rattachées :</strong> {activeZone.cloud_regions.join(", ")}
-              </p>
-            </div>
+              {/* §1.2 — Carte ancrée « E3 non disponible : pourquoi » */}
+              {!activeZone.e3_available && activeZone.e3_unavailable_reason && (
+                <div className="e3-locked-note" role="note">
+                  <strong>🔒 E3 non disponible :</strong> {activeZone.e3_unavailable_reason}
+                </div>
+              )}
+
+              {/* 5. Boutons Sources, Épingler et lien direct Dossiers sur mobile */}
+              <div className="floating-actions">
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setShowSources((v) => !v)}
+                  aria-expanded={showSources}
+                >
+                  {showSources ? "Masquer sources" : "Sources"}
+                </button>
+                <button
+                  type="button"
+                  className={pinnedZoneId === activeZone.id ? "btn-primary" : "btn-ghost"}
+                  onClick={() => togglePinZone(activeZone.id)}
+                  aria-pressed={pinnedZoneId === activeZone.id}
+                >
+                  {pinnedZoneId === activeZone.id ? "📌 Épinglée" : "Épingler"}
+                </button>
+                {isNarrow && (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => setMobileTab("docs")}
+                  >
+                    Dossiers →
+                  </button>
+                )}
+              </div>
+
+              {showSources && (
+                <div className="sources-drawer">
+                  <p className="subtext">
+                    <strong>Méthode :</strong> fourchettes par intervalles (ML.ENERGY, EcoLogits, Ember
+                    Yearly Electricity Data, littérature WUE/EWIF) · collecte 2026-12-12.
+                  </p>
+                  <p className="subtext">
+                    <strong>Régions cloud rattachées :</strong> {activeZone.cloud_regions.join(", ")}
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </aside>
       )}

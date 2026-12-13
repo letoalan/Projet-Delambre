@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import {
   aggregateWeightedZones,
   calculateForZone,
+  formatSigFr,
+  scaleUnitInterval,
   type ZoneCalculation,
 } from "./core/calc";
 import { loadCoreDataset } from "./services/dataLoader";
@@ -37,17 +39,20 @@ export const App: React.FC = () => {
     activeZoneId,
     activeScale,
     viewMode,
+    mobileTab,
     reducedMotion,
     setDataset,
     setError,
     setActiveZoneId,
     setActiveScale,
     setViewMode,
+    setMobileTab,
     toggleReducedMotion,
   } = useDelambreStore();
 
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [scenariosMenuOpen, setScenariosMenuOpen] = useState(false);
+  const [mobileKpiExpanded, setMobileKpiExpanded] = useState(false);
 
   useEffect(() => {
     loadCoreDataset()
@@ -141,6 +146,11 @@ export const App: React.FC = () => {
     );
   }
 
+  // Résumé compact 1 ligne pour la barre KPI mobile
+  const eScaled = scaleUnitInterval(weighted.energyWh, "Wh");
+  const cScaled = weighted.co2G ? scaleUnitInterval(weighted.co2G, "gCO₂eq") : null;
+  const wScaled = scaleUnitInterval(weighted.waterTotalMl, "mL");
+
   return (
     <div className={reducedMotion ? "app-shell no-motion" : "app-shell"}>
       <a href="#main-content" className="skip-link">
@@ -150,13 +160,18 @@ export const App: React.FC = () => {
       <header className="topbar">
         <div className="brand">
           <h1>Delambre</h1>
-          <span className="tagline">
+          <span className="tagline desktop-only">
             Inférence IA distante · fourchettes sourcées · géographie par échelles
           </span>
         </div>
 
-        {/* §3 P2 — Regroupement Scénarios Chine + Banc d'essai sous un menu « Scénarios » */}
-        <nav className="mode-nav" aria-label="Vues principales">
+        {/* Badge zone active compact sur mobile */}
+        <span className="mobile-only mobile-zone-pill">
+          {activeZone.name.split(" / ")[0].split(" (")[0]} · {activeScale}
+        </span>
+
+        {/* Navigation desktop */}
+        <nav className="mode-nav desktop-only" aria-label="Vues principales">
           <button
             type="button"
             className={viewMode === "globe" ? "tab-btn active" : "tab-btn"}
@@ -223,7 +238,7 @@ export const App: React.FC = () => {
           </div>
         </nav>
 
-        <div className="topbar-actions">
+        <div className="topbar-actions desktop-only">
           <button
             type="button"
             className="btn-ghost"
@@ -238,8 +253,34 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* §2.1 & §3 — Barre de KPI avec 3 barres de fourchette alignées + Build & sources */}
-      <section className="summary-bar" aria-label="Fourchettes pondérées globales" aria-live="polite">
+      {/* Bandeau KPI mobile ultra-compact sur 1 ligne (dépliable au toucher) */}
+      <button
+        type="button"
+        className="mobile-only mobile-kpi-strip"
+        onClick={() => setMobileKpiExpanded((v) => !v)}
+        aria-expanded={mobileKpiExpanded}
+        aria-label="Afficher ou masquer le détail des fourchettes globales"
+      >
+        <span>
+          ⚡ {formatSigFr(eScaled.min)}–{formatSigFr(eScaled.max)} {eScaled.unit}
+        </span>
+        <span>
+          ☁ {cScaled ? `${formatSigFr(cScaled.min)}–${formatSigFr(cScaled.max)} ${cScaled.unit}` : "N/D"}
+        </span>
+        <span>
+          💧 {formatSigFr(wScaled.min)}–{formatSigFr(wScaled.max)} {wScaled.unit}
+        </span>
+        <span aria-hidden="true" className="mobile-kpi-chevron">
+          {mobileKpiExpanded ? "▴" : "▾"}
+        </span>
+      </button>
+
+      {/* Barre de KPI complète (toujours visible sur desktop, dépliable sur mobile) */}
+      <section
+        className={mobileKpiExpanded ? "summary-bar is-mobile-open" : "summary-bar"}
+        aria-label="Fourchettes pondérées globales"
+        aria-live="polite"
+      >
         <RangeBarChart
           label="Énergie (inférence + PUE)"
           interval={weighted.energyWh}
@@ -288,10 +329,60 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      <div className="workspace-grid">
-        <LeftPanel dataset={dataset} />
+      <div className={`workspace-grid mobile-tab-${mobileTab}`}>
+        <div className="pane-wrap pane-left">
+          <LeftPanel dataset={dataset} />
+        </div>
 
-        <main id="main-content" className="main-stage">
+        <main id="main-content" className="main-stage pane-wrap pane-main">
+          {/* Barre de sous-vues dans l'onglet mobile « Plus » */}
+          {mobileTab === "more" && (
+            <div className="mobile-only mobile-more-bar">
+              <div className="mobile-sub-tabs" role="tablist" aria-label="Autres vues">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "table"}
+                  className={viewMode === "table" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => setViewMode("table")}
+                >
+                  Tableau
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "scenarios"}
+                  className={viewMode === "scenarios" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => setViewMode("scenarios")}
+                >
+                  Scénarios Chine
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "benchmark"}
+                  className={viewMode === "benchmark" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => setViewMode("benchmark")}
+                >
+                  Banc d'essai
+                </button>
+              </div>
+              <div className="mobile-utility-row">
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={toggleReducedMotion}
+                  aria-pressed={reducedMotion}
+                >
+                  {reducedMotion ? "Animations réduites : ON" : "Réduire animations"}
+                </button>
+                <button type="button" className="btn-ghost" onClick={handleSaveSession}>
+                  Exporter JSON
+                </button>
+              </div>
+            </div>
+          )}
+
           <Suspense
             fallback={
               <div className="loading-screen" aria-busy="true">
@@ -315,7 +406,10 @@ export const App: React.FC = () => {
                 perZone={perZone}
                 weights={zoneWeights}
                 activeZoneId={activeZone.id}
-                onSelectZone={setActiveZoneId}
+                onSelectZone={(zid) => {
+                  setActiveZoneId(zid);
+                  setMobileTab("docs");
+                }}
               />
             )}
             {viewMode === "scenarios" && (
@@ -324,6 +418,7 @@ export const App: React.FC = () => {
                 onInspectZone={(zid) => {
                   setActiveZoneId(zid);
                   setViewMode("globe");
+                  setMobileTab("map");
                 }}
               />
             )}
@@ -331,15 +426,63 @@ export const App: React.FC = () => {
           </Suspense>
         </main>
 
-        <RightPanel
-          zones={dataset.zones}
-          perZone={perZone}
-          activeZone={activeZone}
-          activeScale={activeScale}
-          onSelectScale={setActiveScale}
-          variance={perZone[activeZone.id]?.variance ?? weighted.variance}
-        />
+        <div className="pane-wrap pane-right">
+          <RightPanel
+            zones={dataset.zones}
+            perZone={perZone}
+            activeZone={activeZone}
+            activeScale={activeScale}
+            onSelectScale={setActiveScale}
+            variance={perZone[activeZone.id]?.variance ?? weighted.variance}
+          />
+        </div>
       </div>
+
+      {/* Barre de navigation inférieure fixe pour smartphones (<= 960px) */}
+      <nav className="mobile-only mobile-bottom-nav" aria-label="Navigation mobile">
+        <button
+          type="button"
+          className={mobileTab === "map" ? "bottom-nav-btn active" : "bottom-nav-btn"}
+          aria-current={mobileTab === "map" ? "page" : undefined}
+          onClick={() => {
+            setViewMode("globe");
+            setMobileTab("map");
+          }}
+        >
+          <span aria-hidden="true" className="bottom-nav-icon">🌍</span>
+          <span>Carte</span>
+        </button>
+        <button
+          type="button"
+          className={mobileTab === "params" ? "bottom-nav-btn active" : "bottom-nav-btn"}
+          aria-current={mobileTab === "params" ? "page" : undefined}
+          onClick={() => setMobileTab("params")}
+        >
+          <span aria-hidden="true" className="bottom-nav-icon">🎛</span>
+          <span>Paramètres</span>
+        </button>
+        <button
+          type="button"
+          className={mobileTab === "docs" ? "bottom-nav-btn active" : "bottom-nav-btn"}
+          aria-current={mobileTab === "docs" ? "page" : undefined}
+          onClick={() => setMobileTab("docs")}
+        >
+          <span aria-hidden="true" className="bottom-nav-icon">📚</span>
+          <span>Dossiers</span>
+        </button>
+        <button
+          type="button"
+          className={mobileTab === "more" ? "bottom-nav-btn active" : "bottom-nav-btn"}
+          aria-current={mobileTab === "more" ? "page" : undefined}
+          onClick={() => {
+            if (viewMode === "globe") setViewMode("table");
+            setMobileTab("more");
+          }}
+        >
+          <span aria-hidden="true" className="bottom-nav-icon">📊</span>
+          <span>Plus</span>
+        </button>
+      </nav>
     </div>
   );
 };
