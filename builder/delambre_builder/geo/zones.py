@@ -2,14 +2,28 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from delambre_builder.measure import make_measure
 from delambre_builder.sources.registry import SourceRegistry
 
 
+def _load_nominatim_coords() -> dict[str, list[float]]:
+    cache = Path(__file__).resolve().parents[3] / "data-raw" / "zones_geocoded_nominatim.json"
+    if not cache.exists():
+        return {}
+    data = json.loads(cache.read_text(encoding="utf-8"))
+    return {zid: [entry["lon"], entry["lat"]] for zid, entry in data.get("zones", {}).items()}
+
+
 def build_zones(registry: SourceRegistry) -> dict[str, Any]:
     wue_src = [registry.ref("src:wue-literature-2025")]
+    nom_coords = _load_nominatim_coords()
+
+    def coords(zone_id: str, fallback: list[float]) -> list[float]:
+        return nom_coords.get(zone_id, fallback)
 
     def pue(lo: float, mid: float, hi: float, proof: str = "modelise") -> dict[str, Any]:
         return make_measure(
@@ -32,7 +46,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "États-Unis",
                 "continent": "Ameriques",
                 "hemisphere": "Nord",
-                "coordinates": [-77.4875, 39.0438],
+                "coordinates": coords("ashburn", [-77.4875, 39.0438]),
                 "grid_zone": "US-PJM-VA",
                 "cloud_regions": ["us-east-1", "eastus", "us-east4"],
                 "role": "Premier marché mondial, référence États-Unis, région cloud la plus déclarée",
@@ -49,7 +63,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "États-Unis",
                 "continent": "Ameriques",
                 "hemisphere": "Nord",
-                "coordinates": [-96.797, 32.7767],
+                "coordinates": coords("dallas", [-96.797, 32.7767]),
                 "grid_zone": "US-TEX-ERCO",
                 "cloud_regions": ["us-south", "southcentralus", "us-south1"],
                 "role": "Réseau en forte tension, rapports publics d'ERCOT",
@@ -66,7 +80,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Irlande",
                 "continent": "Europe",
                 "hemisphere": "Nord",
-                "coordinates": [-6.2603, 53.3498],
+                "coordinates": coords("dublin", [-6.2603, 53.3498]),
                 "grid_zone": "IE",
                 "cloud_regions": ["eu-west-1", "northeurope"],
                 "role": "Cas européen de saturation du réseau électrique",
@@ -83,7 +97,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Royaume-Uni",
                 "continent": "Europe",
                 "hemisphere": "Nord",
-                "coordinates": [-0.595, 51.5105],
+                "coordinates": coords("londres", [-0.595, 51.5105]),
                 "grid_zone": "GB",
                 "cloud_regions": ["eu-west-2", "uksouth", "europe-west2"],
                 "role": "Contrainte réseau et données d'urbanisme ouvertes",
@@ -100,7 +114,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "France",
                 "continent": "Europe",
                 "hemisphere": "Nord",
-                "coordinates": [5.3698, 43.2965],
+                "coordinates": coords("marseille", [5.3698, 43.2965]),
                 "grid_zone": "FR",
                 "cloud_regions": ["fr-mrs", "europe-west9-alt"],
                 "role": "Hub méditerranéen de câbles sous-marins, régime français documenté",
@@ -117,7 +131,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "France",
                 "continent": "Europe",
                 "hemisphere": "Nord",
-                "coordinates": [-0.417, 45.044],
+                "coordinates": coords("gironde", [-0.417, 45.044]),
                 "grid_zone": "FR",
                 "cloud_regions": ["fr-bod-projet"],
                 "role": "Projet de grande taille, conflit d'usage de l'eau documenté localement",
@@ -134,7 +148,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Inde",
                 "continent": "Asie",
                 "hemisphere": "Nord",
-                "coordinates": [73.0297, 19.033],
+                "coordinates": coords("mumbai", [73.0297, 19.033]),
                 "grid_zone": "IN-WE",
                 "cloud_regions": ["ap-south-1", "centralindia", "asia-south1"],
                 "role": "Hub indien, autorisations environnementales publiques",
@@ -151,7 +165,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Singapour",
                 "continent": "Asie",
                 "hemisphere": "Nord",
-                "coordinates": [103.8198, 1.3521],
+                "coordinates": coords("singapour", [103.8198, 1.3521]),
                 "grid_zone": "SG",
                 "cloud_regions": ["ap-southeast-1", "southeastasia", "ap-southeast-1-ali"],
                 "role": "Capacité allouée par l'État ; région internationale de plusieurs API",
@@ -168,7 +182,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Australie",
                 "continent": "Oceanie",
                 "hemisphere": "Sud",
-                "coordinates": [151.2093, -33.8688],
+                "coordinates": coords("sydney", [151.2093, -33.8688]),
                 "grid_zone": "AU-NSW",
                 "cloud_regions": ["ap-southeast-2", "australiaeast", "australia-southeast1"],
                 "role": "Portail d'État complet (NSW Planning) — seule zone de l'hémisphère sud en v1",
@@ -185,7 +199,7 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
                 "country": "Chine",
                 "continent": "Asie",
                 "hemisphere": "Nord",
-                "coordinates": [116.4074, 39.9042],
+                "coordinates": coords("chine_nord", [116.4074, 39.9042]),
                 "grid_zone": "CN-NC",
                 "cloud_regions": ["cn-beijing", "cn-zhangjiakou"],
                 "role": "Test des modèles chinois (scénarios A, B, C) — zone estimée à risque assumé",

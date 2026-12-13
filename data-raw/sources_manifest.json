@@ -120,6 +120,14 @@
       "license": "CC BY-SA 4.0 / CC BY",
       "max_age_days": 1095,
       "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "id": "src:nominatim-osm",
+      "name": "OpenStreetMap Nominatim — Géocodage GPS des clusters de centres de données",
+      "retrieved": "2026-12-13",
+      "license": "ODbL 1.0",
+      "max_age_days": 730,
+      "url": "https://nominatim.openstreetmap.org/"
     }
   ]
 }

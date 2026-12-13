@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "built_at": "2026-12-13T11:44:24+00:00",
+  "built_at": "2026-12-13T11:46:58+00:00",
   "files": {
     "usages.json": {
       "sha256": "283fdcd1febb059dc54249ef09b3f4c4f2bb34b4c88eb8fa2d1d97835c32d6cc",
@@ -11,8 +11,8 @@
       "bytes": 40342
     },
     "zones.json": {
-      "sha256": "d3780a1afe0ce388cc270a0a1e7169128359568c98be207d8a39c8192fd7112d",
-      "bytes": 11454
+      "sha256": "a1c7ea7812c4a584a7b77047b5615058d61c0cb7fe67448a0ff3ea672d5a7da7",
+      "bytes": 11477
     },
     "grid.json": {
       "sha256": "9bd0326faaf26e8cccab52b9e7a342c1e891c57f539ed390fdda3986acefdb9a",
@@ -351,6 +351,14 @@
       "license": "CC BY-SA 4.0 / CC BY",
       "max_age_days": 1095,
       "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "id": "src:nominatim-osm",
+      "name": "OpenStreetMap Nominatim — Géocodage GPS des clusters de centres de données",
+      "retrieved": "2026-12-13",
+      "license": "ODbL 1.0",
+      "max_age_days": 730,
+      "url": "https://nominatim.openstreetmap.org/"
     }
   ],
   "non_determinable_fields": [],

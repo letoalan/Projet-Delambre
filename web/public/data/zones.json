@@ -8,8 +8,8 @@
       "continent": "Ameriques",
       "hemisphere": "Nord",
       "coordinates": [
-        -77.4875,
-        39.0438
+        -77.47441,
+        39.02978
       ],
       "grid_zone": "US-PJM-VA",
       "cloud_regions": [
@@ -51,8 +51,8 @@
       "continent": "Ameriques",
       "hemisphere": "Nord",
       "coordinates": [
-        -96.797,
-        32.7767
+        -96.82037,
+        32.80025
       ],
       "grid_zone": "US-TEX-ERCO",
       "cloud_regions": [
@@ -94,8 +94,8 @@
       "continent": "Europe",
       "hemisphere": "Nord",
       "coordinates": [
-        -6.2603,
-        53.3498
+        -6.45174,
+        53.32132
       ],
       "grid_zone": "IE",
       "cloud_regions": [
@@ -136,8 +136,8 @@
       "continent": "Europe",
       "hemisphere": "Nord",
       "coordinates": [
-        -0.595,
-        51.5105
+        -0.62745,
+        51.52262
       ],
       "grid_zone": "GB",
       "cloud_regions": [
@@ -179,8 +179,8 @@
       "continent": "Europe",
       "hemisphere": "Nord",
       "coordinates": [
-        5.3698,
-        43.2965
+        5.36687,
+        43.31596
       ],
       "grid_zone": "FR",
       "cloud_regions": [
@@ -221,8 +221,8 @@
       "continent": "Europe",
       "hemisphere": "Nord",
       "coordinates": [
-        -0.417,
-        45.044
+        -0.39295,
+        45.03907
       ],
       "grid_zone": "FR",
       "cloud_regions": [
@@ -262,8 +262,8 @@
       "continent": "Asie",
       "hemisphere": "Nord",
       "coordinates": [
-        73.0297,
-        19.033
+        73.02357,
+        19.1093
       ],
       "grid_zone": "IN-WE",
       "cloud_regions": [
@@ -305,8 +305,8 @@
       "continent": "Asie",
       "hemisphere": "Nord",
       "coordinates": [
-        103.8198,
-        1.3521
+        103.73479,
+        1.32042
       ],
       "grid_zone": "SG",
       "cloud_regions": [
@@ -348,8 +348,8 @@
       "continent": "Oceanie",
       "hemisphere": "Sud",
       "coordinates": [
-        151.2093,
-        -33.8688
+        151.12567,
+        -33.7815
       ],
       "grid_zone": "AU-NSW",
       "cloud_regions": [
@@ -391,8 +391,8 @@
       "continent": "Asie",
       "hemisphere": "Nord",
       "coordinates": [
-        116.4074,
-        39.9042
+        116.47586,
+        39.79885
       ],
       "grid_zone": "CN-NC",
       "cloud_regions": [

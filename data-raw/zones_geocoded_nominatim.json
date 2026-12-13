@@ -1,0 +1,96 @@
+{
+  "source": "OpenStreetMap Nominatim (ODbL 1.0)",
+  "retrieved": "2026-12-13",
+  "zones": {
+    "ashburn": {
+      "query": "Ashburn, Loudoun County, Virginia, USA",
+      "lon": -77.47441,
+      "lat": 39.02978,
+      "display_name": "Ashburn, Loudoun County, Virginie, États-Unis d'Amérique",
+      "osm_type": "relation",
+      "osm_id": 4803074,
+      "place_rank": 25
+    },
+    "dallas": {
+      "query": "Infomart, Dallas, Texas, USA",
+      "lon": -96.82037,
+      "lat": 32.80025,
+      "display_name": "Infomart, North Stemmons Freeway, Oak Lawn-Hi Line PID, Design District, Dallas, Dallas County, Texas, 75207, États-Unis d'Amérique",
+      "osm_type": "way",
+      "osm_id": 315384460,
+      "place_rank": 30
+    },
+    "dublin": {
+      "query": "Grange Castle Business Park, Dublin, Ireland",
+      "lon": -6.45174,
+      "lat": 53.32132,
+      "display_name": "Grange Castle Business Park, Microsoft Grange Castle, Clondalkin-Dunawley DED 1986, Clondalkin, South Dublin, Comté de Dublin, Leinster, D22 XR57, Irlande",
+      "osm_type": "way",
+      "osm_id": 674251614,
+      "place_rank": 25
+    },
+    "londres": {
+      "query": "Slough Trading Estate, Slough, United Kingdom",
+      "lon": -0.62745,
+      "lat": 51.52262,
+      "display_name": "Slough Trading Estate, Cippenham, Chalvey, Slough, Angleterre, Royaume-Uni",
+      "osm_type": "relation",
+      "osm_id": 17881262,
+      "place_rank": 24
+    },
+    "marseille": {
+      "query": "Arenc, Marseille, France",
+      "lon": 5.36687,
+      "lat": 43.31596,
+      "display_name": "Arenc, 2e Arrondissement, Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, 13002, France",
+      "osm_type": "relation",
+      "osm_id": 6581661,
+      "place_rank": 20
+    },
+    "gironde": {
+      "query": "Gauriaguet, Gironde, France",
+      "lon": -0.39295,
+      "lat": 45.03907,
+      "display_name": "Gauriaguet, Blaye, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33240, France",
+      "osm_type": "relation",
+      "osm_id": 1374629,
+      "place_rank": 16
+    },
+    "mumbai": {
+      "query": "Mahape, Navi Mumbai, Maharashtra, India",
+      "lon": 73.02357,
+      "lat": 19.1093,
+      "display_name": "Mahape, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 400710, Inde",
+      "osm_type": "node",
+      "osm_id": 5547929546,
+      "place_rank": 19
+    },
+    "singapour": {
+      "query": "Jurong East, Singapore",
+      "lon": 103.73479,
+      "lat": 1.32042,
+      "display_name": "Jurong East, West Region, Singapour",
+      "osm_type": "relation",
+      "osm_id": 19910110,
+      "place_rank": 12
+    },
+    "sydney": {
+      "query": "Macquarie Park, New South Wales, Australia",
+      "lon": 151.12567,
+      "lat": -33.7815,
+      "display_name": "Macquarie Park, Sydney, Nouvelle Galles du Sud, 2113, Australie",
+      "osm_type": "relation",
+      "osm_id": 5627375,
+      "place_rank": 18
+    },
+    "chine_nord": {
+      "query": "Yizhuang, Beijing, China",
+      "lon": 116.47586,
+      "lat": 39.79885,
+      "display_name": "Yizhuang, Daxing, Pékin, Chine",
+      "osm_type": "relation",
+      "osm_id": 20175499,
+      "place_rank": 16
+    }
+  }
+}
