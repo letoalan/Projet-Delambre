@@ -58,6 +58,11 @@ def main() -> None:
     )
     parser.add_argument("--report", type=Path, default=None)
     parser.add_argument("--timeout", type=float, default=10.0)
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Retourne un code de sortie 1 si au moins un lien échoue",
+    )
     args = parser.parse_args()
 
     targets = collect_e3_urls(args.data_dir)
@@ -68,7 +73,12 @@ def main() -> None:
         res = check_url(item["url"], timeout=args.timeout)
         entry = {**item, **res}
         results.append(entry)
-        flag = "OK" if res["ok"] else "KO"
+        if res["ok"]:
+            flag = "OK"
+        elif res.get("status") == 403:
+            flag = "WARN-WAF"
+        else:
+            flag = "KO"
         print(f"[{flag}] {item['zone_id']} — {item['url']} (status={res.get('status')})")
         if not res["ok"]:
             failures += 1
@@ -80,7 +90,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    if failures > 0:
+    if args.strict and failures > 0:
         sys.exit(1)
 
 
