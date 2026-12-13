@@ -29,7 +29,7 @@ ZONE_MEDIA: dict[str, dict[str, Any]] = {
     "ashburn": {
         "available": True,
         "unavailable_reason": None,
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Data_centers_in_Ashburn.jpg?width=1000",
+        "url": "./images/zones/ashburn.jpg",
         "source_url": "https://commons.wikimedia.org/wiki/File:Data_centers_in_Ashburn.jpg",
         "caption": "Vue aérienne de centres de données dans le comté de Loudoun (« Data Center Alley », Ashburn, Virginie).",
         "credit": "Wikimedia Commons — Data centers in Ashburn",
@@ -79,7 +79,7 @@ ZONE_MEDIA: dict[str, dict[str, Any]] = {
     "dallas": {
         "available": True,
         "unavailable_reason": None,
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Equinix_DA11_Exterior.jpg?width=1000",
+        "url": "./images/zones/dallas.jpg",
         "source_url": "https://commons.wikimedia.org/wiki/File:Equinix_DA11_Exterior.jpg",
         "caption": "Façade extérieure du centre de données Equinix DA11 à Dallas (Texas).",
         "credit": "Wikimedia Commons — Equinix DA11 Exterior",
@@ -129,7 +129,7 @@ ZONE_MEDIA: dict[str, dict[str, Any]] = {
     "londres": {
         "available": True,
         "unavailable_reason": None,
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_View_of_Slough_Trading_Estate.JPG?width=1000",
+        "url": "./images/zones/londres.jpg",
         "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Slough_Trading_Estate.JPG",
         "caption": "Vue aérienne de Slough Trading Estate (à l'ouest de Londres), plus grande concentration de centres de données d'Europe.",
         "credit": "Wikimedia Commons — Aerial View of Slough Trading Estate",
@@ -179,7 +179,7 @@ ZONE_MEDIA: dict[str, dict[str, Any]] = {
     "marseille": {
         "available": True,
         "unavailable_reason": None,
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Digital_Realty_MRS2_MRS3_MSR4_Marseille.jpg?width=1000",
+        "url": "./images/zones/marseille.jpg",
         "source_url": "https://commons.wikimedia.org/wiki/File:Digital_Realty_MRS2_MRS3_MSR4_Marseille.jpg",
         "caption": "Campus de centres de données Digital Realty (MRS2, MRS3, MRS4) sur le Grand Port Maritime de Marseille.",
         "credit": "Wikimedia Commons — Digital Realty MRS2 MRS3 MSR4 Marseille",

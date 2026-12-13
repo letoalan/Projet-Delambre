@@ -90,7 +90,7 @@
   "media": {
     "available": true,
     "unavailable_reason": null,
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Equinix_DA11_Exterior.jpg?width=1000",
+    "url": "./images/zones/dallas.jpg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Equinix_DA11_Exterior.jpg",
     "caption": "Façade extérieure du centre de données Equinix DA11 à Dallas (Texas).",
     "credit": "Wikimedia Commons — Equinix DA11 Exterior",

@@ -90,7 +90,7 @@
   "media": {
     "available": true,
     "unavailable_reason": null,
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Data_centers_in_Ashburn.jpg?width=1000",
+    "url": "./images/zones/ashburn.jpg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Data_centers_in_Ashburn.jpg",
     "caption": "Vue aérienne de centres de données dans le comté de Loudoun (« Data Center Alley », Ashburn, Virginie).",
     "credit": "Wikimedia Commons — Data centers in Ashburn",
