@@ -101,7 +101,6 @@ Ouvrez ensuite `http://localhost:5173` (ou `npm run build && npm run preview` su
 - [Méthodologie de calcul](docs/METHODOLOGIE.md)
 - [Sources et licences](docs/SOURCES.md)
 - [Accessibilité](docs/ACCESSIBILITE.md)
-- [Plan d'implémentation](Delambre_plan_implementation.md)
 
 ## Licences
 
