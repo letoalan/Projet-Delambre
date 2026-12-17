@@ -30,6 +30,15 @@ const SCALE_LABELS: Record<ScaleId, string> = {
   E3: "E3 Site",
 };
 
+function getResponsiveZoom(scale: ScaleId, stageW: number, stageH: number): number {
+  if (scale !== "E0") return SCALE_ZOOM[scale];
+  const minDim = Math.min(stageW, stageH);
+  if (minDim < 540) return 1.2;
+  if (minDim < 660) return 1.5;
+  if (minDim < 780) return 1.75;
+  return SCALE_ZOOM.E0;
+}
+
 function buildZonesGeoJson(
   zones: Zone[],
   weights: Record<string, number>,
@@ -149,13 +158,19 @@ export const GlobeView: React.FC<Props> = ({
   useEffect(() => {
     if (!containerRef.current) return;
     const cam = savedCameraRef.current;
+    const initRect = wrapperRef.current?.getBoundingClientRect();
+    const initZoom = getResponsiveZoom(
+      activeScale,
+      initRect?.width ?? 900,
+      initRect?.height ?? 650
+    );
     let map: maplibregl.Map;
     try {
       map = new maplibregl.Map({
         container: containerRef.current,
         style: buildBasemapStyle(basemap, externalImageryUrl),
         center: cam ? cam.center : activeZone.coordinates,
-        zoom: cam ? cam.zoom : SCALE_ZOOM[activeScale],
+        zoom: cam ? cam.zoom : initZoom,
         bearing: cam ? cam.bearing : 0,
         pitch: cam ? cam.pitch : 0,
         attributionControl: false,
@@ -345,7 +360,12 @@ export const GlobeView: React.FC<Props> = ({
     } catch {
       // ignore
     }
-    const targetZoom = SCALE_ZOOM[activeScale];
+    const rect = wrapperRef.current?.getBoundingClientRect();
+    const targetZoom = getResponsiveZoom(
+      activeScale,
+      rect?.width ?? stageSize.w,
+      rect?.height ?? stageSize.h
+    );
     setCardOpen(true);
     if (reducedMotion) {
       map.jumpTo({ center: activeZone.coordinates, zoom: targetZoom });
@@ -379,23 +399,25 @@ export const GlobeView: React.FC<Props> = ({
   const weightSourceLabel =
     weightMode === "manual" ? "Scénario manuel (hypothèse)" : "Pondération sourcée · 2026-12-12";
 
-  // Placement automatique anti-collision (côté gauche ou droit de la carte, évite contrôles top-left et bas)
-  const cardWidth = 340;
-  const cardHeight = 310;
+  // Placement automatique anti-collision adapté aux écrans 13–14" et grands écrans
   const isNarrow = stageSize.w < 640;
-  const preferLeft = markerScreen ? markerScreen.x > stageSize.w * 0.52 : true;
+  const isCompactStage = stageSize.w < 860 || stageSize.h < 680;
+  const cardWidth = stageSize.w < 820 ? 278 : stageSize.w < 1020 ? 305 : 335;
+  const maxCardHeight = Math.max(220, stageSize.h - 90);
+  const estCardHeight = Math.min(maxCardHeight, isCompactStage ? 345 : 410);
+  const preferLeft = markerScreen ? markerScreen.x > stageSize.w * 0.54 : false;
   const cardLeft = preferLeft
-    ? 16
-    : Math.max(16, stageSize.w - cardWidth - 16);
+    ? 14
+    : Math.max(14, stageSize.w - cardWidth - 14);
   const cardTop = Math.max(
-    56,
+    52,
     Math.min(
-      stageSize.h - cardHeight - 48,
-      markerScreen ? markerScreen.y - cardHeight / 2 : 80
+      stageSize.h - estCardHeight - 36,
+      markerScreen ? markerScreen.y - estCardHeight / 2 : 56
     )
   );
   const anchorX = preferLeft ? cardLeft + cardWidth : cardLeft;
-  const anchorY = cardTop + 44;
+  const anchorY = cardTop + 38;
 
   return (
     <div ref={wrapperRef} className={reducedMotion ? "globe-wrapper no-motion" : "globe-wrapper"}>
@@ -519,7 +541,16 @@ export const GlobeView: React.FC<Props> = ({
                 : "floating-infographic bottom-sheet is-collapsed"
               : "floating-infographic"
           }
-          style={isNarrow ? undefined : { left: `${cardLeft}px`, top: `${cardTop}px`, width: `${cardWidth}px` }}
+          style={
+            isNarrow
+              ? undefined
+              : {
+                  left: `${cardLeft}px`,
+                  top: `${cardTop}px`,
+                  width: `${cardWidth}px`,
+                  maxHeight: `${maxCardHeight}px`,
+                }
+          }
           aria-live="polite"
           aria-label={`Fiche d'estimation pour ${activeZone.name}`}
         >
