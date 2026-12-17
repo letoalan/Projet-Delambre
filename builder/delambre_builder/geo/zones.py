@@ -410,7 +410,7 @@ def build_docs_by_zone(zones_data: dict[str, Any]) -> dict[str, dict[str, dict[s
         "ashburn": [
             {
                 "id": "doc:ashburn:e3:loudoun",
-                "title": "Loudoun County — Data Center Planning & Public Hearings",
+                "title": "Loudoun County — Data Centers Planning & Public Hearings",
                 "publisher": "Loudoun County Government (Virginia)",
                 "date": "2025-11-01",
                 "language": "en",
@@ -418,8 +418,20 @@ def build_docs_by_zone(zones_data: dict[str, Any]) -> dict[str, dict[str, dict[s
                 "url": "https://www.loudoun.gov/5427/Data-Centers",
                 "summary": "Registre public d'urbanisme, zonage et comptes-rendus d'audiences publiques sur l'implantation des centres de données.",
                 "scale_match": "E3",
-                "verified_date": "2026-12-12",
-            }
+                "verified_date": "2026-12-17",
+            },
+            {
+                "id": "doc:ashburn:e3:vadeq",
+                "title": "Virginia DEQ — Data Centers Environmental Permits & Monitoring",
+                "publisher": "Virginia Department of Environmental Quality",
+                "date": "2025-10-01",
+                "language": "en",
+                "proof": "declare",
+                "url": "https://www.deq.virginia.gov/topics-of-interest/data-centers",
+                "summary": "Permis qualité de l'air (groupes électrogènes), usages d'eau et suivi environnemental des clusters de Virginie.",
+                "scale_match": "E3",
+                "verified_date": "2026-12-17",
+            },
         ],
         "dublin": [
             {
@@ -479,17 +491,29 @@ def build_docs_by_zone(zones_data: dict[str, Any]) -> dict[str, dict[str, dict[s
         ],
         "mumbai": [
             {
-                "id": "doc:mumbai:e3:parivesh",
-                "title": "PARIVESH — Environmental Clearances (Maharashtra)",
-                "publisher": "Ministry of Environment, Forest and Climate Change (India)",
-                "date": "2025-08-18",
+                "id": "doc:mumbai:e3:mpcb",
+                "title": "Maharashtra Pollution Control Board (MPCB) — Consents & Clearances",
+                "publisher": "Maharashtra Pollution Control Board (India)",
+                "date": "2025-10-01",
                 "language": "en",
                 "proof": "declare",
-                "url": "https://parivesh.nic.in/",
-                "summary": "Portail officiel des autorisations environnementales publiques pour les projets industriels et centres de données à Navi Mumbai.",
+                "url": "https://www.mpcb.gov.in/",
+                "summary": "Portail officiel des autorisations environnementales (eau et air) délivrées aux installations industrielles et centres de données du Maharashtra (Navi Mumbai).",
                 "scale_match": "E3",
-                "verified_date": "2026-12-12",
-            }
+                "verified_date": "2026-12-17",
+            },
+            {
+                "id": "doc:mumbai:e3:moefcc",
+                "title": "MoEFCC — Environmental Clearance Portal (SEIAA Maharashtra)",
+                "publisher": "Ministry of Environment, Forest and Climate Change (India)",
+                "date": "2025-09-01",
+                "language": "en",
+                "proof": "declare",
+                "url": "https://environmentclearance.nic.in/",
+                "summary": "Registre national des évaluations d'impact environnemental (EIA) pour les projets dépassant 20 000 m² bâtis.",
+                "scale_match": "E3",
+                "verified_date": "2026-12-17",
+            },
         ],
         "sydney": [
             {
@@ -766,15 +790,15 @@ def build_docs_by_zone(zones_data: dict[str, Any]) -> dict[str, dict[str, dict[s
                 docs = [
                     {
                         "id": f"doc:{zid}:e0:iea",
-                        "title": "IEA — Electricity & Data Centres Global Overview",
+                        "title": "IEA — Energy and AI (Data Centres & Electricity Demand)",
                         "publisher": "Agence Internationale de l'Énergie (IEA)",
-                        "date": "2025-04-01",
+                        "date": "2025-04-10",
                         "language": "en",
                         "proof": "rapporte",
-                        "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
-                        "summary": f"Concentration mondiale des capacités de calcul et place de {zname} dans les grands marchés cloud.",
+                        "url": "https://www.iea.org/reports/energy-and-ai",
+                        "summary": f"Rapport spécial de l'AIE sur la concentration mondiale des capacités de calcul et la place de {zname} dans les grands marchés cloud.",
                         "scale_match": "E0",
-                        "verified_date": "2026-12-12",
+                        "verified_date": "2026-12-17",
                     }
                 ]
                 available = True

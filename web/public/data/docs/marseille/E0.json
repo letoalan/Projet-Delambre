@@ -14,15 +14,15 @@
   "documents": [
     {
       "id": "doc:marseille:e0:iea",
-      "title": "IEA — Electricity & Data Centres Global Overview",
+      "title": "IEA — Energy and AI (Data Centres & Electricity Demand)",
       "publisher": "Agence Internationale de l'Énergie (IEA)",
-      "date": "2025-04-01",
+      "date": "2025-04-10",
       "language": "en",
       "proof": "rapporte",
-      "url": "https://www.iea.org/topics/data-centres-and-data-transmission-networks",
-      "summary": "Concentration mondiale des capacités de calcul et place de Marseille dans les grands marchés cloud.",
+      "url": "https://www.iea.org/reports/energy-and-ai",
+      "summary": "Rapport spécial de l'AIE sur la concentration mondiale des capacités de calcul et la place de Marseille dans les grands marchés cloud.",
       "scale_match": "E0",
-      "verified_date": "2026-12-12"
+      "verified_date": "2026-12-17"
     }
   ]
 }

@@ -15,16 +15,28 @@
   },
   "documents": [
     {
-      "id": "doc:mumbai:e3:parivesh",
-      "title": "PARIVESH — Environmental Clearances (Maharashtra)",
-      "publisher": "Ministry of Environment, Forest and Climate Change (India)",
-      "date": "2025-08-18",
+      "id": "doc:mumbai:e3:mpcb",
+      "title": "Maharashtra Pollution Control Board (MPCB) — Consents & Clearances",
+      "publisher": "Maharashtra Pollution Control Board (India)",
+      "date": "2025-10-01",
       "language": "en",
       "proof": "declare",
-      "url": "https://parivesh.nic.in/",
-      "summary": "Portail officiel des autorisations environnementales publiques pour les projets industriels et centres de données à Navi Mumbai.",
+      "url": "https://www.mpcb.gov.in/",
+      "summary": "Portail officiel des autorisations environnementales (eau et air) délivrées aux installations industrielles et centres de données du Maharashtra (Navi Mumbai).",
       "scale_match": "E3",
-      "verified_date": "2026-12-12"
+      "verified_date": "2026-12-17"
+    },
+    {
+      "id": "doc:mumbai:e3:moefcc",
+      "title": "MoEFCC — Environmental Clearance Portal (SEIAA Maharashtra)",
+      "publisher": "Ministry of Environment, Forest and Climate Change (India)",
+      "date": "2025-09-01",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://environmentclearance.nic.in/",
+      "summary": "Registre national des évaluations d'impact environnemental (EIA) pour les projets dépassant 20 000 m² bâtis.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-17"
     }
   ]
 }

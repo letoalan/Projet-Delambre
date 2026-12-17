@@ -16,7 +16,7 @@
   "documents": [
     {
       "id": "doc:ashburn:e3:loudoun",
-      "title": "Loudoun County — Data Center Planning & Public Hearings",
+      "title": "Loudoun County — Data Centers Planning & Public Hearings",
       "publisher": "Loudoun County Government (Virginia)",
       "date": "2025-11-01",
       "language": "en",
@@ -24,7 +24,19 @@
       "url": "https://www.loudoun.gov/5427/Data-Centers",
       "summary": "Registre public d'urbanisme, zonage et comptes-rendus d'audiences publiques sur l'implantation des centres de données.",
       "scale_match": "E3",
-      "verified_date": "2026-12-12"
+      "verified_date": "2026-12-17"
+    },
+    {
+      "id": "doc:ashburn:e3:vadeq",
+      "title": "Virginia DEQ — Data Centers Environmental Permits & Monitoring",
+      "publisher": "Virginia Department of Environmental Quality",
+      "date": "2025-10-01",
+      "language": "en",
+      "proof": "declare",
+      "url": "https://www.deq.virginia.gov/topics-of-interest/data-centers",
+      "summary": "Permis qualité de l'air (groupes électrogènes), usages d'eau et suivi environnemental des clusters de Virginie.",
+      "scale_match": "E3",
+      "verified_date": "2026-12-17"
     }
   ]
 }

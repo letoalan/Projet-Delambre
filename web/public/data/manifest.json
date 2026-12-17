@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "built_at": "2026-12-17T08:37:51+00:00",
+  "built_at": "2026-12-17T10:31:55+00:00",
   "files": {
     "usages.json": {
       "sha256": "283fdcd1febb059dc54249ef09b3f4c4f2bb34b4c88eb8fa2d1d97835c32d6cc",
@@ -75,8 +75,8 @@
       "bytes": 2669
     },
     "docs/ashburn/E0.json": {
-      "sha256": "a872e818d6aae6675cab4ae9f6514a98594f4ac1cb8c14d8513daccefa2d9f48",
-      "bytes": 1153
+      "sha256": "4c5f55bc51717aee1407beeb07b59b072e6e52013643dc0ce1e6c69fea71d023",
+      "bytes": 1167
     },
     "docs/ashburn/E1.json": {
       "sha256": "815e59498b35266c59a594a3a18bff8d13abb5976fdd275755022a23f48a7485",
@@ -87,12 +87,12 @@
       "bytes": 1119
     },
     "docs/ashburn/E3.json": {
-      "sha256": "ed45e341a085e8ba9cf8f01820b2be6c530da20d2c104167a3c7b3a0985f46fe",
-      "bytes": 1151
+      "sha256": "ad8245f282a765ab2617a92a4ab177e934387d714bf10e5ea141bab421d01286",
+      "bytes": 1704
     },
     "docs/dallas/E0.json": {
-      "sha256": "afb145e9c1f52c4787706c658520371c0f7bbaf439b86432885bcd690110420d",
-      "bytes": 1111
+      "sha256": "9a0ef3b903928877d066512d48c85f0cfbffc03e4d32979b822bb6a5989394b5",
+      "bytes": 1125
     },
     "docs/dallas/E1.json": {
       "sha256": "e6acf2fafd4800aa74915b42e4027b9edc949449a2252a935a223a57531eb7d2",
@@ -107,8 +107,8 @@
       "bytes": 341
     },
     "docs/dublin/E0.json": {
-      "sha256": "c0dfda91aca90e8bcdfeaa4975994db748d2dc70a5597154672f1c315cf50a13",
-      "bytes": 1094
+      "sha256": "8ab2d2d95c1be4e0fd8b0eda0259066a3b34bd8a86941136bd944809224417b6",
+      "bytes": 1108
     },
     "docs/dublin/E1.json": {
       "sha256": "afbb7829c6b4e729d99410ab6dc0aa02de85d8ca93993c017133b3fecb3a376b",
@@ -123,8 +123,8 @@
       "bytes": 1135
     },
     "docs/londres/E0.json": {
-      "sha256": "2290869d381cf774246e5ca919eeed56a9ea2b560385dc273b352db2b524c7e2",
-      "bytes": 1102
+      "sha256": "1c6d0854964d1e923fd5187315faa9a25c2363068559a4f53d03aceee48eb8e1",
+      "bytes": 1116
     },
     "docs/londres/E1.json": {
       "sha256": "3c6908023c24fefe46c084a6d537d293aab19d57da8ee2b824432e8ff2d5c94d",
@@ -139,8 +139,8 @@
       "bytes": 1119
     },
     "docs/marseille/E0.json": {
-      "sha256": "cd83d78e7bb9b2240777d7b71ac00321a30ccf1148beb716b3e709569ca99899",
-      "bytes": 1157
+      "sha256": "651b975ece91ca22635bd8203b9315dfc00a9a0d20a394055a814dea817bbefe",
+      "bytes": 1171
     },
     "docs/marseille/E1.json": {
       "sha256": "dd6ac9e1db35080ba636d875d4acce16128b8b371ef6aa0cfdaed3795b911c0a",
@@ -155,8 +155,8 @@
       "bytes": 1192
     },
     "docs/gironde/E0.json": {
-      "sha256": "4c14c241fa5b2ca7a04bf3349d3b432644525ba11ef869019d02f1593eba54bd",
-      "bytes": 1156
+      "sha256": "a9ca6f8dd30f3e0a75bfee7b6eadacc06c45c62771edcbc3d01694a0996ed53a",
+      "bytes": 1170
     },
     "docs/gironde/E1.json": {
       "sha256": "2d274f149fd3ddceb85f58b291dbe4fb91504b128ef298135d77aa390d21e4c1",
@@ -171,8 +171,8 @@
       "bytes": 1204
     },
     "docs/mumbai/E0.json": {
-      "sha256": "fe5035df2532abd1c3cb9e0a2fbb78a8a3020608786cc18fd024efe9b488065a",
-      "bytes": 1104
+      "sha256": "03ed5ac94899228b8a9c029a89bec10f1d77f5259b771e01cb5146e50d059e6e",
+      "bytes": 1118
     },
     "docs/mumbai/E1.json": {
       "sha256": "d3598bd4083d51b079104b909ea5c1c7fb1f8bffc4b10be9b39c462fe469a962",
@@ -183,12 +183,12 @@
       "bytes": 1093
     },
     "docs/mumbai/E3.json": {
-      "sha256": "d23b750fd91a27bc99d38aec3ead9633296bf8e8eda3d01efd7fbfd331b31ac1",
-      "bytes": 1195
+      "sha256": "8f1e0b30bccec4e5f5dc7dbca0b12ec5e78ea21f74a822cfa98134dd651a27d7",
+      "bytes": 1762
     },
     "docs/singapour/E0.json": {
-      "sha256": "210f6c7988ad3703cdc44d8b925a8be073f702e92f7f22e07bf7e454abf83fe3",
-      "bytes": 1100
+      "sha256": "5ac35866ad0f8a9ccad165fd4698ab5303d7dbf06bd3794a2f7fb253f7f561b0",
+      "bytes": 1114
     },
     "docs/singapour/E1.json": {
       "sha256": "353b0fd8a0ad41991603eba762a13f8cee0a8281d2602fa3cc4fc42a6b12b923",
@@ -203,8 +203,8 @@
       "bytes": 354
     },
     "docs/sydney/E0.json": {
-      "sha256": "11085254b2ace294309b54f7f8ce87423587440a10f2c8df9f73b2bcc41b5bb1",
-      "bytes": 1124
+      "sha256": "6a18d936b5993d94ad457d5734a3e90b2ee3f6d9e15ce1fcf4f6bc51639f53c5",
+      "bytes": 1138
     },
     "docs/sydney/E1.json": {
       "sha256": "ecfe7b422d30799a2715688617e32fcfb725a3381f3469051f950f997f4b3607",
@@ -219,8 +219,8 @@
       "bytes": 1188
     },
     "docs/chine_nord/E0.json": {
-      "sha256": "a8a40af9e717e82a55a56a00c6bbfab19ae39fabd3d47dae8751db4241f075cb",
-      "bytes": 1162
+      "sha256": "ed2781c343ec975380a94181d7b4a3dcbe0e5b37aeb5f8868a33b3224350bec9",
+      "bytes": 1176
     },
     "docs/chine_nord/E1.json": {
       "sha256": "50a323d3021d77dbc78bb15c2d761fc004a3d96e63a3a467412f4eadbb7517bc",
