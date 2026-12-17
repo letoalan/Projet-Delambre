@@ -3304,3 +3304,71 @@ h3 {
     overflow-x: hidden;
   }
 }
+
+
+/* Diagramme ombrothermique (P = 2T) */
+.ombro-svg {
+  width: 100%;
+  height: auto;
+  min-height: 168px;
+  display: block;
+}
+
+.ombro-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.ombro-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ombro-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.ombro-swatch.is-temp {
+  height: 3px;
+  background: #fb923c;
+}
+
+.ombro-swatch.is-rain {
+  background: #38bdf8;
+}
+
+.ombro-swatch.is-dry {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(251, 191, 36, 0.25),
+    rgba(251, 191, 36, 0.25) 2px,
+    #fbbf24 2px,
+    #fbbf24 4px
+  );
+  border: 1px solid #fbbf24;
+}
+
+.ombro-summary {
+  margin: 0.35rem 0 0;
+  padding: 0.32rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--text);
+}
+
+.ombro-summary.is-dry {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+}

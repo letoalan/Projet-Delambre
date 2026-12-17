@@ -19,7 +19,31 @@
       "properties": {
         "annual_mean_c": { "$ref": "measure.schema.json" },
         "summer_mean_c": { "$ref": "measure.schema.json" },
-        "days_above_30c": { "$ref": "measure.schema.json" }
+        "days_above_30c": { "$ref": "measure.schema.json" },
+        "ombrothermic_1991_2020": {
+          "type": "object",
+          "required": ["monthly_temp_c", "monthly_precip_mm", "annual_precip_mm", "dry_months"],
+          "properties": {
+            "monthly_temp_c": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 12,
+              "maxItems": 12
+            },
+            "monthly_precip_mm": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 12,
+              "maxItems": 12
+            },
+            "annual_precip_mm": { "type": "number", "minimum": 0 },
+            "dry_months": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0, "maximum": 11 }
+            }
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": false
     },

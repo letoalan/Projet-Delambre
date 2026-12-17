@@ -474,6 +474,22 @@ const STRESS_LEVELS = [
   { max: 5, label: "Extrêmement élevé", color: "#D55E00" },
 ];
 
+const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const MONTH_NAMES = [
+  "janv.",
+  "févr.",
+  "mars",
+  "avr.",
+  "mai",
+  "juin",
+  "juil.",
+  "août",
+  "sept.",
+  "oct.",
+  "nov.",
+  "déc.",
+];
+
 export const ClimateAndWaterCharts: React.FC<{ context: ZoneContext }> = ({ context }) => {
   const uid = useId();
   const [showTable, setShowTable] = useState(false);
@@ -484,30 +500,52 @@ export const ClimateAndWaterCharts: React.FC<{ context: ZoneContext }> = ({ cont
   const ws = intervalFromMeasure(context.water_stress.aqueduct_score);
   const retrievedDate = context.climate_1991_2020.annual_mean_c.sources[0]?.retrieved ?? "2026-12-12";
 
-  // Profil saisonnier schématique 1991–2020 (normale annuelle + saison chaude, bande d'incertitude)
+  const ombro = context.climate_1991_2020.ombrothermic_1991_2020;
   const annC = ann?.central ?? 15;
   const sumC = sum?.central ?? 22;
   const amp = Math.max(1.5, sumC - annC);
-  const band = ann ? (ann.max - ann.min) / 2 : 0.8;
-  const months = Array.from({ length: 12 }, (_, i) => {
-    const val = annC - amp * Math.cos((i / 11) * Math.PI * 2);
-    return { m: i, val, lo: val - band, hi: val + band };
-  });
 
-  const minT = Math.min(0, ...months.map((p) => p.lo - 2));
-  const maxT = Math.max(35, ...months.map((p) => p.hi + 2));
-  const toX = (m: number) => 28 + (m / 11) * 244;
-  const toY = (t: number) => 76 - ((t - minT) / (maxT - minT)) * 64;
+  const monthlyT =
+    ombro?.monthly_temp_c ??
+    Array.from({ length: 12 }, (_, i) => annC - amp * Math.cos((i / 11) * Math.PI * 2));
+  const monthlyP = ombro?.monthly_precip_mm ?? Array.from({ length: 12 }, () => 60);
+  const drySet = new Set(
+    ombro?.dry_months ??
+      monthlyT.map((t, i) => (t > 0 && monthlyP[i] < 2 * t ? i : -1)).filter((i) => i >= 0)
+  );
+  const annualPrecip = ombro?.annual_precip_mm ?? monthlyP.reduce((a, b) => a + b, 0);
 
-  const linePath = months.map((p, i) => `${i === 0 ? "M" : "L"}${toX(p.m).toFixed(1)},${toY(p.val).toFixed(1)}`).join(" ");
-  const areaPath =
-    months.map((p, i) => `${i === 0 ? "M" : "L"}${toX(p.m).toFixed(1)},${toY(p.hi).toFixed(1)}`).join(" ") +
-    " " +
-    [...months]
-      .reverse()
-      .map((p) => `L${toX(p.m).toFixed(1)},${toY(p.lo).toFixed(1)}`)
-      .join(" ") +
-    " Z";
+  // Géométrie du diagramme ombrothermique de Bagnouls & Gaussen (P = 2T) + compression Walter & Lieth > 80 mm
+  const plotLeft = 30;
+  const plotRight = 270;
+  const plotW = plotRight - plotLeft;
+  const slotW = plotW / 12;
+  const barW = slotW * 0.62;
+
+  const hasSubZero = Math.min(...monthlyT) < 0;
+  const yZero = hasSubZero ? 124 : 142; // Ligne 0 °C / 0 mm
+  const yGaussenTop = 34; // Correspond à 40 °C / 80 mm (échelle stricte P = 2T)
+  const yCeiling = 10; // Sommet bande compressée Walter & Lieth (> 80 mm jusqu'à maxP)
+  const pxPerDeg = (yZero - yGaussenTop) / 40; // 1 °C = 2 mm
+  const maxP = Math.max(100, ...monthlyP);
+
+  const tempToY = (t: number) => yZero - t * pxPerDeg;
+  const precipToY = (p: number) => {
+    if (p <= 80) return yZero - (p / 2) * pxPerDeg;
+    const ratio = Math.min(1, (p - 80) / Math.max(40, maxP - 80));
+    return yGaussenTop - ratio * (yGaussenTop - yCeiling);
+  };
+  const monthCenterX = (i: number) => plotLeft + slotW * (i + 0.5);
+
+  const tempLinePath = monthlyT
+    .map((t, i) => `${i === 0 ? "M" : "L"}${monthCenterX(i).toFixed(1)},${tempToY(t).toFixed(1)}`)
+    .join(" ");
+
+  const dryMonthsList = Array.from(drySet)
+    .sort((a, b) => a - b)
+    .map((i) => MONTH_NAMES[i]);
+  const peakPrecip = Math.max(...monthlyP);
+  const peakIdx = monthlyP.indexOf(peakPrecip);
 
   const activeLevelIdx = ws ? Math.min(4, Math.max(0, Math.floor(ws.central))) : 0;
 
@@ -515,7 +553,9 @@ export const ClimateAndWaterCharts: React.FC<{ context: ZoneContext }> = ({ cont
     <div className="climate-charts">
       <div className="chart-block">
         <div className="chart-meta-row">
-          <span className="chart-caption">Contexte — indicateur de territoire · ERA5 1991–2020 ({retrievedDate})</span>
+          <span className="chart-caption">
+            Diagramme ombrothermique (P = 2T) · ERA5 1991–2020 ({retrievedDate})
+          </span>
           <button
             type="button"
             className="link-btn"
@@ -527,37 +567,222 @@ export const ClimateAndWaterCharts: React.FC<{ context: ZoneContext }> = ({ cont
         </div>
 
         <svg
-          className="climate-svg"
-          viewBox="0 0 284 94"
+          className="climate-svg ombro-svg"
+          viewBox="0 0 300 176"
           role="img"
           aria-labelledby={`${uid}-ct ${uid}-cd`}
         >
-          <title id={`${uid}-ct`}>Profil thermique 1991–2020 (normale annuelle et saison chaude)</title>
+          <title id={`${uid}-ct`}>
+            Diagramme ombrothermique 1991–2020 (températures en °C et précipitations en mm, P = 2T)
+          </title>
           <desc id={`${uid}-cd`}>
-            Moyenne annuelle {ann ? formatSigFr(ann.central, 2) : "—"} °C, saison chaude{" "}
-            {sum ? formatSigFr(sum.central, 2) : "—"} °C, environ {d30 ? formatSigFr(d30.central, 2) : "—"}{" "}
-            jours au-dessus de 30 °C par an.
+            Moyenne annuelle {ann ? formatSigFr(ann.central, 2) : "—"} °C, précipitations annuelles{" "}
+            {Math.round(annualPrecip)} mm/an.{" "}
+            {dryMonthsList.length > 0
+              ? `Période de sécheresse (P < 2T) : ${dryMonthsList.join(", ")} (${dryMonthsList.length} mois).`
+              : "Aucun mois sec selon le critère P < 2T."}
           </desc>
-          {/* Ligne de référence 30 °C */}
-          <line x1="28" y1={toY(30)} x2="272" y2={toY(30)} stroke="#E69F00" strokeDasharray="3 3" strokeWidth="1" />
-          <text x="24" y={toY(30) + 3} textAnchor="end" fontSize="8" fill="#E69F00">30°</text>
-          {/* Ligne moyenne annuelle */}
-          <line x1="28" y1={toY(annC)} x2="272" y2={toY(annC)} stroke="#94a3b8" strokeDasharray="2 2" strokeWidth="1" />
-          <text x="24" y={toY(annC) + 3} textAnchor="end" fontSize="8" fill="#cbd5e1">
-            {formatSigFr(annC, 2)}°
+
+          <defs>
+            <pattern
+              id={`${uid}-drought`}
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect width="5" height="5" fill="#fbbf24" fillOpacity="0.22" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#fbbf24" strokeWidth="1.4" strokeOpacity="0.78" />
+            </pattern>
+          </defs>
+
+          {/* Repères horizontaux Gaussen (0, 10, 20, 30, 40 °C <-> 0, 20, 40, 60, 80 mm) */}
+          {[0, 10, 20, 30, 40].map((deg) => {
+            const y = tempToY(deg);
+            return (
+              <g key={deg}>
+                <line
+                  x1={plotLeft}
+                  y1={y}
+                  x2={plotRight}
+                  y2={y}
+                  stroke={deg === 0 ? "#64748b" : "#334155"}
+                  strokeDasharray={deg === 0 ? undefined : "2 3"}
+                  strokeWidth={deg === 0 ? "1" : "0.7"}
+                />
+                <text x={plotLeft - 4} y={y + 3} textAnchor="end" fontSize="7.5" fill="#fb923c">
+                  {deg}°
+                </text>
+                <text x={plotRight + 4} y={y + 3} textAnchor="start" fontSize="7.5" fill="#38bdf8">
+                  {deg * 2}
+                </text>
+              </g>
+            );
+          })}
+
+          {hasSubZero && (
+            <g>
+              <line
+                x1={plotLeft}
+                y1={tempToY(-10)}
+                x2={plotRight}
+                y2={tempToY(-10)}
+                stroke="#334155"
+                strokeDasharray="2 3"
+                strokeWidth="0.7"
+              />
+              <text x={plotLeft - 4} y={tempToY(-10) + 3} textAnchor="end" fontSize="7.5" fill="#fb923c">
+                -10°
+              </text>
+            </g>
+          )}
+
+          {/* En-têtes d'axes */}
+          <text x={plotLeft - 4} y="9" textAnchor="end" fontSize="7" fontWeight="700" fill="#fb923c">
+            °C
           </text>
-          {/* Bande de normale */}
-          <path d={areaPath} fill="#56B4E9" fillOpacity="0.25" />
-          {/* Courbe saisonnière */}
-          <path d={linePath} fill="none" stroke="#56B4E9" strokeWidth="2.2" />
-          <text x="28" y="90" fontSize="8" fill="#cbd5e1">Hiver</text>
-          <text x="150" y="90" textAnchor="middle" fontSize="8" fill="#cbd5e1">
-            Saison chaude ({sum ? `${formatSigFr(sum.central, 2)} °C` : "—"})
+          <text x={plotRight + 4} y="9" textAnchor="start" fontSize="7" fontWeight="700" fill="#38bdf8">
+            mm
           </text>
-          <text x="272" y="90" textAnchor="end" fontSize="8" fill="#cbd5e1">
-            {d30 ? `${formatSigFr(d30.central, 2)} j > 30 °C` : ""}
-          </text>
+
+          {/* Barres de précipitations + zones de sécheresse (P < 2T) */}
+          {monthlyP.map((p, i) => {
+            const cx = monthCenterX(i);
+            const x = cx - barW / 2;
+            const yP = precipToY(p);
+            const yT = tempToY(monthlyT[i]);
+            const isDry = drySet.has(i);
+            const isSuperHumid = p > 80;
+            const baseHeight = Math.max(0, yZero - Math.max(yP, yGaussenTop));
+            const topHeight = isSuperHumid ? Math.max(0, yGaussenTop - yP) : 0;
+
+            return (
+              <g key={i}>
+                <title>
+                  {`${MONTH_NAMES[i]} : ${monthlyT[i].toFixed(1)} °C · ${p} mm${
+                    isDry ? " (mois sec, P < 2T)" : ""
+                  }`}
+                </title>
+                {/* Partie 0–80 mm (échelle Gaussen) */}
+                {baseHeight > 0 && (
+                  <rect
+                    x={x}
+                    y={Math.max(yP, yGaussenTop)}
+                    width={barW}
+                    height={baseHeight}
+                    rx="1.5"
+                    fill={isDry ? "#0ea5e9" : "#38bdf8"}
+                    fillOpacity={isDry ? 0.5 : 0.78}
+                  />
+                )}
+                {/* Partie > 80 mm (compression Walter & Lieth) */}
+                {topHeight > 0 && (
+                  <rect
+                    x={x}
+                    y={yP}
+                    width={barW}
+                    height={topHeight}
+                    rx="1.5"
+                    fill="#0284c7"
+                    stroke="#7dd3fc"
+                    strokeWidth="0.6"
+                  />
+                )}
+                {/* Étiquette du pic de pluie si > 120 mm */}
+                {i === peakIdx && peakPrecip > 120 && (
+                  <text
+                    x={cx}
+                    y={Math.max(8, yP - 2)}
+                    textAnchor="middle"
+                    fontSize="6.8"
+                    fontWeight="700"
+                    fill="#bae6fd"
+                  >
+                    {peakPrecip}
+                  </text>
+                )}
+                {/* Zone de sécheresse hachurée entre P et 2T */}
+                {isDry && yP > yT && (
+                  <rect
+                    x={x}
+                    y={yT}
+                    width={barW}
+                    height={Math.max(1.5, yP - yT)}
+                    fill={`url(#${uid}-drought)`}
+                    stroke="#fbbf24"
+                    strokeWidth="0.8"
+                    strokeDasharray="2 1.5"
+                  />
+                )}
+                {/* Libellé du mois (surligné si sec) */}
+                {isDry && (
+                  <rect
+                    x={cx - 6.5}
+                    y="153"
+                    width="13"
+                    height="12"
+                    rx="2.5"
+                    fill="#fbbf24"
+                    fillOpacity="0.22"
+                    stroke="#fbbf24"
+                    strokeWidth="0.6"
+                  />
+                )}
+                <text
+                  x={cx}
+                  y="162"
+                  textAnchor="middle"
+                  fontSize="7.5"
+                  fontWeight={isDry ? "700" : "500"}
+                  fill={isDry ? "#fde68a" : "#cbd5e1"}
+                >
+                  {MONTH_SHORT[i]}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Courbe des températures mensuelles */}
+          <path d={tempLinePath} fill="none" stroke="#fb923c" strokeWidth="2.1" strokeLinejoin="round" />
+          {monthlyT.map((t, i) => (
+            <circle
+              key={`pt-${i}`}
+              cx={monthCenterX(i)}
+              cy={tempToY(t)}
+              r="2"
+              fill={drySet.has(i) ? "#fbbf24" : "#fb923c"}
+              stroke="#0f172a"
+              strokeWidth="0.7"
+            />
+          ))}
         </svg>
+
+        <div className="ombro-legend" aria-hidden="true">
+          <span>
+            <i className="ombro-swatch is-temp" /> T (°C)
+          </span>
+          <span>
+            <i className="ombro-swatch is-rain" /> Pluie (mm, P = 2T)
+          </span>
+          <span>
+            <i className="ombro-swatch is-dry" /> Mois sec (P &lt; 2T)
+          </span>
+        </div>
+
+        <p className={dryMonthsList.length > 0 ? "ombro-summary is-dry" : "ombro-summary"}>
+          {dryMonthsList.length > 0 ? (
+            <>
+              <strong>Sécheresse annuelle (P &lt; 2T) :</strong> {dryMonthsList.join(", ")} (
+              {dryMonthsList.length} mois) · <strong>{Math.round(annualPrecip)} mm/an</strong>
+            </>
+          ) : (
+            <>
+              <strong>Aucun mois sec (P ≥ 2T)</strong> ·{" "}
+              <strong>{Math.round(annualPrecip)} mm/an</strong>
+            </>
+          )}
+          {d30 ? ` · ${formatSigFr(d30.central, 2)} j > 30 °C` : ""}
+        </p>
       </div>
 
       {/* Jauge discrète du stress hydrique (5 catégories, sans pourcentage inventé) */}
@@ -606,33 +831,69 @@ export const ClimateAndWaterCharts: React.FC<{ context: ZoneContext }> = ({ cont
       </div>
 
       {showTable && (
-        <table className="data-table compact-table">
-          <caption>Indicateurs de contexte territorial (1991–2020 et Aqueduct 4.0)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Indicateur</th>
-              <th scope="col">Fourchette</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Température moyenne annuelle</th>
-              <td>{formatRange(ann, "°C", 2)}</td>
-            </tr>
-            <tr>
-              <th scope="row">Saison chaude</th>
-              <td>{formatRange(sum, "°C", 2)}</td>
-            </tr>
-            <tr>
-              <th scope="row">Jours &gt; 30 °C</th>
-              <td>{formatRange(d30, "j/an", 2)}</td>
-            </tr>
-            <tr>
-              <th scope="row">Stress hydrique (catégorie)</th>
-              <td>{context.water_stress.aqueduct_category}</td>
-            </tr>
-          </tbody>
-        </table>
+        <>
+          <table className="data-table compact-table">
+            <caption>Indicateurs de contexte territorial (1991–2020 et Aqueduct 4.0)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Indicateur</th>
+                <th scope="col">Valeur / fourchette</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Température moyenne annuelle</th>
+                <td>{formatRange(ann, "°C", 2)}</td>
+              </tr>
+              <tr>
+                <th scope="row">Saison chaude</th>
+                <td>{formatRange(sum, "°C", 2)}</td>
+              </tr>
+              <tr>
+                <th scope="row">Précipitations annuelles</th>
+                <td>{Math.round(annualPrecip)} mm/an</td>
+              </tr>
+              <tr>
+                <th scope="row">Mois secs (critère P &lt; 2T)</th>
+                <td>
+                  {dryMonthsList.length > 0
+                    ? `${dryMonthsList.join(", ")} (${dryMonthsList.length} mois)`
+                    : "Aucun (0 mois)"}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Jours &gt; 30 °C</th>
+                <td>{formatRange(d30, "j/an", 2)}</td>
+              </tr>
+              <tr>
+                <th scope="row">Stress hydrique (catégorie)</th>
+                <td>{context.water_stress.aqueduct_category}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table className="data-table compact-table">
+            <caption>Normales mensuelles ERA5 1991–2020 (températures et précipitations)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mois</th>
+                <th scope="col">T (°C)</th>
+                <th scope="col">P (mm)</th>
+                <th scope="col">Bilan (P = 2T)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MONTH_NAMES.map((name, i) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{monthlyT[i].toFixed(1).replace(".", ",")}</td>
+                  <td>{monthlyP[i]}</td>
+                  <td>{drySet.has(i) ? "Sec (P < 2T)" : "Humide"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
     </div>
   );

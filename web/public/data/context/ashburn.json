@@ -61,6 +61,38 @@
         "contexte_territorial",
         "chaleur_estivale"
       ]
+    },
+    "ombrothermic_1991_2020": {
+      "monthly_temp_c": [
+        1.0,
+        2.7,
+        7.5,
+        13.1,
+        18.2,
+        23.0,
+        25.4,
+        24.4,
+        20.5,
+        14.0,
+        8.2,
+        3.2
+      ],
+      "monthly_precip_mm": [
+        76,
+        68,
+        92,
+        86,
+        108,
+        105,
+        102,
+        95,
+        96,
+        82,
+        78,
+        80
+      ],
+      "annual_precip_mm": 1068,
+      "dry_months": []
     }
   },
   "water_stress": {

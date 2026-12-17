@@ -22,6 +22,51 @@ ERA5_NORMALS: dict[str, tuple[float, float, float, float, float, float, float, f
     "chine_nord": (5.8, 7.6, 9.4, 19.2, 21.0, 22.8, 6, 14, 24),
 }
 
+# Normales mensuelles ERA5 / OMM 1991-2020 (Jan -> Déc) pour diagramme ombrothermique (P = 2T, Gaussen)
+# Format : (monthly_temp_c[12], monthly_precip_mm[12])
+MONTHLY_OMBRO: dict[str, tuple[list[float], list[int]]] = {
+    "ashburn": (
+        [1.0, 2.7, 7.5, 13.1, 18.2, 23.0, 25.4, 24.4, 20.5, 14.0, 8.2, 3.2],
+        [76, 68, 92, 86, 108, 105, 102, 95, 96, 82, 78, 80],
+    ),
+    "dallas": (
+        [8.3, 10.6, 15.0, 19.3, 23.8, 28.0, 30.0, 30.2, 26.2, 20.2, 13.9, 9.2],
+        [55, 65, 88, 82, 125, 98, 54, 52, 74, 108, 69, 68],
+    ),
+    "dublin": (
+        [5.3, 5.4, 6.8, 8.5, 11.1, 13.9, 15.7, 15.4, 13.4, 10.5, 7.5, 5.7],
+        [63, 50, 53, 54, 60, 66, 56, 73, 60, 79, 73, 73],
+    ),
+    "londres": (
+        [5.2, 5.5, 7.6, 10.2, 13.4, 16.5, 18.7, 18.4, 15.6, 11.9, 8.0, 5.6],
+        [55, 43, 41, 43, 49, 47, 46, 51, 49, 66, 62, 56],
+    ),
+    "marseille": (
+        [7.6, 8.3, 11.2, 13.9, 17.9, 22.0, 24.8, 24.5, 20.6, 16.6, 11.6, 8.3],
+        [48, 34, 34, 54, 41, 25, 12, 24, 66, 82, 65, 48],
+    ),
+    "gironde": (
+        [6.9, 7.6, 10.5, 12.8, 16.3, 19.6, 21.5, 21.6, 18.5, 14.8, 10.1, 7.4],
+        [86, 68, 66, 77, 74, 66, 48, 56, 78, 86, 110, 106],
+    ),
+    "mumbai": (
+        [24.5, 25.5, 27.6, 29.4, 30.6, 29.6, 28.0, 27.8, 28.1, 28.8, 28.0, 26.0],
+        [1, 1, 0, 1, 16, 523, 840, 560, 312, 85, 14, 3],
+    ),
+    "singapour": (
+        [26.8, 27.3, 27.8, 28.2, 28.6, 28.5, 28.1, 28.0, 27.9, 27.8, 27.2, 26.7],
+        [222, 105, 152, 155, 171, 135, 146, 148, 143, 176, 252, 319],
+    ),
+    "sydney": (
+        [23.0, 22.8, 21.5, 18.8, 15.8, 13.3, 12.6, 13.8, 16.2, 18.5, 20.1, 21.9],
+        [101, 118, 131, 126, 119, 132, 97, 81, 68, 77, 84, 78],
+    ),
+    "chine_nord": (
+        [-8.8, -4.8, 2.5, 10.8, 17.5, 21.6, 23.4, 21.8, 16.5, 9.2, 0.2, -6.5],
+        [3, 5, 9, 18, 34, 66, 118, 92, 46, 19, 8, 3],
+    ),
+}
+
 
 # Photographies réelles vérifiées du site ou du cluster (Wikimedia Commons).
 # Principe Delambre : aucune image générique « hors site » ; si aucune photo libre locale n'existe, available=False.
@@ -260,6 +305,8 @@ def build_contexts(registry: SourceRegistry) -> dict[str, dict[str, Any]]:
     contexts: dict[str, dict[str, Any]] = {}
     for zone_id, (a_min, a_c, a_max, s_min, s_c, s_max, d_min, d_c, d_max) in ERA5_NORMALS.items():
         cat, ws_min, ws_c, ws_max, basin_notes = WATER_STRESS[zone_id]
+        m_temp, m_precip = MONTHLY_OMBRO[zone_id]
+        dry_months = [i for i, (t, p) in enumerate(zip(m_temp, m_precip, strict=True)) if t > 0 and p < 2 * t]
         contexts[zone_id] = {
             "zone_id": zone_id,
             "disclaimer": (
@@ -298,6 +345,12 @@ def build_contexts(registry: SourceRegistry) -> dict[str, dict[str, Any]]:
                     sources=era5_src,
                     scope=["contexte_territorial", "chaleur_estivale"],
                 ),
+                "ombrothermic_1991_2020": {
+                    "monthly_temp_c": m_temp,
+                    "monthly_precip_mm": m_precip,
+                    "annual_precip_mm": sum(m_precip),
+                    "dry_months": dry_months,
+                },
             },
             "water_stress": {
                 "aqueduct_category": cat,

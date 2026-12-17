@@ -167,6 +167,14 @@ export const ZoneContextSchema = z.object({
     annual_mean_c: MeasureSchema,
     summer_mean_c: MeasureSchema,
     days_above_30c: MeasureSchema,
+    ombrothermic_1991_2020: z
+      .object({
+        monthly_temp_c: z.array(z.number()).length(12),
+        monthly_precip_mm: z.array(z.number()).length(12),
+        annual_precip_mm: z.number(),
+        dry_months: z.array(z.number().int()),
+      })
+      .optional(),
   }),
   water_stress: z.object({
     aqueduct_category: z.string(),
