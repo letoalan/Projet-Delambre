@@ -257,7 +257,10 @@ function renderSourceWithLinks(source: string): React.ReactNode {
 }
 
 const DocCard: React.FC<{ doc: CaseStudyDoc; dimmed: boolean }> = ({ doc, dimmed }) => (
-  <article className={dimmed ? "cs-doc-card cs-doc-filtered-out" : "cs-doc-card"}>
+  <article
+    id={`cs-doc-${doc.num}`}
+    className={dimmed ? "cs-doc-card cs-doc-filtered-out" : "cs-doc-card"}
+  >
     <header className="cs-doc-head">
       <div className="cs-doc-head-top">
         <span className="cs-doc-num">Doc. {doc.num}</span>
@@ -489,6 +492,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [scaleFilter, setScaleFilter] = useState<ScaleFilter>("ALL");
+  const [mobileSection, setMobileSection] = useState<"map" | "docs" | "guide">("map");
   const [printSnapshot, setPrintSnapshot] = useState<MapSnapshot | null>(null);
   const [freezeNotice, setFreezeNotice] = useState<string | null>(null);
   const [bulkBusy, setBulkBusy] = useState<string | null>(null);
@@ -548,6 +552,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     setError(null);
     setPrintSnapshot(null);
     setScaleFilter("ALL");
+    setMobileSection("map");
 
     fetch(`${BASE}case-studies/${zoneId}.json`)
       .then((res) => {
@@ -749,7 +754,14 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
 
   return (
     <section
-      className={bulkItems ? "cs-container cs-page is-bulk-printing" : "cs-container cs-page"}
+      className={[
+        "cs-container",
+        "cs-page",
+        `cs-mobile-sec-${mobileSection}`,
+        bulkItems ? "is-bulk-printing" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={pageVars}
       aria-label={`Étude de cas n°${detail.number}`}
     >
@@ -788,7 +800,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         <div className="cs-toolbar-right">
           <button
             type="button"
-            className="btn-ghost"
+            className="btn-ghost cs-desktop-tool"
             disabled={Boolean(bulkBusy)}
             onClick={handlePrintAll10A3}
             title="Capture les 10 cartes avec la tuile sélectionnée et génère le PDF complet (20 pages A3 paysage)"
@@ -797,17 +809,45 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
           </button>
           <button
             type="button"
-            className="btn-ghost"
+            className="btn-ghost cs-desktop-tool"
             onClick={handleFreezeMap}
             title="Capture le cadrage, le zoom et la tuile actuels pour l'impression 2 × A3"
           >
             📸 Figer la carte
           </button>
           <button type="button" className="btn-primary" onClick={handlePrintA3}>
-            🖨️ Imprimer / Exporter en 2 × A3
+            🖨️ <span className="cs-print-btn-long">Imprimer / Exporter en </span>2 × A3
           </button>
         </div>
       </div>
+
+      {/* Onglets dédiés smartphone (<= 820px) : Carte / 8 Docs / Consignes */}
+      <nav className="cs-mobile-tabs" aria-label="Sections de l'étude de cas (mobile)">
+        <button
+          type="button"
+          className={mobileSection === "map" ? "cs-mtab-btn active" : "cs-mtab-btn"}
+          aria-pressed={mobileSection === "map"}
+          onClick={() => setMobileSection("map")}
+        >
+          🗺️ Carte
+        </button>
+        <button
+          type="button"
+          className={mobileSection === "docs" ? "cs-mtab-btn active" : "cs-mtab-btn"}
+          aria-pressed={mobileSection === "docs"}
+          onClick={() => setMobileSection("docs")}
+        >
+          📄 Docs ({docs.length})
+        </button>
+        <button
+          type="button"
+          className={mobileSection === "guide" ? "cs-mtab-btn active" : "cs-mtab-btn"}
+          aria-pressed={mobileSection === "guide"}
+          onClick={() => setMobileSection("guide")}
+        >
+          ✏️ Consignes
+        </button>
+      </nav>
 
       {freezeNotice && (
         <div className="cs-freeze-banner" role="status">
@@ -832,6 +872,15 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         <span className="cs-print-hint">
           Astuce : zoomez et choisissez votre tuile sur la carte avant de cliquer sur « Imprimer / Exporter en 2 × A3 » (format A3 paysage, thème clair économique).
         </span>
+      </div>
+
+      {/* Accès rapide aux 8 documents sur smartphone */}
+      <div className="cs-mobile-doc-jump" aria-label="Aller rapidement à un document">
+        {docs.map((d) => (
+          <a key={d.num} href={`#cs-doc-${d.num}`} className="cs-jump-pill">
+            Doc {d.num}
+          </a>
+        ))}
       </div>
 
       {/* =================================================================
@@ -919,15 +968,15 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         </header>
 
         <div className="cs-sheet2-grid">
-          <div className="cs-col">
+          <div className="cs-col cs-s2-docs-col">
             {doc5 && <DocCard doc={doc5} dimmed={!matchesScale(doc5.scale, scaleFilter)} />}
             {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
           </div>
-          <div className="cs-col">
+          <div className="cs-col cs-s2-docs-col">
             {doc7 && <DocCard doc={doc7} dimmed={!matchesScale(doc7.scale, scaleFilter)} />}
             {doc8 && <DocCard doc={doc8} dimmed={!matchesScale(doc8.scale, scaleFilter)} />}
           </div>
-          <div className="cs-col">
+          <div className="cs-col cs-s2-guide-col">
             <GuidelinesPanel guidelines={detail.guidelines} />
           </div>
         </div>
