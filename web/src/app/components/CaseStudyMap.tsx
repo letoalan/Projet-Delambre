@@ -27,6 +27,7 @@ export const CaseStudyMap = React.forwardRef<CaseStudyMapHandle, Props>(
     const containerRef = useRef<HTMLDivElement | null>(null);
     const mapRef = useRef<maplibregl.Map | null>(null);
     const [layersOpen, setLayersOpen] = useState(false);
+    const [isFullscreen, setIsFullscreen] = useState(false);
     const [liveZoom, setLiveZoom] = useState(defaultZoom);
     const [viewState, setViewState] = useState<{ center: [number, number]; zoom: number }>({
       center: coordinates,
@@ -38,6 +39,36 @@ export const CaseStudyMap = React.forwardRef<CaseStudyMapHandle, Props>(
       setViewState({ center: coordinates, zoom: defaultZoom });
       setLiveZoom(defaultZoom);
     }, [coordinates[0], coordinates[1], defaultZoom]);
+
+    // Redimensionner la carte MapLibre et gérer la touche Échap en mode plein écran
+    useEffect(() => {
+      const raf = requestAnimationFrame(() => {
+        mapRef.current?.resize();
+      });
+      const timer = window.setTimeout(() => {
+        mapRef.current?.resize();
+      }, 80);
+
+      if (!isFullscreen) {
+        return () => {
+          cancelAnimationFrame(raf);
+          window.clearTimeout(timer);
+        };
+      }
+
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setIsFullscreen(false);
+      };
+      window.addEventListener("keydown", onKey);
+      return () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(timer);
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener("keydown", onKey);
+      };
+    }, [isFullscreen]);
 
     useEffect(() => {
       if (!containerRef.current) return;
@@ -109,70 +140,145 @@ export const CaseStudyMap = React.forwardRef<CaseStudyMapHandle, Props>(
     const activeOpt = BASEMAP_OPTIONS.find((b) => b.id === basemap) ?? BASEMAP_OPTIONS[0];
 
     return (
-      <div className="cs-map-box">
-        <div ref={containerRef} className="cs-map-canvas" role="region" aria-label={`Carte interactive : ${zoneName}`} />
+      <>
+        {isFullscreen && (
+          <div
+            className="cs-map-backdrop"
+            aria-hidden="true"
+            onClick={() => setIsFullscreen(false)}
+          />
+        )}
+        <div className={isFullscreen ? "cs-map-box is-fullscreen" : "cs-map-box"}>
+          <div
+            ref={containerRef}
+            className="cs-map-canvas"
+            role="region"
+            aria-label={`Carte interactive : ${zoneName}`}
+          />
 
-        {/* Indicateur du Nord + sélecteur de couches (icône superposition de layers) */}
-        <div className="map-top-right-controls">
-          <div className="map-north-badge" title="Nord">
-            <span aria-hidden="true">▲</span> N
-          </div>
-          <div className="layer-switcher-wrap">
+          {/* Indicateur du Nord + plein écran + sélecteur de couches */}
+          <div className="map-top-right-controls">
+            <div className="map-north-badge" title="Nord">
+              <span aria-hidden="true">▲</span> N
+            </div>
+
             <button
               type="button"
-              className={layersOpen ? "layer-switcher-btn active" : "layer-switcher-btn"}
-              onClick={() => setLayersOpen((v) => !v)}
-              aria-expanded={layersOpen}
-              aria-label="Choisir la tuile cartographique"
-              title="Changer de tuile cartographique"
+              className={isFullscreen ? "layer-switcher-btn active" : "layer-switcher-btn"}
+              onClick={() => setIsFullscreen((v) => !v)}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? "Quitter le plein écran" : "Afficher la carte en plein écran"}
+              title={isFullscreen ? "Quitter le plein écran (Échap)" : "Carte plein écran"}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 12 12 17 22 12" />
-                <polyline points="2 17 12 22 22 17" />
-              </svg>
+              {isFullscreen ? (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="4 14 10 14 10 20" />
+                  <polyline points="20 10 14 10 14 4" />
+                  <line x1="14" y1="10" x2="21" y2="3" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              ) : (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              )}
             </button>
 
-            {layersOpen && (
-              <div className="layer-switcher-menu" role="radiogroup" aria-label="Tuiles disponibles">
-                <div className="layer-menu-title">Choix de tuile</div>
-                {BASEMAP_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={basemap === opt.id}
-                    className={basemap === opt.id ? "layer-opt-btn active" : "layer-opt-btn"}
-                    onClick={() => {
-                      onChangeBasemap(opt.id);
-                      setLayersOpen(false);
-                    }}
-                  >
-                    <strong>{opt.label}</strong>
-                    <span className="subtext">{opt.description}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="layer-switcher-wrap">
+              <button
+                type="button"
+                className={layersOpen ? "layer-switcher-btn active" : "layer-switcher-btn"}
+                onClick={() => setLayersOpen((v) => !v)}
+                aria-expanded={layersOpen}
+                aria-label="Choisir la tuile cartographique"
+                title="Changer de tuile cartographique"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 12 12 17 22 12" />
+                  <polyline points="2 17 12 22 22 17" />
+                </svg>
+              </button>
+
+              {layersOpen && (
+                <div
+                  className="layer-switcher-menu"
+                  role="radiogroup"
+                  aria-label="Tuiles disponibles"
+                  onWheel={(e) => e.stopPropagation()}
+                >
+                  <div className="layer-menu-title">Choix de tuile</div>
+                  {BASEMAP_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={basemap === opt.id}
+                      className={basemap === opt.id ? "layer-opt-btn active" : "layer-opt-btn"}
+                      onClick={() => {
+                        onChangeBasemap(opt.id);
+                        setLayersOpen(false);
+                      }}
+                    >
+                      <strong>{opt.label}</strong>
+                      <span className="subtext">{opt.description}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {isFullscreen && (
+            <button
+              type="button"
+              className="cs-map-exit-fs-btn"
+              onClick={() => setIsFullscreen(false)}
+            >
+              ✕ Fermer plein écran
+            </button>
+          )}
+
+          <div className="cs-map-footer">
+            <span>
+              {activeOpt.label} · zoom {liveZoom.toFixed(1)} · {activeOpt.attribution}
+            </span>
           </div>
         </div>
-
-        <div className="cs-map-footer">
-          <span>
-            {activeOpt.label} · zoom {liveZoom.toFixed(1)} · {activeOpt.attribution}
-          </span>
-        </div>
-      </div>
+      </>
     );
   }
 );
