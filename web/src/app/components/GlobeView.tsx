@@ -3,7 +3,8 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { formatRange, type ZoneCalculation } from "../../core/calc";
 import type { ScaleId, Zone } from "../../core/schemas";
-import { useDelambreStore, type BasemapId } from "../store";
+import { useDelambreStore } from "../store";
+import { BASEMAP_OPTIONS, buildBasemapStyle } from "../../services/basemaps";
 import { ProofBadge, RangeBarChart } from "./Charts";
 
 interface Props {
@@ -28,162 +29,6 @@ const SCALE_LABELS: Record<ScaleId, string> = {
   E2: "E2 Cluster",
   E3: "E3 Site",
 };
-
-const BASEMAP_OPTIONS: Array<{
-  id: BasemapId;
-  label: string;
-  description: string;
-  attribution: string;
-}> = [
-  {
-    id: "sentinel2",
-    label: "Sentinel-2 cloudless",
-    description: "Satellite sans nuages (EOX 2021)",
-    attribution: "Sentinel-2 cloudless © EOX, CC BY-NC-SA · Image : 2021",
-  },
-  {
-    id: "esri_hybrid",
-    label: "ESRI Imagerie + repères",
-    description: "Satellite + limites admin., villes, fleuves et océans",
-    attribution: "© Esri, Maxar, Earthstar Geographics, GEBCO, NOAA",
-  },
-  {
-    id: "esri_street",
-    label: "ESRI World Street Map",
-    description: "Carte routière et topographique ESRI",
-    attribution: "© Esri, HERE, Garmin, OpenStreetMap contributors",
-  },
-  {
-    id: "osm",
-    label: "OpenStreetMap (OSM)",
-    description: "Carte libre collaborative OpenStreetMap",
-    attribution: "© OpenStreetMap contributors (ODbL 1.0)",
-  },
-];
-
-function buildMapStyle(basemap: BasemapId, externalUrl: string): maplibregl.StyleSpecification {
-  if (externalUrl.trim()) {
-    return {
-      version: 8,
-      sources: {
-        "custom-raster": {
-          type: "raster",
-          tiles: [externalUrl.trim()],
-          tileSize: 256,
-          attribution: "Imagerie externe fournie par l'utilisateur",
-        },
-      },
-      layers: [
-        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
-        { id: "custom-layer", type: "raster", source: "custom-raster", minzoom: 0, maxzoom: 18 },
-      ],
-    };
-  }
-
-  if (basemap === "esri_hybrid") {
-    return {
-      version: 8,
-      sources: {
-        "esri-imagery": {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          attribution: "© Esri, Maxar, Earthstar Geographics",
-        },
-        "esri-ocean-ref": {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          attribution: "© Esri, GEBCO, NOAA",
-        },
-        "esri-boundaries": {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          attribution: "© Esri",
-        },
-      },
-      layers: [
-        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
-        { id: "esri-imagery-layer", type: "raster", source: "esri-imagery", minzoom: 0, maxzoom: 18 },
-        { id: "esri-ocean-ref-layer", type: "raster", source: "esri-ocean-ref", minzoom: 0, maxzoom: 13 },
-        { id: "esri-boundaries-layer", type: "raster", source: "esri-boundaries", minzoom: 0, maxzoom: 18 },
-      ],
-    };
-  }
-
-  if (basemap === "esri_street") {
-    return {
-      version: 8,
-      sources: {
-        "esri-street": {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          attribution: "© Esri, HERE, Garmin, OpenStreetMap contributors",
-        },
-      },
-      layers: [
-        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
-        { id: "esri-street-layer", type: "raster", source: "esri-street", minzoom: 0, maxzoom: 18 },
-      ],
-    };
-  }
-
-  if (basemap === "osm") {
-    return {
-      version: 8,
-      sources: {
-        "osm-standard": {
-          type: "raster",
-          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-          tileSize: 256,
-          attribution: "© OpenStreetMap contributors (ODbL 1.0)",
-        },
-      },
-      layers: [
-        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
-        { id: "osm-layer", type: "raster", source: "osm-standard", minzoom: 0, maxzoom: 19 },
-      ],
-    };
-  }
-
-  return {
-    version: 8,
-    sources: {
-      "s2-cloudless": {
-        type: "raster",
-        tiles: [
-          "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg",
-        ],
-        tileSize: 256,
-        attribution: "Sentinel-2 cloudless © EOX, CC BY-NC-SA (2021)",
-      },
-    },
-    layers: [
-      {
-        id: "background",
-        type: "background",
-        paint: { "background-color": "#0e1726" },
-      },
-      {
-        id: "s2-layer",
-        type: "raster",
-        source: "s2-cloudless",
-        minzoom: 0,
-        maxzoom: 15,
-      },
-    ],
-  };
-}
 
 function buildZonesGeoJson(
   zones: Zone[],
@@ -225,8 +70,14 @@ export const GlobeView: React.FC<Props> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<Map<string, maplibregl.Marker>>(new Map());
+  const savedCameraRef = useRef<{
+    center: [number, number];
+    zoom: number;
+    bearing: number;
+    pitch: number;
+  } | null>(null);
 
-  const [mapReady, setMapReady] = useState(false);
+  const [mapVersion, setMapVersion] = useState(0);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [cardOpen, setCardOpen] = useState(true);
   const [sheetExpanded, setSheetExpanded] = useState(false);
@@ -254,21 +105,59 @@ export const GlobeView: React.FC<Props> = ({
     const wrapper = wrapperRef.current;
     if (!map || !wrapper) return;
     const rect = wrapper.getBoundingClientRect();
-    setStageSize({ w: rect.width, h: rect.height });
+    setStageSize((prev) =>
+      Math.abs(prev.w - rect.width) < 0.5 && Math.abs(prev.h - rect.height) < 0.5
+        ? prev
+        : { w: rect.width, h: rect.height }
+    );
+
+    const commitPoint = (next: { x: number; y: number } | null) => {
+      setMarkerScreen((prev) => {
+        if (next === null) return prev === null ? prev : null;
+        if (prev && Math.abs(prev.x - next.x) < 0.5 && Math.abs(prev.y - next.y) < 0.5) {
+          return prev;
+        }
+        return next;
+      });
+    };
+
+    // Priorité à la position réelle du marqueur HTML (toujours synchronisée avec le globe 3D)
+    const activeMarker = markersRef.current.get(activeZone.id);
+    if (activeMarker) {
+      const markerEl = activeMarker.getElement();
+      const style = window.getComputedStyle(markerEl);
+      if (style.opacity === "0" || style.visibility === "hidden" || style.display === "none") {
+        commitPoint(null);
+        return;
+      }
+      const dotEl = markerEl.querySelector(".map-marker-dot") ?? markerEl;
+      const dotRect = dotEl.getBoundingClientRect();
+      if (dotRect.width > 0 && dotRect.height > 0) {
+        commitPoint({
+          x: dotRect.left + dotRect.width / 2 - rect.left,
+          y: dotRect.top + dotRect.height / 2 - rect.top,
+        });
+        return;
+      }
+    }
+
     const pt = map.project(activeZone.coordinates);
-    setMarkerScreen({ x: pt.x, y: pt.y });
-  }, [activeZone.coordinates]);
+    commitPoint({ x: pt.x, y: pt.y });
+  }, [activeZone.id, activeZone.coordinates]);
 
   // Initialisation MapLibre + contrôles (zoom décalé, échelle graphique)
   useEffect(() => {
     if (!containerRef.current) return;
+    const cam = savedCameraRef.current;
     let map: maplibregl.Map;
     try {
       map = new maplibregl.Map({
         container: containerRef.current,
-        style: buildMapStyle(basemap, externalImageryUrl),
-        center: activeZone.coordinates,
-        zoom: SCALE_ZOOM[activeScale],
+        style: buildBasemapStyle(basemap, externalImageryUrl),
+        center: cam ? cam.center : activeZone.coordinates,
+        zoom: cam ? cam.zoom : SCALE_ZOOM[activeScale],
+        bearing: cam ? cam.bearing : 0,
+        pitch: cam ? cam.pitch : 0,
         attributionControl: false,
       });
     } catch (err) {
@@ -310,14 +199,22 @@ export const GlobeView: React.FC<Props> = ({
         },
       });
 
-      setMapReady(true);
+      // Compteur strictement croissant : garantit la ré-attache des marqueurs et du trait de rappel
+      // même si style.load se déclenche de façon synchrone au changement de tuile
+      setMapVersion((v) => v + 1);
     });
 
     mapRef.current = map;
     return () => {
+      const c = map.getCenter();
+      savedCameraRef.current = {
+        center: [c.lng, c.lat],
+        zoom: map.getZoom(),
+        bearing: map.getBearing(),
+        pitch: map.getPitch(),
+      };
       markersRef.current.forEach((m) => m.remove());
       markersRef.current.clear();
-      setMapReady(false);
       map.remove();
       mapRef.current = null;
     };
@@ -326,7 +223,7 @@ export const GlobeView: React.FC<Props> = ({
   // Marqueurs HTML permanents avec libellé visible + focus clavier (Entrée / Échap)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady) return;
+    if (!map || mapVersion === 0) return;
 
     markersRef.current.forEach((m) => m.remove());
     markersRef.current.clear();
@@ -379,22 +276,69 @@ export const GlobeView: React.FC<Props> = ({
         .addTo(map);
       markersRef.current.set(z.id, marker);
     }
-  }, [zones, weights, activeZone.id, mapReady, onSelectZone]);
+
+    const raf = requestAnimationFrame(updateProjectionCoords);
+    return () => cancelAnimationFrame(raf);
+  }, [zones, weights, activeZone.id, mapVersion, onSelectZone, updateProjectionCoords]);
 
   // Mise à jour du GeoJSON des halos
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady) return;
+    if (!map || mapVersion === 0) return;
     const src = map.getSource("delambre-zones") as maplibregl.GeoJSONSource | undefined;
     if (src) {
       src.setData(buildZonesGeoJson(zones, weights, activeZone.id));
     }
-  }, [zones, weights, activeZone.id, mapReady]);
+  }, [zones, weights, activeZone.id, mapVersion]);
 
-  // Vol orchestré + bascule Globe <-> Mercator + suivi du trait de rappel
+  // Suivi continu du trait de rappel sur toute interaction caméra / redimensionnement / changement de tuile
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady) return;
+    if (!map || mapVersion === 0) return;
+
+    const onSync = () => updateProjectionCoords();
+    map.on("move", onSync);
+    map.on("moveend", onSync);
+    map.on("zoom", onSync);
+    map.on("rotate", onSync);
+    map.on("pitch", onSync);
+    map.on("resize", onSync);
+    map.on("render", onSync);
+
+    const observer =
+      typeof ResizeObserver !== "undefined" && wrapperRef.current
+        ? new ResizeObserver(() => {
+            map.resize();
+            updateProjectionCoords();
+          })
+        : null;
+    if (observer && wrapperRef.current) {
+      observer.observe(wrapperRef.current);
+    }
+
+    const raf = requestAnimationFrame(updateProjectionCoords);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+      map.off("move", onSync);
+      map.off("moveend", onSync);
+      map.off("zoom", onSync);
+      map.off("rotate", onSync);
+      map.off("pitch", onSync);
+      map.off("resize", onSync);
+      map.off("render", onSync);
+    };
+  }, [mapVersion, updateProjectionCoords]);
+
+  // Vol orchestré + bascule Globe <-> Mercator uniquement lors d'un changement de zone ou d'échelle
+  const lastFlyKeyRef = useRef<string | null>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || mapVersion === 0) return;
+    const flyKey = `${activeZone.id}::${activeScale}`;
+    if (lastFlyKeyRef.current === flyKey) return;
+    lastFlyKeyRef.current = flyKey;
+
     const projectionType = activeScale === "E2" || activeScale === "E3" ? "mercator" : "globe";
     try {
       map.setProjection({ type: projectionType });
@@ -413,30 +357,8 @@ export const GlobeView: React.FC<Props> = ({
         essential: false,
       });
     }
-
-    updateProjectionCoords();
-    map.on("move", updateProjectionCoords);
-    map.on("zoom", updateProjectionCoords);
-    map.on("resize", updateProjectionCoords);
-
-    const observer =
-      typeof ResizeObserver !== "undefined" && wrapperRef.current
-        ? new ResizeObserver(() => {
-            map.resize();
-            updateProjectionCoords();
-          })
-        : null;
-    if (observer && wrapperRef.current) {
-      observer.observe(wrapperRef.current);
-    }
-
-    return () => {
-      observer?.disconnect();
-      map.off("move", updateProjectionCoords);
-      map.off("zoom", updateProjectionCoords);
-      map.off("resize", updateProjectionCoords);
-    };
-  }, [activeZone.id, activeScale, reducedMotion, mapReady, updateProjectionCoords]);
+    requestAnimationFrame(updateProjectionCoords);
+  }, [activeZone.id, activeZone.coordinates, activeScale, reducedMotion, mapVersion, updateProjectionCoords]);
 
   // Touche Échap globale pour fermer la fiche flottante
   useEffect(() => {
