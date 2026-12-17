@@ -1,4 +1,5 @@
 import {
+  EquivalentsFileSchema,
   EvidenceRulesSchema,
   GridFileSchema,
   ManifestSchema,
@@ -9,6 +10,7 @@ import {
   WaterFileSchema,
   ZoneContextSchema,
   ZonesFileSchema,
+  type EquivalentsFile,
   type EvidenceRules,
   type GridEntry,
   type Manifest,
@@ -30,6 +32,7 @@ export interface DelambreDataset {
   grids: Record<string, GridEntry>;
   water: Record<string, WaterZone>;
   evidenceRules: EvidenceRules;
+  equivalents: EquivalentsFile;
   cnScenarios: ScenariosFile;
 }
 
@@ -45,17 +48,27 @@ async function fetchJson<T>(url: string, parser: { parse: (v: unknown) => T }): 
 const DATA_BASE = `${import.meta.env.BASE_URL}data`;
 
 export async function loadCoreDataset(): Promise<DelambreDataset> {
-  const [manifest, usagesFile, modelsFile, zonesFile, gridFile, waterFile, evidenceRules, cnScenarios] =
-    await Promise.all([
-      fetchJson(`${DATA_BASE}/manifest.json`, ManifestSchema),
-      fetchJson(`${DATA_BASE}/usages.json`, UsagesFileSchema),
-      fetchJson(`${DATA_BASE}/models.json`, ModelsFileSchema),
-      fetchJson(`${DATA_BASE}/zones.json`, ZonesFileSchema),
-      fetchJson(`${DATA_BASE}/grid.json`, GridFileSchema),
-      fetchJson(`${DATA_BASE}/water.json`, WaterFileSchema),
-      fetchJson(`${DATA_BASE}/evidence_rules.json`, EvidenceRulesSchema),
-      fetchJson(`${DATA_BASE}/scenarios/cn-scenarios.json`, ScenariosFileSchema),
-    ]);
+  const [
+    manifest,
+    usagesFile,
+    modelsFile,
+    zonesFile,
+    gridFile,
+    waterFile,
+    evidenceRules,
+    equivalents,
+    cnScenarios,
+  ] = await Promise.all([
+    fetchJson(`${DATA_BASE}/manifest.json`, ManifestSchema),
+    fetchJson(`${DATA_BASE}/usages.json`, UsagesFileSchema),
+    fetchJson(`${DATA_BASE}/models.json`, ModelsFileSchema),
+    fetchJson(`${DATA_BASE}/zones.json`, ZonesFileSchema),
+    fetchJson(`${DATA_BASE}/grid.json`, GridFileSchema),
+    fetchJson(`${DATA_BASE}/water.json`, WaterFileSchema),
+    fetchJson(`${DATA_BASE}/evidence_rules.json`, EvidenceRulesSchema),
+    fetchJson(`${DATA_BASE}/equivalents.json`, EquivalentsFileSchema),
+    fetchJson(`${DATA_BASE}/scenarios/cn-scenarios.json`, ScenariosFileSchema),
+  ]);
 
   return {
     manifest,
@@ -65,6 +78,7 @@ export async function loadCoreDataset(): Promise<DelambreDataset> {
     grids: gridFile.grids,
     water: waterFile.zones,
     evidenceRules,
+    equivalents,
     cnScenarios,
   };
 }

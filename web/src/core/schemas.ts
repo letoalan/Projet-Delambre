@@ -205,6 +205,25 @@ export const ScaleDocsFileSchema = z.object({
 });
 export type ScaleDocsFile = z.infer<typeof ScaleDocsFileSchema>;
 
+export const EquivalentItemSchema = z.object({
+  id: z.string(),
+  category: z.enum(["numerique", "quotidien"]),
+  metric: z.enum(["energy_wh", "co2_g", "water_ml"]),
+  label: z.string(),
+  unit_label: z.string(),
+  reference_value: MeasureSchema,
+  scope_warning: z.string().nullable().optional(),
+  notes: z.string().optional(),
+});
+export type EquivalentItem = z.infer<typeof EquivalentItemSchema>;
+
+export const EquivalentsFileSchema = z.object({
+  version: z.string(),
+  digital_water_notice: z.string(),
+  items: z.array(EquivalentItemSchema),
+});
+export type EquivalentsFile = z.infer<typeof EquivalentsFileSchema>;
+
 export const EvidenceRulesSchema = z.object({
   version: z.string(),
   calibration_status: z.literal("non_calibree"),

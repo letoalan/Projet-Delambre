@@ -41,7 +41,7 @@ def test_manifest_integrity_sha256_and_no_orphans() -> None:
         assert hashlib.sha256(raw).hexdigest() == meta["sha256"], f"SHA-256 invalide pour {rel}"
 
 
-def test_all_58_files_pass_json_schema() -> None:
+def test_all_59_files_pass_json_schema() -> None:
     schema_map = {
         "usages.json": "usages.schema.json",
         "models.json": "models.schema.json",
@@ -49,6 +49,7 @@ def test_all_58_files_pass_json_schema() -> None:
         "grid.json": "grid.schema.json",
         "water.json": "water.schema.json",
         "evidence_rules.json": "evidence_rules.schema.json",
+        "equivalents.json": "equivalents.schema.json",
         "manifest.json": "manifest.schema.json",
         "scenarios/cn-scenarios.json": "scenario.schema.json",
     }
@@ -68,7 +69,7 @@ def test_all_58_files_pass_json_schema() -> None:
         assert errs == [], f"Échec schéma sur {rel}: {errs}"
         checked += 1
 
-    assert checked == 58
+    assert checked == 59
 
 
 def test_provenance_all_measure_sources_exist_in_manifest() -> None:

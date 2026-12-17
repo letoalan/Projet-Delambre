@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
-import type { VarianceShares, ZoneCalculation } from "../../core/calc";
-import type { ProofLevel, ScaleDocsFile, ScaleId, Zone, ZoneContext } from "../../core/schemas";
+import type { VarianceShares, WeightedCalculation, ZoneCalculation } from "../../core/calc";
+import type {
+  EquivalentsFile,
+  ProofLevel,
+  ScaleDocsFile,
+  ScaleId,
+  Zone,
+  ZoneContext,
+} from "../../core/schemas";
 import { loadScaleDocs, loadZoneContext } from "../../services/dataLoader";
 import { useDelambreStore } from "../store";
 import {
@@ -9,11 +16,14 @@ import {
   VarianceStackedBar,
   ZoneComparisonChart,
 } from "./Charts";
+import { EquivalentsPanel } from "./EquivalentsPanel";
 import { LandscapeModal } from "./LandscapeModal";
 
 interface Props {
   zones: Zone[];
   perZone: Record<string, ZoneCalculation>;
+  weighted: WeightedCalculation;
+  equivalents: EquivalentsFile;
   activeZone: Zone;
   activeScale: ScaleId;
   onSelectScale: (scale: ScaleId) => void;
@@ -187,6 +197,8 @@ const ScaleSpecificBlock: React.FC<{
 export const RightPanel: React.FC<Props> = ({
   zones,
   perZone,
+  weighted,
+  equivalents,
   activeZone,
   activeScale,
   onSelectScale,
@@ -437,6 +449,9 @@ export const RightPanel: React.FC<Props> = ({
           <p className="hint">{context.basin_notes}</p>
         </section>
       )}
+
+      {/* Repères comparatifs (usages numériques et repères quotidiens) */}
+      <EquivalentsPanel equivalents={equivalents} weighted={weighted} />
 
       {/* Barre empilée de variance */}
       <VarianceStackedBar

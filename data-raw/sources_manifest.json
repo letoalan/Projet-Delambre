@@ -128,6 +128,14 @@
       "license": "ODbL 1.0",
       "max_age_days": 730,
       "url": "https://nominatim.openstreetmap.org/"
+    },
+    {
+      "id": "src:ademe-base-empreinte",
+      "name": "ADEME — Base Empreinte & Impact CO₂ (repères numériques et quotidiens)",
+      "retrieved": "2026-12-17",
+      "license": "Licence Ouverte Etalab 2.0",
+      "max_age_days": 365,
+      "url": "https://impactco2.fr/"
     }
   ]
 }

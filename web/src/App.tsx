@@ -430,6 +430,8 @@ export const App: React.FC = () => {
           <RightPanel
             zones={dataset.zones}
             perZone={perZone}
+            weighted={weighted}
+            equivalents={dataset.equivalents}
             activeZone={activeZone}
             activeScale={activeScale}
             onSelectScale={setActiveScale}

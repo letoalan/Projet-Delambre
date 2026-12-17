@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  EquivalentsFileSchema,
   EvidenceRulesSchema,
   GridFileSchema,
   ManifestSchema,
@@ -29,15 +30,17 @@ describe("Zod validation of generated static JSON files", () => {
     const grid = GridFileSchema.parse(readJson("grid.json"));
     const water = WaterFileSchema.parse(readJson("water.json"));
     const rules = EvidenceRulesSchema.parse(readJson("evidence_rules.json"));
+    const equivalents = EquivalentsFileSchema.parse(readJson("equivalents.json"));
     const cn = ScenariosFileSchema.parse(readJson("scenarios/cn-scenarios.json"));
 
-    expect(Object.keys(manifest.files).length).toBe(57);
+    expect(Object.keys(manifest.files).length).toBe(58);
     expect(usages.usages.length).toBe(5);
     expect(models.models.length).toBe(16);
     expect(zones.zones.length).toBe(10);
     expect(Object.keys(grid.grids).length).toBe(9);
     expect(Object.keys(water.zones).length).toBe(10);
     expect(rules.calibration_status).toBe("non_calibree");
+    expect(equivalents.items.length).toBeGreaterThanOrEqual(10);
     expect(cn.entries.length).toBe(9);
   });
 

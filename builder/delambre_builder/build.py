@@ -11,6 +11,7 @@ from typing import Any
 
 from delambre_builder import __version__
 from delambre_builder.climate.era5 import build_contexts
+from delambre_builder.compute.equivalents import build_equivalents
 from delambre_builder.compute.intervals import build_cn_scenarios
 from delambre_builder.geo.zones import (
     build_docs_by_zone,
@@ -49,6 +50,7 @@ def build_all(
     grid = build_grid(registry)
     water = build_water(registry)
     evidence_rules = build_evidence_rules()
+    equivalents = build_equivalents(registry)
     contexts = build_contexts(registry)
     docs_by_zone = build_docs_by_zone(zones)
     cn_scenarios = build_cn_scenarios(usages, models, zones, grid, water)
@@ -60,6 +62,7 @@ def build_all(
         ("grid.json", "grid.schema.json", grid),
         ("water.json", "water.schema.json", water),
         ("evidence_rules.json", "evidence_rules.schema.json", evidence_rules),
+        ("equivalents.json", "equivalents.schema.json", equivalents),
         ("scenarios/cn-scenarios.json", "scenario.schema.json", cn_scenarios),
     ]
 

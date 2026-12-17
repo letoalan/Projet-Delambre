@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delambre.forge.apps.education.fr/schemas/equivalents.schema.json",
+  "title": "Equivalents",
+  "description": "Repères sourcés (usages numériques et repères quotidiens) pour contextualiser les fourchettes énergie, CO2 et eau.",
+  "type": "object",
+  "required": ["version", "digital_water_notice", "items"],
+  "properties": {
+    "version": { "type": "string" },
+    "digital_water_notice": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "metric",
+          "label",
+          "unit_label",
+          "reference_value"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "enum": ["numerique", "quotidien"] },
+          "metric": { "type": "string", "enum": ["energy_wh", "co2_g", "water_ml"] },
+          "label": { "type": "string", "minLength": 1 },
+          "unit_label": { "type": "string", "minLength": 1 },
+          "reference_value": { "$ref": "measure.schema.json" },
+          "scope_warning": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

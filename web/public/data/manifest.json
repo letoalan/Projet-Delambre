@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "built_at": "2026-12-13T11:46:58+00:00",
+  "built_at": "2026-12-17T08:37:51+00:00",
   "files": {
     "usages.json": {
       "sha256": "283fdcd1febb059dc54249ef09b3f4c4f2bb34b4c88eb8fa2d1d97835c32d6cc",
@@ -25,6 +25,10 @@
     "evidence_rules.json": {
       "sha256": "b308ac95eafc8494a0f6ecd626641c3e617bfcc690307ee797384060968016b1",
       "bytes": 2644
+    },
+    "equivalents.json": {
+      "sha256": "ae528abfb3e1a2cc27f03f9385b9c16c732f95aec652aa47ddb487464963a15e",
+      "bytes": 10279
     },
     "scenarios/cn-scenarios.json": {
       "sha256": "b6b12354e6133c1aadffa58cd3560cae4fb738d10ea326ce67ada3651a0729da",
@@ -359,6 +363,14 @@
       "license": "ODbL 1.0",
       "max_age_days": 730,
       "url": "https://nominatim.openstreetmap.org/"
+    },
+    {
+      "id": "src:ademe-base-empreinte",
+      "name": "ADEME — Base Empreinte & Impact CO₂ (repères numériques et quotidiens)",
+      "retrieved": "2026-12-17",
+      "license": "Licence Ouverte Etalab 2.0",
+      "max_age_days": 365,
+      "url": "https://impactco2.fr/"
     }
   ],
   "non_determinable_fields": [],
