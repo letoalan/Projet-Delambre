@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useDelambreStore } from "../store";
+import maplibregl from "maplibre-gl";
+import { useDelambreStore, type BasemapId } from "../store";
+import { BASEMAP_OPTIONS, buildBasemapStyle } from "../../services/basemaps";
 import { CaseStudyMap, type CaseStudyMapHandle } from "./CaseStudyMap";
 
 interface CaseStudySummary {
@@ -63,6 +65,148 @@ const BASE = import.meta.env.BASE_URL ?? "/";
 
 const SCALE_FILTERS = ["ALL", "E0", "E1", "E2", "E3"] as const;
 type ScaleFilter = (typeof SCALE_FILTERS)[number];
+
+const DEFAULT_LAYOUT: CaseStudyLayout = {
+  map_height_px: 460,
+  map_height_mm: 138,
+  print_font_pt: 9.0,
+  sheet2_font_pt: 9.6,
+  sheet1_cols: "1.06fr 1.06fr 1fr",
+};
+
+function buildPageVars(layout?: CaseStudyLayout): React.CSSProperties {
+  const l = layout ?? DEFAULT_LAYOUT;
+  return {
+    "--cs-map-h-px": `${l.map_height_px}px`,
+    "--cs-map-h-mm": `${l.map_height_mm}mm`,
+    "--cs-print-font-pt": `${l.print_font_pt}pt`,
+    "--cs-s2-font-pt": `${l.sheet2_font_pt}pt`,
+    "--cs-s1-cols": l.sheet1_cols,
+  } as React.CSSProperties;
+}
+
+async function captureAllMapsOffscreen(
+  studies: CaseStudyDetail[],
+  basemap: BasemapId,
+  liveOverride: { zoneId: string; snapshot: MapSnapshot } | null,
+  onProgress: (done: number, total: number) => void
+): Promise<Array<{ detail: CaseStudyDetail; snapshot: MapSnapshot }>> {
+  const opt = BASEMAP_OPTIONS.find((b) => b.id === basemap) ?? BASEMAP_OPTIONS[0];
+  const results: Array<{ detail: CaseStudyDetail; snapshot: MapSnapshot }> = [];
+
+  const host = document.createElement("div");
+  host.style.position = "fixed";
+  host.style.left = "-9999px";
+  host.style.top = "0";
+  host.style.width = "960px";
+  host.style.height = "480px";
+  host.style.pointerEvents = "none";
+  host.style.visibility = "hidden";
+  document.body.appendChild(host);
+
+  let map: maplibregl.Map | null = null;
+  try {
+    map = new maplibregl.Map({
+      container: host,
+      style: buildBasemapStyle(basemap),
+      center: studies[0]?.coordinates ?? [0, 20],
+      zoom: studies[0]?.default_zoom ?? 8,
+      attributionControl: false,
+      interactive: false,
+      canvasContextAttributes: { preserveDrawingBuffer: true },
+    });
+
+    await new Promise<void>((resolve) => {
+      const timer = window.setTimeout(resolve, 4500);
+      map!.once("style.load", () => {
+        window.clearTimeout(timer);
+        resolve();
+      });
+    });
+
+    map.addSource("pin-src", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
+    });
+    map.addLayer({
+      id: "pin-halo",
+      type: "circle",
+      source: "pin-src",
+      paint: {
+        "circle-radius": 11,
+        "circle-color": "#38bdf8",
+        "circle-opacity": 0.35,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#0b1220",
+      },
+    });
+    map.addLayer({
+      id: "pin-dot",
+      type: "circle",
+      source: "pin-src",
+      paint: {
+        "circle-radius": 5,
+        "circle-color": "#0284c7",
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#ffffff",
+      },
+    });
+
+    for (let i = 0; i < studies.length; i++) {
+      const cs = studies[i];
+      if (liveOverride && liveOverride.zoneId === cs.zone_id && liveOverride.snapshot.dataUrl) {
+        results.push({ detail: cs, snapshot: liveOverride.snapshot });
+        onProgress(i + 1, studies.length);
+        continue;
+      }
+
+      const src = map.getSource("pin-src") as maplibregl.GeoJSONSource | undefined;
+      src?.setData({
+        type: "FeatureCollection",
+        features: [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: cs.coordinates },
+            properties: {},
+          },
+        ],
+      });
+
+      map.jumpTo({ center: cs.coordinates, zoom: cs.default_zoom, bearing: 0, pitch: 0 });
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, 4000);
+        map!.once("idle", () => {
+          window.clearTimeout(timer);
+          requestAnimationFrame(() => resolve());
+        });
+      });
+
+      let dataUrl: string | null = null;
+      try {
+        dataUrl = map.getCanvas().toDataURL("image/png");
+      } catch {
+        dataUrl = null;
+      }
+
+      results.push({
+        detail: cs,
+        snapshot: {
+          dataUrl,
+          zoom: Number(cs.default_zoom.toFixed(1)),
+          center: [Number(cs.coordinates[0].toFixed(4)), Number(cs.coordinates[1].toFixed(4))],
+          basemapLabel: opt.label,
+          attribution: opt.attribution,
+        },
+      });
+      onProgress(i + 1, studies.length);
+    }
+  } finally {
+    map?.remove();
+    host.remove();
+  }
+
+  return results;
+}
 
 function matchesScale(docScale: string, filter: ScaleFilter): boolean {
   if (filter === "ALL") return true;
@@ -140,6 +284,90 @@ const DocCard: React.FC<{ doc: CaseStudyDoc; dimmed: boolean }> = ({ doc, dimmed
   </article>
 );
 
+const BulkPrintBundle: React.FC<{
+  items: Array<{ detail: CaseStudyDetail; snapshot: MapSnapshot }>;
+}> = ({ items }) => (
+  <div className="cs-bulk-print-root" aria-hidden="true">
+    {items.map(({ detail, snapshot }, idx) => {
+      const docs = detail.documents;
+      const shortTitle = detail.title.replace(/^Les centres de données\s*:\s*/i, "");
+      return (
+        <div
+          key={detail.zone_id}
+          className={idx > 0 ? "cs-bulk-study cs-bulk-break" : "cs-bulk-study"}
+          style={buildPageVars(detail.layout)}
+        >
+          <div className="cs-sheet cs-sheet-1">
+            <header className="cs-sheet-header">
+              <div className="cs-sheet-title-row">
+                <span className="cs-sheet-badge">
+                  Étude de cas n°{detail.number} / 10 · Feuille 1/2
+                </span>
+                <span className="cs-sheet-metric-tag">Unités converties en système métrique</span>
+              </div>
+              <h2>{detail.title}</h2>
+              <p className="cs-sheet-subtitle">{detail.subtitle}</p>
+            </header>
+
+            <div className="cs-sheet1-grid">
+              <div className="cs-hero-map-slot">
+                <figure className="print-map-figure">
+                  {snapshot.dataUrl ? (
+                    <img
+                      src={snapshot.dataUrl}
+                      alt={`Carte figée de ${shortTitle}`}
+                      className="print-map-img"
+                    />
+                  ) : (
+                    <div className="print-map-fallback">
+                      Carte : {shortTitle} ({detail.coordinates[1].toFixed(3)}°N,{" "}
+                      {detail.coordinates[0].toFixed(3)}°E)
+                    </div>
+                  )}
+                  <figcaption className="print-map-caption">
+                    <strong>Repère cartographique (▲ N)</strong> — {snapshot.basemapLabel} · zoom{" "}
+                    {snapshot.zoom} · centre {snapshot.center[1]}°N, {snapshot.center[0]}°E ·{" "}
+                    {snapshot.attribution}
+                  </figcaption>
+                </figure>
+              </div>
+              <div className="cs-s1-doc1">{docs[0] && <DocCard doc={docs[0]} dimmed={false} />}</div>
+              <div className="cs-s1-doc2">{docs[1] && <DocCard doc={docs[1]} dimmed={false} />}</div>
+              <div className="cs-col cs-s1-right-col">
+                {docs[2] && <DocCard doc={docs[2]} dimmed={false} />}
+                {docs[3] && <DocCard doc={docs[3]} dimmed={false} />}
+              </div>
+            </div>
+          </div>
+
+          <div className="cs-sheet cs-sheet-2">
+            <header className="cs-sheet-header cs-sheet-header-compact">
+              <div className="cs-sheet-title-row">
+                <span className="cs-sheet-badge">
+                  Étude de cas n°{detail.number} / 10 · Feuille 2/2 (suite)
+                </span>
+                <span className="cs-sheet-metric-tag">Projet Delambre · Géographie Seconde</span>
+              </div>
+              <h2>{shortTitle} — documents complémentaires (5 à 8)</h2>
+            </header>
+
+            <div className="cs-sheet2-grid">
+              <div className="cs-col">
+                {docs[4] && <DocCard doc={docs[4]} dimmed={false} />}
+                {docs[6] && <DocCard doc={docs[6]} dimmed={false} />}
+              </div>
+              <div className="cs-col">
+                {docs[5] && <DocCard doc={docs[5]} dimmed={false} />}
+                {docs[7] && <DocCard doc={docs[7]} dimmed={false} />}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+);
+
 export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnGlobe }) => {
   const { basemap, setBasemap } = useDelambreStore();
   const [indexList, setIndexList] = useState<CaseStudySummary[]>([]);
@@ -149,8 +377,23 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const [scaleFilter, setScaleFilter] = useState<ScaleFilter>("ALL");
   const [printSnapshot, setPrintSnapshot] = useState<MapSnapshot | null>(null);
   const [freezeNotice, setFreezeNotice] = useState<string | null>(null);
+  const [bulkBusy, setBulkBusy] = useState<string | null>(null);
+  const [bulkItems, setBulkItems] = useState<Array<{
+    detail: CaseStudyDetail;
+    snapshot: MapSnapshot;
+  }> | null>(null);
 
   const mapHandleRef = useRef<CaseStudyMapHandle | null>(null);
+
+  // Nettoyer le bundle d'impression des 10 études après la fermeture de la boîte d'impression
+  useEffect(() => {
+    const onAfterPrint = () => {
+      setBulkItems(null);
+      setBulkBusy(null);
+    };
+    window.addEventListener("afterprint", onAfterPrint);
+    return () => window.removeEventListener("afterprint", onAfterPrint);
+  }, []);
 
   // Charger l'index des 10 études de cas
   useEffect(() => {
@@ -225,6 +468,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   };
 
   const handlePrintA3 = () => {
+    setBulkItems(null);
     const snap = mapHandleRef.current?.captureSnapshot();
     if (snap) {
       setPrintSnapshot(snap);
@@ -235,6 +479,47 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         window.print();
       }, 120);
     });
+  };
+
+  const handlePrintAll10A3 = async () => {
+    if (bulkBusy || indexList.length === 0) return;
+    setBulkBusy("Chargement des 10 études…");
+    try {
+      const allDetails = await Promise.all(
+        indexList.map((item) =>
+          fetch(`${BASE}case-studies/${item.zone_id}.json`).then((r) => {
+            if (!r.ok) throw new Error(`Échec chargement ${item.zone_id}`);
+            return r.json() as Promise<CaseStudyDetail>;
+          })
+        )
+      );
+      allDetails.sort((a, b) => a.number - b.number);
+
+      const liveSnap = detail ? mapHandleRef.current?.captureSnapshot() ?? null : null;
+      const liveOverride = detail && liveSnap ? { zoneId: detail.zone_id, snapshot: liveSnap } : null;
+
+      setBulkBusy("Capture des cartes (0/10)…");
+      const captured = await captureAllMapsOffscreen(
+        allDetails,
+        basemap,
+        liveOverride,
+        (done, total) => setBulkBusy(`Capture des cartes (${done}/${total})…`)
+      );
+
+      setBulkItems(captured);
+      setBulkBusy("Ouverture de l'export PDF (20 × A3)…");
+      requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          window.print();
+          setBulkBusy(null);
+        }, 180);
+      });
+    } catch (err) {
+      setBulkBusy(null);
+      setFreezeNotice(
+        `Erreur lors de l'export des 10 études : ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
   };
 
   if (loading) {
@@ -263,7 +548,12 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   // =========================================================================
   if (!zoneId || !detail) {
     return (
-      <section className="cs-container cs-index" aria-label="Index des 10 études de cas">
+      <section
+        className={
+          bulkItems ? "cs-container cs-index is-bulk-printing" : "cs-container cs-index"
+        }
+        aria-label="Index des 10 études de cas"
+      >
         <header className="cs-index-header">
           <div>
             <span className="cs-kicker">Géographie Seconde · Ressources pédagogiques</span>
@@ -274,7 +564,19 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
               avec carte figée au zoom et à la tuile sélectionnés.
             </p>
           </div>
+          <div className="cs-index-header-actions">
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={Boolean(bulkBusy)}
+              onClick={handlePrintAll10A3}
+            >
+              {bulkBusy ?? "📚 Exporter les 10 études en PDF (20 × A3)"}
+            </button>
+          </div>
         </header>
+
+        {bulkItems && <BulkPrintBundle items={bulkItems} />}
 
         <div className="cs-index-grid">
           {indexList.map((item) => (
@@ -329,24 +631,11 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const doc7 = docs[6];
   const doc8 = docs[7];
   const shortTitle = detail.title.replace(/^Les centres de données\s*:\s*/i, "");
-  const layout: CaseStudyLayout = detail.layout ?? {
-    map_height_px: 460,
-    map_height_mm: 138,
-    print_font_pt: 9.0,
-    sheet2_font_pt: 9.6,
-    sheet1_cols: "1.06fr 1.06fr 1fr",
-  };
-  const pageVars = {
-    "--cs-map-h-px": `${layout.map_height_px}px`,
-    "--cs-map-h-mm": `${layout.map_height_mm}mm`,
-    "--cs-print-font-pt": `${layout.print_font_pt}pt`,
-    "--cs-s2-font-pt": `${layout.sheet2_font_pt}pt`,
-    "--cs-s1-cols": layout.sheet1_cols,
-  } as React.CSSProperties;
+  const pageVars = buildPageVars(detail.layout);
 
   return (
     <section
-      className="cs-container cs-page"
+      className={bulkItems ? "cs-container cs-page is-bulk-printing" : "cs-container cs-page"}
       style={pageVars}
       aria-label={`Étude de cas n°${detail.number}`}
     >
@@ -383,6 +672,15 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         </div>
 
         <div className="cs-toolbar-right">
+          <button
+            type="button"
+            className="btn-ghost"
+            disabled={Boolean(bulkBusy)}
+            onClick={handlePrintAll10A3}
+            title="Capture les 10 cartes avec la tuile sélectionnée et génère le PDF complet (20 pages A3 paysage)"
+          >
+            {bulkBusy ?? "📚 Exporter en PDF les 10 études"}
+          </button>
           <button
             type="button"
             className="btn-ghost"
@@ -512,6 +810,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
           </div>
         </div>
       </div>
+      {bulkItems && <BulkPrintBundle items={bulkItems} />}
     </section>
   );
 };

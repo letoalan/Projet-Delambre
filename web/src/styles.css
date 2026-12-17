@@ -1879,11 +1879,27 @@ h3 {
 
 /* Index des 10 études */
 .cs-index-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.92));
   border: 1px solid rgba(86, 180, 233, 0.35);
   border-radius: 12px;
   padding: 1.2rem 1.4rem;
   margin-bottom: 1.25rem;
+}
+
+.cs-index-header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Bundle d'impression des 10 études (masqué à l'écran) */
+.cs-bulk-print-root {
+  display: none;
 }
 
 .cs-kicker {
@@ -2501,6 +2517,22 @@ h3 {
   }
 
   .cs-sheet-2 {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  /* Mode export PDF complet des 10 études (20 × A3 paysage) */
+  .is-bulk-printing > .cs-sheet,
+  .is-bulk-printing > .cs-index-header,
+  .is-bulk-printing > .cs-index-grid {
+    display: none !important;
+  }
+
+  .is-bulk-printing .cs-bulk-print-root {
+    display: block !important;
+  }
+
+  .cs-bulk-break {
     break-before: page !important;
     page-break-before: always !important;
   }
