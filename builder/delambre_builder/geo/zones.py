@@ -195,15 +195,15 @@ def build_zones(registry: SourceRegistry) -> dict[str, Any]:
             },
             {
                 "id": "chine_nord",
-                "name": "Chine (Pékin / Chine du Nord)",
+                "name": "Chine (Pékin / Zhangjiakou)",
                 "country": "Chine",
                 "continent": "Asie",
                 "hemisphere": "Nord",
-                "coordinates": coords("chine_nord", [116.4074, 39.9042]),
+                "coordinates": coords("chine_nord", [115.20, 40.60]),
                 "grid_zone": "CN-NC",
                 "cloud_regions": ["cn-beijing", "cn-zhangjiakou"],
-                "role": "Test des modèles chinois (scénarios A, B, C) — zone estimée à risque assumé",
-                "pue": pue(1.20, 1.35, 1.55, proof="modelise"),
+                "role": "Corridor Pékin–Huailai–Zhangjiakou (scénarios A, B, C) — zone estimée à risque assumé",
+                "pue": pue(1.15, 1.28, 1.45, proof="modelise"),
                 "e0_e2_confidence": "estime",
                 "e3_available": False,
                 "e3_unavailable_reason": "Absence de registres d'enquêtes publiques site par site accessibles et vérifiables en source ouverte.",
@@ -292,23 +292,24 @@ def build_grid(registry: SourceRegistry) -> dict[str, Any]:
             },
             "CN-NC": {
                 "grid_zone": "CN-NC",
-                "label": "Réseau Chine du Nord (Pékin / Hebei)",
+                "label": "Réseau Chine du Nord (Pékin / Zhangjiakou – Hebei)",
                 "carbon_intensity_g_per_kwh": make_measure(
-                    min_val=490,
-                    central_val=560,
-                    max_val=640,
+                    min_val=420,
+                    central_val=540,
+                    max_val=680,
                     unit="gCO2eq/kWh",
                     proof="modelise",
-                    method="ember-national-proxy-v1",
+                    method="ember-north-china-corridor-proxy-v1",
                     sources=ember,
-                    scope=["location_based", "moyenne_nationale_proxy"],
+                    scope=["location_based", "corridor_pekin_zhangjiakou"],
                     notes=(
-                        "Moyenne nationale Chine issue d'Ember Yearly Electricity Data (CC-BY-4.0) "
-                        "utilisée comme approximation en attendant une source provinciale Chine du Nord. "
-                        "Preuve plafonnée à modelise (section 7.6)."
+                        "Fourchette location-based Chine du Nord / Zhangjiakou (base Ember CC-BY-4.0) : "
+                        "malgré d'importants parcs éoliens et solaires locaux (~30 % d'électricité verte "
+                        "rapportée sur le pôle de Zhangjiakou), le socle du réseau Chine du Nord–Hebei "
+                        "reste majoritairement charbonné. Preuve plafonnée à modelise."
                     ),
                 ),
-                "mix_summary": "Moyenne nationale Ember (charbon majoritaire en recul progressif face au solaire, à l'éolien et à l'hydraulique) ; maille provinciale à affiner.",
+                "mix_summary": "Contraste entre les parcs éoliens/solaires de Zhangjiakou (~30 % d'électricité verte effective) et le socle charbon majoritaire du réseau Chine du Nord–Hebei.",
                 "reference_year": 2024,
             },
         },

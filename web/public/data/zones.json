@@ -386,24 +386,24 @@
     },
     {
       "id": "chine_nord",
-      "name": "Chine (Pékin / Chine du Nord)",
+      "name": "Chine (Pékin / Zhangjiakou)",
       "country": "Chine",
       "continent": "Asie",
       "hemisphere": "Nord",
       "coordinates": [
-        116.47586,
-        39.79885
+        115.2,
+        40.6
       ],
       "grid_zone": "CN-NC",
       "cloud_regions": [
         "cn-beijing",
         "cn-zhangjiakou"
       ],
-      "role": "Test des modèles chinois (scénarios A, B, C) — zone estimée à risque assumé",
+      "role": "Corridor Pékin–Huailai–Zhangjiakou (scénarios A, B, C) — zone estimée à risque assumé",
       "pue": {
-        "min": 1.2,
-        "central": 1.35,
-        "max": 1.55,
+        "min": 1.15,
+        "central": 1.28,
+        "max": 1.45,
         "unit": "ratio",
         "proof": "modelise",
         "method": "pue-region-v1",

@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "built_at": "2026-12-17T10:31:55+00:00",
+  "built_at": "2026-12-17T15:10:13+00:00",
   "files": {
     "usages.json": {
       "sha256": "283fdcd1febb059dc54249ef09b3f4c4f2bb34b4c88eb8fa2d1d97835c32d6cc",
@@ -11,12 +11,12 @@
       "bytes": 40342
     },
     "zones.json": {
-      "sha256": "a1c7ea7812c4a584a7b77047b5615058d61c0cb7fe67448a0ff3ea672d5a7da7",
-      "bytes": 11477
+      "sha256": "dacf83cc0d607ede694b67b7acae316d326b29ba758a6adab1863453f1338744",
+      "bytes": 11482
     },
     "grid.json": {
-      "sha256": "9bd0326faaf26e8cccab52b9e7a342c1e891c57f539ed390fdda3986acefdb9a",
-      "bytes": 7788
+      "sha256": "6d66306db6de9c3ae4bb5b491fa5effbc906da13124f494fb3d790867be1fd6c",
+      "bytes": 7946
     },
     "water.json": {
       "sha256": "258e3f461c60d2016cb832c0f699174e2572d34dbe35cae5043134c054564d38",
@@ -31,8 +31,8 @@
       "bytes": 10279
     },
     "scenarios/cn-scenarios.json": {
-      "sha256": "b6b12354e6133c1aadffa58cd3560cae4fb738d10ea326ce67ada3651a0729da",
-      "bytes": 66939
+      "sha256": "ffa8354d7416cac3b87e04b93894b0487ce09c88017773927fd498a4cf9ca4e0",
+      "bytes": 66951
     },
     "context/ashburn.json": {
       "sha256": "a12cb968e4da4cb21f81b4a33ae4eb6023647d96b0cffb0dbcf183626e29dc3f",
@@ -71,8 +71,8 @@
       "bytes": 2688
     },
     "context/chine_nord.json": {
-      "sha256": "737cef47b3662689079efba7069f7b082f833855e3027c6a4c8454dc0cd7dffc",
-      "bytes": 2669
+      "sha256": "a5e1e6bd9ee1951ae6a60a83f28fc8382ba6528178c9d0455cfaaa69a926b715",
+      "bytes": 2762
     },
     "docs/ashburn/E0.json": {
       "sha256": "4c5f55bc51717aee1407beeb07b59b072e6e52013643dc0ce1e6c69fea71d023",
@@ -219,16 +219,16 @@
       "bytes": 1188
     },
     "docs/chine_nord/E0.json": {
-      "sha256": "ed2781c343ec975380a94181d7b4a3dcbe0e5b37aeb5f8868a33b3224350bec9",
-      "bytes": 1176
+      "sha256": "f6c778698fbb975832615f3bdd93ccc7c1a5f33b6c8d4b1066fbf7917f1e71a9",
+      "bytes": 1174
     },
     "docs/chine_nord/E1.json": {
       "sha256": "50a323d3021d77dbc78bb15c2d761fc004a3d96e63a3a467412f4eadbb7517bc",
       "bytes": 1209
     },
     "docs/chine_nord/E2.json": {
-      "sha256": "0920bee3658ee1fda5709222d081da6b5aac6b6612662e1f5fbd218a09011d76",
-      "bytes": 1209
+      "sha256": "294eeac8ed820a794e325a735dc7fff1a14f5c8b34c34e6a724d10606e2b8dae",
+      "bytes": 1205
     },
     "docs/chine_nord/E3.json": {
       "sha256": "137c936d32e517f464560149337c782a10b00c52db13705e828622b976a47919",

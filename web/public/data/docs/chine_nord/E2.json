@@ -14,13 +14,13 @@
   "documents": [
     {
       "id": "doc:chine_nord:e2:aqueduct",
-      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Chine (Pékin / Chine du Nord))",
+      "title": "WRI Aqueduct 4.0 & ERA5 — Contexte territorial (Chine (Pékin / Zhangjiakou))",
       "publisher": "World Resources Institute / Copernicus",
       "date": "2025-01-15",
       "language": "en",
       "proof": "contexte",
       "url": "https://www.wri.org/aqueduct",
-      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Chine (Pékin / Chine du Nord) (contexte ≠ effet individuel).",
+      "summary": "Pressions hydriques de bassin et normales thermiques 1991–2020 autour de Chine (Pékin / Zhangjiakou) (contexte ≠ effet individuel).",
       "scale_match": "E2",
       "verified_date": "2026-12-12"
     }

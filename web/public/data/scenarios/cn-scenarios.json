@@ -12,9 +12,9 @@
       "zone_id": "chine_nord",
       "context_multiplier": 1.0,
       "energy_wh": {
-        "min": 2.1888,
-        "central": 24.5025,
-        "max": 119.195,
+        "min": 2.0976,
+        "central": 23.232,
+        "max": 111.505,
         "unit": "Wh",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -56,9 +56,9 @@
         ]
       },
       "co2_g": {
-        "min": 1.072512,
-        "central": 13.7214,
-        "max": 76.2848,
+        "min": 0.880992,
+        "central": 12.54528,
+        "max": 75.8234,
         "unit": "gCO2eq",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -107,9 +107,9 @@
         ]
       },
       "water_ml": {
-        "min": 4.066932,
-        "central": 84.942,
-        "max": 725.102917,
+        "min": 3.934808,
+        "central": 81.3846,
+        "max": 685.998152,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-total-v1",
@@ -152,9 +152,9 @@
         ]
       },
       "water_site_ml": {
-        "min": 0.564852,
+        "min": 0.578648,
         "central": 16.335,
-        "max": 188.725417,
+        "max": 184.225652,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-site-v1",
@@ -196,9 +196,9 @@
         ]
       },
       "water_grid_ml": {
-        "min": 3.50208,
-        "central": 68.607,
-        "max": 536.3775,
+        "min": 3.35616,
+        "central": 65.0496,
+        "max": 501.7725,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-grid-v1",
@@ -240,10 +240,10 @@
         ]
       },
       "variance_shares": {
-        "model": 0.4612,
-        "usage": 0.4071,
-        "pue": 0.0648,
-        "grid": 0.0669
+        "model": 0.4405,
+        "usage": 0.3887,
+        "pue": 0.0559,
+        "grid": 0.1149
       },
       "notes": "Zone estimée, fiabilité réduite : moyenne nationale Ember Chine (preuve modelise)."
     },
@@ -255,9 +255,9 @@
       "zone_id": "chine_nord",
       "context_multiplier": 1.0,
       "energy_wh": {
-        "min": 0.1764,
-        "central": 1.2366,
-        "max": 6.4015,
+        "min": 0.16905,
+        "central": 1.17248,
+        "max": 5.9885,
         "unit": "Wh",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -299,9 +299,9 @@
         ]
       },
       "co2_g": {
-        "min": 0.086436,
-        "central": 0.692496,
-        "max": 4.09696,
+        "min": 0.071001,
+        "central": 0.633139,
+        "max": 4.07218,
         "unit": "gCO2eq",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -350,9 +350,9 @@
         ]
       },
       "water_ml": {
-        "min": 0.327763,
-        "central": 4.28688,
-        "max": 38.942458,
+        "min": 0.317114,
+        "central": 4.107344,
+        "max": 36.842293,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-total-v1",
@@ -395,9 +395,9 @@
         ]
       },
       "water_site_ml": {
-        "min": 0.045523,
+        "min": 0.046634,
         "central": 0.8244,
-        "max": 10.135708,
+        "max": 9.894043,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-site-v1",
@@ -439,9 +439,9 @@
         ]
       },
       "water_grid_ml": {
-        "min": 0.28224,
-        "central": 3.46248,
-        "max": 28.80675,
+        "min": 0.27048,
+        "central": 3.282944,
+        "max": 26.94825,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-grid-v1",
@@ -483,10 +483,10 @@
         ]
       },
       "variance_shares": {
-        "model": 0.4481,
-        "usage": 0.4191,
-        "pue": 0.0653,
-        "grid": 0.0675
+        "model": 0.4278,
+        "usage": 0.4001,
+        "pue": 0.0563,
+        "grid": 0.1157
       },
       "notes": "Isole le surcoût de la chaîne de pensée face à DeepSeek-R1/V4 sur la même zone."
     },
@@ -498,9 +498,9 @@
       "zone_id": "chine_nord",
       "context_multiplier": 1.0,
       "energy_wh": {
-        "min": 0.16644,
-        "central": 1.3932,
-        "max": 8.42425,
+        "min": 0.159505,
+        "central": 1.32096,
+        "max": 7.88075,
         "unit": "Wh",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -536,9 +536,9 @@
         ]
       },
       "co2_g": {
-        "min": 0.081556,
-        "central": 0.780192,
-        "max": 5.39152,
+        "min": 0.066992,
+        "central": 0.713318,
+        "max": 5.35891,
         "unit": "gCO2eq",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -581,9 +581,9 @@
         ]
       },
       "water_ml": {
-        "min": 0.309256,
-        "central": 4.82976,
-        "max": 51.247521,
+        "min": 0.299209,
+        "central": 4.627488,
+        "max": 48.483745,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-total-v1",
@@ -620,9 +620,9 @@
         ]
       },
       "water_site_ml": {
-        "min": 0.042952,
+        "min": 0.044001,
         "central": 0.9288,
-        "max": 13.338396,
+        "max": 13.02037,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-site-v1",
@@ -658,9 +658,9 @@
         ]
       },
       "water_grid_ml": {
-        "min": 0.266304,
-        "central": 3.90096,
-        "max": 37.909125,
+        "min": 0.255208,
+        "central": 3.698688,
+        "max": 35.463375,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-grid-v1",
@@ -696,10 +696,10 @@
         ]
       },
       "variance_shares": {
-        "model": 0.5051,
-        "usage": 0.3755,
-        "pue": 0.0587,
-        "grid": 0.0607
+        "model": 0.4844,
+        "usage": 0.3601,
+        "pue": 0.0509,
+        "grid": 0.1046
       },
       "notes": "Modèle frontière agentique 1T MoE (32B actifs par token)."
     },
@@ -711,9 +711,9 @@
       "zone_id": "chine_nord",
       "context_multiplier": 1.0,
       "energy_wh": {
-        "min": 0.21528,
-        "central": 1.7982,
-        "max": 10.602,
+        "min": 0.20631,
+        "central": 1.70496,
+        "max": 9.918,
         "unit": "Wh",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -749,9 +749,9 @@
         ]
       },
       "co2_g": {
-        "min": 0.105487,
-        "central": 1.006992,
-        "max": 6.78528,
+        "min": 0.08665,
+        "central": 0.920678,
+        "max": 6.74424,
         "unit": "gCO2eq",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -794,9 +794,9 @@
         ]
       },
       "water_ml": {
-        "min": 0.400004,
-        "central": 6.23376,
-        "max": 64.4955,
+        "min": 0.387009,
+        "central": 5.972688,
+        "max": 61.017261,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-total-v1",
@@ -833,9 +833,9 @@
         ]
       },
       "water_site_ml": {
-        "min": 0.055556,
+        "min": 0.056913,
         "central": 1.1988,
-        "max": 16.7865,
+        "max": 16.386261,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-site-v1",
@@ -871,9 +871,9 @@
         ]
       },
       "water_grid_ml": {
-        "min": 0.344448,
-        "central": 5.03496,
-        "max": 47.709,
+        "min": 0.330096,
+        "central": 4.773888,
+        "max": 44.631,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-grid-v1",
@@ -909,10 +909,10 @@
         ]
       },
       "variance_shares": {
-        "model": 0.4977,
-        "usage": 0.3811,
-        "pue": 0.0596,
-        "grid": 0.0616
+        "model": 0.477,
+        "usage": 0.3653,
+        "pue": 0.0516,
+        "grid": 0.1061
       },
       "notes": "Modèle ouvert MIT entraîné sur accélérateurs Huawei Ascend."
     },
@@ -1410,9 +1410,9 @@
       "zone_id": "chine_nord",
       "context_multiplier": 1.0,
       "energy_wh": {
-        "min": 0.03528,
-        "central": 0.2457,
-        "max": 1.20745,
+        "min": 0.03381,
+        "central": 0.23296,
+        "max": 1.12955,
         "unit": "Wh",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -1454,9 +1454,9 @@
         ]
       },
       "co2_g": {
-        "min": 0.017287,
-        "central": 0.137592,
-        "max": 0.772768,
+        "min": 0.0142,
+        "central": 0.125798,
+        "max": 0.768094,
         "unit": "gCO2eq",
         "proof": "modelise",
         "method": "delambre-interval-v1",
@@ -1505,9 +1505,9 @@
         ]
       },
       "water_ml": {
-        "min": 0.065553,
-        "central": 0.85176,
-        "max": 7.345321,
+        "min": 0.063423,
+        "central": 0.816088,
+        "max": 6.949188,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-total-v1",
@@ -1550,9 +1550,9 @@
         ]
       },
       "water_site_ml": {
-        "min": 0.009105,
+        "min": 0.009327,
         "central": 0.1638,
-        "max": 1.911796,
+        "max": 1.866213,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-site-v1",
@@ -1594,9 +1594,9 @@
         ]
       },
       "water_grid_ml": {
-        "min": 0.056448,
-        "central": 0.68796,
-        "max": 5.433525,
+        "min": 0.054096,
+        "central": 0.652288,
+        "max": 5.082975,
         "unit": "mL",
         "proof": "modelise",
         "method": "delambre-water-grid-v1",
@@ -1638,10 +1638,10 @@
         ]
       },
       "variance_shares": {
-        "model": 0.4328,
-        "usage": 0.4306,
-        "pue": 0.0672,
-        "grid": 0.0694
+        "model": 0.4127,
+        "usage": 0.4105,
+        "pue": 0.0579,
+        "grid": 0.119
       },
       "notes": "Même modèle (Qwen 3 30B-A3B), région Pékin déclarée : moyenne nationale Ember Chine."
     },

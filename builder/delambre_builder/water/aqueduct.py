@@ -91,7 +91,7 @@ WATER_STRESS: dict[str, tuple[str, float, float, float, str]] = {
         4.0,
         4.5,
         4.9,
-        "Plaine de Chine du Nord (bassin du Haihe) : stress hydrique structurellement très élevé dans Aqueduct 4.0.",
+        "Corridor Pékin–Huailai–Zhangjiakou (bassin du Haihe) : région semi-aride en stress hydrique structurellement extrême dans Aqueduct 4.0, avec tensions documentées sur les nappes phréatiques locales.",
     ),
 }
 

@@ -396,10 +396,10 @@ CASE_STUDIES_PART2: list[dict[str, Any]] = [
     {
         "number": 10,
         "zone_id": "chine_nord",
-        "title": "Les centres de données : Chine – Pékin / Chine du Nord",
+        "title": "Les centres de données : Chine – Pékin / Zhangjiakou",
         "subtitle": "ÉTUDE DE CAS 10 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
-        "default_zoom": 7.5,
-        "coordinates": [116.47586, 39.79885],
+        "default_zoom": 8.0,
+        "coordinates": [115.20, 40.60],
         "documents": [
             {
                 "num": 1,

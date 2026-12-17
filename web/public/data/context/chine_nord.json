@@ -3,9 +3,9 @@
   "disclaimer": "Contexte ≠ effet : ces indicateurs décrivent le climat et la ressource hydrique du territoire d'accueil. Une requête individuelle d'IA ne peut pas être présentée comme la cause d'un phénomène climatique ou hydrique local.",
   "climate_1991_2020": {
     "annual_mean_c": {
-      "min": 12.0,
-      "central": 12.9,
-      "max": 13.8,
+      "min": 5.8,
+      "central": 7.6,
+      "max": 9.4,
       "unit": "°C",
       "proof": "contexte",
       "method": "era5-1991-2020-annual",
@@ -23,9 +23,9 @@
       ]
     },
     "summer_mean_c": {
-      "min": 24.4,
-      "central": 25.6,
-      "max": 26.8,
+      "min": 19.2,
+      "central": 21.0,
+      "max": 22.8,
       "unit": "°C",
       "proof": "contexte",
       "method": "era5-1991-2020-summer",
@@ -43,9 +43,9 @@
       ]
     },
     "days_above_30c": {
-      "min": 35.0,
-      "central": 50.0,
-      "max": 68.0,
+      "min": 6.0,
+      "central": 14.0,
+      "max": 24.0,
       "unit": "jours/an",
       "proof": "contexte",
       "method": "era5-1991-2020-tmax30",
@@ -86,7 +86,7 @@
       ]
     }
   },
-  "basin_notes": "Plaine de Chine du Nord (bassin du Haihe) : stress hydrique structurellement très élevé dans Aqueduct 4.0.",
+  "basin_notes": "Corridor Pékin–Huailai–Zhangjiakou (bassin du Haihe) : région semi-aride en stress hydrique structurellement extrême dans Aqueduct 4.0, avec tensions documentées sur les nappes phréatiques locales.",
   "media": {
     "available": false,
     "unavailable_reason": "Aucune photographie libre vérifiée et géolocalisable des parcs de calcul de Pékin / Zhangjiakou n'est disponible en source ouverte."

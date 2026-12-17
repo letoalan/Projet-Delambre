@@ -84,13 +84,13 @@
       "place_rank": 18
     },
     "chine_nord": {
-      "query": "Yizhuang, Beijing, China",
-      "lon": 116.47586,
-      "lat": 39.79885,
-      "display_name": "Yizhuang, Daxing, Pékin, Chine",
-      "osm_type": "relation",
-      "osm_id": 20175499,
-      "place_rank": 16
+      "query": "Corridor Beijing-Huailai-Zhangjiakou, Hebei, China",
+      "lon": 115.2,
+      "lat": 40.6,
+      "display_name": "Corridor Pékin–Huailai–Zhangjiakou, Hebei, Chine",
+      "osm_type": "corridor",
+      "osm_id": 0,
+      "place_rank": 12
     }
   }
 }

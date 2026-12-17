@@ -21,7 +21,7 @@ CLUSTER_QUERIES: dict[str, list[str]] = {
     "mumbai": ["Mahape, Navi Mumbai, Maharashtra, India", "Navi Mumbai, Maharashtra, India"],
     "singapour": ["Jurong East, Singapore", "Jurong, Singapore"],
     "sydney": ["Macquarie Park, New South Wales, Australia"],
-    "chine_nord": ["Yizhuang, Beijing, China", "Beijing, China"],
+    "chine_nord": ["Huailai, Zhangjiakou, Hebei, China", "Zhangjiakou, Hebei, China"],
 }
 
 
