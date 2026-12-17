@@ -2581,9 +2581,21 @@ h3 {
 
   .cs-sheet1-grid,
   .cs-sheet2-grid,
-  .cs-s1-right-col {
+  .cs-s1-right-col,
+  .cs-col {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .cs-sheet1-grid > *,
+  .cs-sheet2-grid > *,
+  .cs-doc-card,
+  .cs-guide-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .cs-map-box {
@@ -3250,16 +3262,19 @@ h3 {
   }
 
   .range-bar-card {
+    width: 100%;
     container-type: inline-size;
     container-name: rbar;
   }
 
   .scale-breadcrumb {
+    width: 100%;
     container-type: inline-size;
     container-name: crumb;
   }
 
   .cs-doc-card {
+    width: 100%;
     container-type: inline-size;
     container-name: csdoc;
   }
