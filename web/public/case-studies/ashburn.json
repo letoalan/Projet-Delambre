@@ -96,11 +96,11 @@
   ],
   "layout": {
     "map_height_px": 430,
-    "map_height_mm": 118,
-    "print_font_pt": 8.4,
-    "sheet2_font_pt": 8.3,
+    "map_height_mm": 106,
+    "print_font_pt": 7.6,
+    "sheet2_font_pt": 7.6,
     "sheet1_cols": "1fr 1fr 1.06fr",
-    "sheet2_cols": "1fr 1fr 1.18fr"
+    "sheet2_cols": "1fr 1fr 1.2fr"
   },
   "guidelines": {
     "question": "Comment l'urbanisation liée aux centres de données transforme-t-elle l'occupation du sol dans les comtés de Loudoun et de Prince William, et quelles consommations électriques et nuisances en résultent ?",

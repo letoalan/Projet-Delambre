@@ -135,11 +135,11 @@
   ],
   "layout": {
     "map_height_px": 435,
-    "map_height_mm": 120,
-    "print_font_pt": 8.6,
-    "sheet2_font_pt": 8.4,
+    "map_height_mm": 108,
+    "print_font_pt": 7.8,
+    "sheet2_font_pt": 7.6,
     "sheet1_cols": "1.04fr 1.04fr 1.02fr",
-    "sheet2_cols": "1fr 1fr 1.18fr"
+    "sheet2_cols": "1fr 1fr 1.2fr"
   },
   "guidelines": {
     "question": "Comment un territoire exigu comme Singapour aménage-t-il l'accueil des centres de données, et que révèle son mix électrique sur leur empreinte ?",

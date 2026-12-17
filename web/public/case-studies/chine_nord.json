@@ -95,11 +95,11 @@
   ],
   "layout": {
     "map_height_px": 425,
-    "map_height_mm": 116,
-    "print_font_pt": 8.3,
-    "sheet2_font_pt": 8.2,
+    "map_height_mm": 104,
+    "print_font_pt": 7.5,
+    "sheet2_font_pt": 7.5,
     "sheet1_cols": "1fr 1fr 1.10fr",
-    "sheet2_cols": "1.02fr 1.02fr 1.16fr"
+    "sheet2_cols": "1.02fr 1.02fr 1.18fr"
   },
   "guidelines": {
     "question": "Comment la Chine du Nord organise-t-elle ses grands pôles de centres de données, et que peut-on établir de leurs consommations d'énergie et d'eau malgré des données limitées ?",

@@ -97,11 +97,11 @@
   ],
   "layout": {
     "map_height_px": 460,
-    "map_height_mm": 128,
-    "print_font_pt": 8.7,
-    "sheet2_font_pt": 8.4,
+    "map_height_mm": 114,
+    "print_font_pt": 7.9,
+    "sheet2_font_pt": 7.7,
     "sheet1_cols": "1.05fr 1.05fr 1fr",
-    "sheet2_cols": "1fr 1fr 1.18fr"
+    "sheet2_cols": "1fr 1fr 1.2fr"
   },
   "guidelines": {
     "question": "Comment une ancienne zone industrielle de l'ouest de Londres est-elle devenue un pôle de centres de données, et avec quelles contraintes électriques et environnementales ?",

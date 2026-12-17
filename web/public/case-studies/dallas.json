@@ -96,11 +96,11 @@
   ],
   "layout": {
     "map_height_px": 465,
-    "map_height_mm": 132,
-    "print_font_pt": 8.8,
-    "sheet2_font_pt": 8.6,
+    "map_height_mm": 118,
+    "print_font_pt": 8.0,
+    "sheet2_font_pt": 7.9,
     "sheet1_cols": "1.08fr 1.08fr 0.98fr",
-    "sheet2_cols": "1fr 1fr 1.18fr"
+    "sheet2_cols": "1fr 1fr 1.2fr"
   },
   "guidelines": {
     "question": "Aux échelles de l'État, de l'agglomération et du site, comment les centres de données s'inscrivent-ils dans l'espace texan et mobilisent-ils eau et électricité ?",

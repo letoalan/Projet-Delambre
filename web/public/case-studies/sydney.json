@@ -96,11 +96,11 @@
   ],
   "layout": {
     "map_height_px": 475,
-    "map_height_mm": 136,
-    "print_font_pt": 8.6,
-    "sheet2_font_pt": 8.6,
+    "map_height_mm": 120,
+    "print_font_pt": 7.8,
+    "sheet2_font_pt": 7.9,
     "sheet1_cols": "1.06fr 1.06fr 1.08fr",
-    "sheet2_cols": "1fr 1fr 1.18fr"
+    "sheet2_cols": "1fr 1fr 1.2fr"
   },
   "guidelines": {
     "question": "Comment les centres de données se concentrent-ils dans l'ouest de Sydney (Eastern Creek, Marsden Park) et quelles pressions spatiales en résultent sur l'eau et l'électricité ?",

@@ -95,11 +95,11 @@
   ],
   "layout": {
     "map_height_px": 490,
-    "map_height_mm": 140,
-    "print_font_pt": 9.1,
-    "sheet2_font_pt": 8.9,
+    "map_height_mm": 124,
+    "print_font_pt": 8.2,
+    "sheet2_font_pt": 8.2,
     "sheet1_cols": "1.12fr 1.12fr 0.96fr",
-    "sheet2_cols": "0.98fr 0.98fr 1.22fr"
+    "sheet2_cols": "0.98fr 0.98fr 1.24fr"
   },
   "guidelines": {
     "question": "Comment un projet logistique devient-il un projet de campus de centres de données en Gironde, et quels besoins en électricité et en eau annonce-t-il pour un territoire rural ?",

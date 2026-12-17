@@ -96,11 +96,11 @@
   ],
   "layout": {
     "map_height_px": 500,
-    "map_height_mm": 144,
-    "print_font_pt": 9.1,
-    "sheet2_font_pt": 8.9,
+    "map_height_mm": 128,
+    "print_font_pt": 8.2,
+    "sheet2_font_pt": 8.2,
     "sheet1_cols": "1.14fr 1.14fr 0.94fr",
-    "sheet2_cols": "0.98fr 0.98fr 1.22fr"
+    "sheet2_cols": "0.98fr 0.98fr 1.24fr"
   },
   "guidelines": {
     "question": "Comment Marseille combine-t-elle sa position de porte d'entrée des câbles sous-marins et la reconversion de friches portuaires, et quels besoins en énergie et en eau en découlent ?",
