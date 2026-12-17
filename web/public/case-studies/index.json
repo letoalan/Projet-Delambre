@@ -1,0 +1,127 @@
+{
+  "version": "0.1.0",
+  "cases": [
+    {
+      "number": 1,
+      "zone_id": "ashburn",
+      "title": "Les centres de données : Ashburn / Northern Virginia (États-Unis)",
+      "doc_count": 8,
+      "scales": [
+        "E0–E1",
+        "E1",
+        "E1–E2",
+        "E2",
+        "E2–E3"
+      ]
+    },
+    {
+      "number": 2,
+      "zone_id": "dallas",
+      "title": "Les centres de données : Dallas–Fort Worth, réseau ERCOT (États-Unis)",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "number": 3,
+      "zone_id": "dublin",
+      "title": "Les centres de données : Dublin / Naas (Irlande)",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E1–E2",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "number": 4,
+      "zone_id": "londres",
+      "title": "Les centres de données : Londres – Slough (Royaume-Uni)",
+      "doc_count": 8,
+      "scales": [
+        "E1–E3",
+        "E2",
+        "E2–E3",
+        "E3"
+      ]
+    },
+    {
+      "number": 5,
+      "zone_id": "marseille",
+      "title": "Les centres de données : Marseille (France)",
+      "doc_count": 8,
+      "scales": [
+        "E0",
+        "E2",
+        "E2–E3",
+        "E3"
+      ]
+    },
+    {
+      "number": 6,
+      "zone_id": "gironde",
+      "title": "Les centres de données : Gironde – Gauriaguet (France)",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E1–E2",
+        "E2",
+        "E2–E3",
+        "E3"
+      ]
+    },
+    {
+      "number": 7,
+      "zone_id": "mumbai",
+      "title": "Les centres de données : Mumbai / Navi Mumbai (Inde)",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E2",
+        "E2–E3",
+        "E3"
+      ]
+    },
+    {
+      "number": 8,
+      "zone_id": "singapour",
+      "title": "Les centres de données : Singapour",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E1–E2",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "number": 9,
+      "zone_id": "sydney",
+      "title": "Les centres de données : Sydney (Australie)",
+      "doc_count": 8,
+      "scales": [
+        "E1",
+        "E2",
+        "E2–E3",
+        "E3"
+      ]
+    },
+    {
+      "number": 10,
+      "zone_id": "chine_nord",
+      "title": "Les centres de données : Chine – Pékin / Chine du Nord",
+      "doc_count": 8,
+      "scales": [
+        "E0",
+        "E1",
+        "E1–E2",
+        "E2",
+        "E3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "number": 9,
+  "zone_id": "sydney",
+  "title": "Les centres de données : Sydney (Australie)",
+  "subtitle": "ÉTUDE DE CAS 9 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 10.6,
+  "coordinates": [
+    151.12567,
+    -33.7815
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Dossier du portail d'urbanisme",
+      "scale": "E3",
+      "actor": "Dossier instruit par l'autorité",
+      "paragraphs": [
+        "Construction et exploitation d’un centre de données d’une capacité opérationnelle de 612 MW, comprenant trois bâtiments de stockage de données de deux étages, dont 340 générateurs diesel de secours, un stockage de carburant diesel, un poste électrique sur site, des travaux d’aménagement et des places de stationnement."
+      ],
+      "source": "NSW Department of Planning and Environment — Planning Portal. « NEXTDC S7 Data Centre, Eastern Creek ». s. d. Disponible sur : https://www.planningportal.nsw.gov.au/major-projects/projects/nextdc-s7-data-centre-eastern-creek (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Article de presse",
+      "scale": "E2–E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Parmi les plus de 90 centres approuvés par le gouvernement de Nouvelle-Galles du Sud figure le projet de Marsden Park, dans l’ouest de Sydney, qui a reçu le feu vert en novembre. Il sera le plus grand centre de données de l’hémisphère sud — un projet de 3,1 milliards de dollars australiens porté par le promoteur australien CDC. […] Un autre problème lié aux centres de données est leur impact sur l’approvisionnement en eau potable. Les centres de données nécessitent de très grandes quantités d’énergie et d’eau, car le seul moyen de refroidir les innombrables puces d’IA qui répondent à chaque petite requête d’un chatbot est de faire circuler de l’eau froide dans les salles de serveurs.",
+        "Bien que certains centres de données de Nouvelle-Galles du Sud utilisent déjà de l’eau recyclée, ils consomment jusqu’à 3,5 milliards de litres d’eau potable de Sydney par an. Bien que cela représente moins de 1 pour cent de la demande totale en eau de la ville, Sydney Water prévoit que la consommation des centres de données représentera 25 pour cent d’ici 2035."
+      ],
+      "source": "Varsha Yajman, The Saturday Paper. « Public unrest heats up over Western Sydney’s data centres ». 4 avril 2026. Disponible sur : https://www.thesaturdaypaper.com.au/news/health/2026/04/04/public-unrest-heats-over-western-sydneys-data-centres (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Lignes directrices d'aménagement",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Le gouvernement de NSW soutient l’investissement dans les centres de données afin de stimuler la croissance économique, la création d’emplois et l’innovation, et de renforcer l’accès de la population à des services numériques fiables.",
+        "Les lignes directrices soutiennent l’investissement dans les centres de données en NSW tout en gérant les effets sur les ressources en énergie et en eau, et en protégeant les besoins des communautés, des ménages et des entreprises.",
+        "Elles demandent aux centres de données de financer les infrastructures énergétiques et hydrauliques dont ils ont besoin, et de gérer les impacts environnementaux de leurs activités, à mesure que l’ampleur des investissements dans le secteur augmente. […] Le Cadre de politique du gouvernement de NSW relatif aux centres de données comprend 3 piliers qui réunissent un ensemble complet de politiques à mettre en œuvre par l’intermédiaire du système de planification, de la réglementation énergétique et de la tarification de l’eau. Les 3 piliers reflètent une approche équilibrée et fondée sur des données probantes qui soutiendra l’investissement en NSW tout en protégeant les intérêts des ménages, des entreprises et des communautés."
+      ],
+      "source": "Infrastructure NSW, gouvernement de Nouvelle-Galles du Sud. « Data Centres ». s. d. Disponible sur : https://www.infrastructure.nsw.gov.au/expert-advice/data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 4,
+      "title": "Communiqué d'enquête parlementaire",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Le rapport formule 26 recommandations au gouvernement de la Nouvelle-Galles du Sud, visant notamment à garantir que le développement des centres de données et les procédures d’approbation prennent correctement en compte les effets cumulés et les préoccupations exprimées par les habitants et les experts locaux. Le rapport examine également le cadre actuel de planification des centres de données, étudie leurs besoins en énergie et en eau, et considère leurs effets plus larges sur la société. […] La présidente du comité, Mme Abigail Boyd, députée au Conseil législatif, a déclaré : « Cette enquête intervient en pleine frénésie autour des centres de données alimentée par l’IA, qui se multiplient et exercent une pression croissante sur les ressources partagées en énergie et en eau, ainsi que sur les communautés et les habitants locaux. L’ampleur des projets prévus est stupéfiante : ils menacent de consommer des volumes incompréhensiblement importants d’énergie et d’eau pour répondre à leurs besoins. Il n’existe toujours aucune exigence contraignante pour cette catégorie de projets afin de répondre à ces préoccupations. »"
+      ],
+      "source": "NSW Legislative Council Public Accountability and Works Committee. « INQUIRY INTO DATA CENTRES – REPORT TABLED ». 5 novembre 2026. Disponible sur : https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/Media%20Release%20-%20Report%20Tabled%20Data%20Centres%20-%205%20November%202026.pdf?serverRelativeUrl=/lcdocs/other/24720/Media%20Release%20-%20Report%20Tabled%20Data%20Centres%20-%205%20November%202026.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 5,
+      "title": "Page de l'opérateur d'eau",
+      "scale": "E2",
+      "actor": "Produit par l'opérateur public",
+      "paragraphs": [
+        "Avec l’essor de l’IA et de l’informatique en nuage, davantage de centres de données sont prévus dans toute la région de Sydney. Ils dégagent aussi une chaleur importante et peuvent nécessiter de grands volumes d’eau pour être refroidis. […] Certains centres de données nécessitent de grandes quantités d’eau, ce qui accentue la pression sur les approvisionnements en eau dépendants des précipitations. Répondre à cette demande par le réseau d’eau potable n’est pas viable. L’utilisation d’eau recyclée hautement traitée provenant des installations de traitement existantes ou le captage d’eaux usées dans le réseau d’assainissement constitue une source alternative durable et réduit la demande sur le système d’eau potable. […] Nous estimons actuellement qu’environ 10 % de l’eau utilisée pour le refroidissement sera rejetée dans notre réseau d’assainissement. Cette eau usée concentrée aura probablement une salinité supérieure à la limite acceptable, en particulier dans les installations de récupération des ressources en eau (WRRF) situées à l’intérieur des terres."
+      ],
+      "source": "Sydney Water. « Data centres and developers ». 26 octobre 2026. Disponible sur : https://www.sydneywater.com.au/build-develop/developing/land-development/data-centres-developers.html (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Note de prévision du gestionnaire de réseau",
+      "scale": "E1",
+      "actor": "Produit par le gestionnaire de réseau",
+      "paragraphs": [
+        "Les gouvernements, les régulateurs et les organismes de marché d’Australie envisagent diverses réformes pour favoriser le raccordement et le fonctionnement efficaces des centres de données, alors que la demande d’électricité augmente. Ces mesures visent à permettre l’intégration de nouveaux centres de données dans le système électrique tout en maintenant la fiabilité, la sécurité et l’accessibilité financière pour les consommateurs. […] Dans le scénario considéré comme le plus probable pour prévoir la demande dans le NEM, le scénario Step Change, la consommation des centres de données devrait tripler pour atteindre environ 15 TWh, soit 7,8 % de la consommation opérationnelle prévue d’ici FY30, et être presque multipliée par sept pour atteindre environ 34 TWh, soit 13 % de la consommation opérationnelle prévue d’ici FY36, avant que sa croissance ne commence à ralentir."
+      ],
+      "source": "Australian Energy Market Operator (AEMO). « Forecasting growing data centre demand ». s. d. Disponible sur : https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-esoo-data-centre-forecasting-overview.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Étude d'impact social",
+      "scale": "E3",
+      "actor": "Déclaré par le promoteur",
+      "paragraphs": [
+        "Canberra Data Centres Pty Ltd (CDC) cherche à développer un nouveau centre de données au 105 et au 113 Hollinsworth Road, à Marsden Park. […] Le centre de données comprendra six bâtiments de quatre étages, contenant chacun 24 salles de données, 40 générateurs et des bureaux annexes, pour une consommation électrique totale de 504 mégawatts (MW). En plus du centre de données, le projet prévoit une nouvelle aire de circulation et de stationnement, des voies de circulation, des clôtures de sécurité, des aménagements paysagers, des travaux de terrassement et un poste électrique de 720 MW sur le site. […] On estime que le projet entraînera environ 133 véhicules supplémentaires sur les routes aux heures de pointe."
+      ],
+      "source": "Astrolabe Group, pour Canberra Data Centres Pty Ltd. « Marsden Park Data Centre: Social Impact Assessment ». s. d. Disponible sur : https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-70889211!20241104T033919.365+GMT (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Contribution d'une collectivité",
+      "scale": "E2–E3",
+      "actor": "Position d'une collectivité",
+      "paragraphs": [
+        "Le territoire municipal de Ryde connaît une concentration particulièrement élevée de centres de données dans le Macquarie Park Innovation Precinct (MPID). Ces installations sont approuvées par le ministre de l’Aménagement du territoire ou son délégué en tant que projets de développement d’importance étatique (SSD), ce qui entraîne une forte concentration. À ce jour, cinq centres de données ont été construits ou approuvés, et sept autres projets sont en attente de décision.",
+        "Cette concentration exerce une pression importante sur les services publics locaux, notamment l’électricité et l’eau, ainsi que sur l’offre de terrains d’emploi stratégiquement importants. C’est une préoccupation majeure, car les centres de données génèrent très peu d’emplois en phase d’exploitation, comparativement aux emplois à forte valeur ajoutée et axés sur l’innovation prévus dans la planification stratégique du Conseil pour le secteur."
+      ],
+      "source": "City of Ryde Council. « Submission No 41 — Inquiry into Data Centres ». 26 mars 2026. Disponible sur : https://www.parliament.nsw.gov.au/lcdocs/submissions/94939/0041%20City%20of%20Ryde.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "number": 8,
+  "zone_id": "singapour",
+  "title": "Les centres de données : Singapour",
+  "subtitle": "ÉTUDE DE CAS 8 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 11.2,
+  "coordinates": [
+    103.73479,
+    1.32042
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Fiche d'information officielle",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Les quatre centres de données soutenus se sont engagés à dépasser les exigences minimales de durabilité imposées dans le cadre du DC-CFA2 et alimenteront plus de 50 % de leur capacité de centres de données grâce à des sources d’énergie verte. Ces centres de données seront également parmi les plus performants en matière d’efficacité énergétique, en adoptant des technologies avancées telles que le refroidissement liquide et en utilisant des équipements informatiques 100 % efficaces sur le plan énergétique. […] Afin de permettre au secteur des centres de données de fonctionner de manière plus durable, JTC développe un parc de centres de données à faible émission de carbone sur Jurong Island, afin de tirer parti des synergies potentielles en matière de technologies bas carbone au sein de l’écosystème de l’île. Les centres de données soutenus dans le cadre du DC-CFA2 implanteront leurs installations sur Jurong Island. […] EDB et IMDA continueront de consulter les acteurs du secteur et examineront la nécessité de lancer un nouvel appel à candidatures dans 18 à 24 mois, afin de soutenir les priorités stratégiques de Singapour."
+      ],
+      "source": "Singapore Economic Development Board (EDB) et Infocomm Media Development Authority (IMDA). « Fact Sheet – Four Data Centre Proposals Selected as Part of Second Data Centre – Call for Application ». 21 août 2026. Disponible sur : https://www.edb.gov.sg/content/dam/edb-en/about-edb/media-releases/news/four-data-centre-proposals-selected-as-part-of-second-data-centre/Fact%20Sheet%20-Four%20data%20centre%20proposals%20selected%20as%20part%20of%20second%20data%20centre.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Article de presse (Johor)",
+      "scale": "E1",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "La proximité de Johor avec Singapour a conduit de nombreuses multinationales basées dans la cité-État à s’étendre de l’autre côté de la chaussée afin de profiter du coût moins élevé des terrains, de la construction et de l’exploitation à Johor, notamment des tarifs de l’électricité, pour leurs centres de données. Le professeur associé Lee Poh Seng, de la faculté d’ingénierie de l’Université nationale de Singapour (NUS), a déclaré que la situation géographique de Johor constituait un « avantage stratégique ». […] Alors que Johor pourrait devenir un arrière-pays pour les centres de données d’entreprises établies à Singapour, ce qui suscite de l’optimisme, certains experts avertissent que ce secteur est énergivore et nécessite une grande quantité d’eau et d’électricité, ainsi qu’un approvisionnement régulier. Johor a récemment connu des interruptions périodiques de ces deux approvisionnements.",
+        "En avril, certaines parties du sud de Johor auraient connu des pénuries d’eau pendant la période de Hari Raya, ce qui a conduit le gouvernement de l’État à demander à la principale compagnie d’approvisionnement en eau de l’État, Ranhill SAJ, de déployer des camions-citernes dans les zones les plus touchées."
+      ],
+      "source": "Amir Yusof, Channel NewsAsia (CNA). « Johor’s data centres getting a boost from the Singapore factor; water, power remain bottlenecks ». 6 mai 2024. Disponible sur : https://www.channelnewsasia.com/asia/malaysia-johor-data-centres-nvidia-ytl-kulai-sedenak-sez-us-china-trade-war-4310496 (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Article scientifique",
+      "scale": "E1–E2",
+      "actor": "Produit par la recherche",
+      "paragraphs": [
+        "En 2021, Singapour compte 93 centres de données d’une capacité totale supérieure à 1 000 MW, ce qui en fait le premier pôle de centres de données de la région Asie-Pacifique et le troisième au monde, malgré sa superficie limitée. Étant donné la rareté des terres, les centres de données sont en concurrence avec d’autres activités économiques et sociales pour l’espace. Par conséquent, les gouvernements doivent arbitrer l’utilisation des terres afin de répondre aux autres besoins liés à la productivité économique, à la diversité industrielle et aux besoins sociaux. […] La position de Singapour comme pôle de centres de données d’Asie du Sud-Est est fragilisée par ses contraintes physiques, qui limitent l’expansion du secteur. En raison des préoccupations concernant la consommation d’énergie et les émissions de carbone, le gouvernement singapourien a interdit la construction de nouveaux centres de données en 2019. Lorsque le moratoire a été levé en 2022, de nouvelles exigences et restrictions en matière de construction ont été mises en place pour gérer l’impact environnemental du secteur."
+      ],
+      "source": "Felicia H. M. Liu, Karen P. Y. Lai, Bertrand Seah, Winston T. L. Chow et al. — npj Urban Sustainability. « Decarbonising digital infrastructure and urban sustainability in the case of data centres ». 23 avril 2025. Disponible sur : https://www.nature.com/articles/s42949-025-00203-1 (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 4,
+      "title": "Feuille de route gouvernementale",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Aujourd’hui, Singapour est un pôle régional de centres de données, avec une capacité totale dépassant 1,4 gigawatts. Les centres de données y bénéficient de la position internationale plus large de Singapour en tant que pôle commercial et numérique. […] Les centres de données du monde entier consomment beaucoup d’électricité et d’eau. Les acteurs du secteur et les gouvernements du monde entier sont de plus en plus conscients que les centres de données ne peuvent pas continuer à croître de manière non durable sans gérer leur empreinte en ressources. Il s’agit d’un enjeu mondial. […] Nous visons à fournir au moins 300 mégawatts (MW) de capacité supplémentaire à court terme, et bien davantage grâce au déploiement d’énergies vertes. Grâce à cette capacité supplémentaire, nous visons à amorcer des approches novatrices pour accélérer l’efficacité énergétique, ainsi que des approches hybrides permettant de libérer une capacité supplémentaire grâce aux énergies vertes."
+      ],
+      "source": "Infocomm Media Development Authority (IMDA). « Green Data Centre Roadmap ». 2024. Disponible sur : https://www.imda.gov.sg/-/media/imda/files/how-we-can-help/green-dc-roadmap/green-dc-roadmap.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 5,
+      "title": "Tableau statistique",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "table": {
+        "caption": "Mix de combustibles pour la production électrique (%, 2022–2025)",
+        "rows": [
+          [
+            "2022 — pétrole / gaz naturel / autres / total",
+            "2,57 | 92,02 | 5,41 | 100"
+          ],
+          [
+            "2023 — pétrole / gaz naturel / autres / total",
+            "0,38 | 94,47 | 5,15 | 100"
+          ],
+          [
+            "2024 — pétrole / gaz naturel / autres / total",
+            "0,37 | 94,04 | 5,59 | 100"
+          ],
+          [
+            "2025 — pétrole / gaz naturel / autres / total",
+            "0,29 | 93,11 | 6,60 | 100"
+          ]
+        ]
+      },
+      "paragraphs": [],
+      "source": "Energy Market Authority (EMA). « % Fuel Mix for Generation ». s. d. Disponible sur : https://www.ema.gov.sg/content/dam/corporate/resources/statistics/files/pdf/Fuel-Mix-for-Electricity-Generation-Yearly.pdf.coredownload.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Référentiel statistique sur l'eau",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "table": {
+        "caption": "Repères sectoriels d’efficacité de l’eau — valeurs médianes (décembre 2025)",
+        "rows": [
+          [
+            "Centres de données — consommation d’eau par MWh",
+            "2,1 m³ / MWh"
+          ],
+          [
+            "Bâtiments de bureaux avec tour de refroidissement à eau",
+            "1,0 m³ / m² / an"
+          ],
+          [
+            "Centres commerciaux",
+            "1,1 m³ / m² / an"
+          ],
+          [
+            "Hôtels 4 étoiles avec tour de refroidissement à eau",
+            "0,53 m³ / nuitée"
+          ],
+          [
+            "Blanchisseries commerciales",
+            "13,1 m³ / tonne"
+          ]
+        ]
+      },
+      "paragraphs": [],
+      "source": "PUB, Singapore’s National Water Agency. « Sectoral Water Efficiency Benchmark ». décembre 2025. Disponible sur : https://www.pub.gov.sg/Public/WaterLoop/Water-Conservation/Resources-on-Water-Efficiency-Measures/Sectoral-Water-Efficiency-Benchmark (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Article de presse (site)",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "L’île industrielle accueillera également le plus grand parc de centres de données à faible empreinte carbone de Singapour, avec 20 hectares supplémentaires réservés à cet usage. Cela représente environ 25 terrains de football. […] Les terrains réservés au parc de centres de données et aux nouvelles énergies se trouvent principalement dans le sud-ouest et le nord-ouest de l’île. Certaines de ces zones sont encore boisées. […] Pour le plus grand parc de centres de données verts de Singapour, les quelque 20 hectares de terrain peuvent fournir jusqu’à 700 MW de capacité électrique aux installations. Les centres de données moyens nécessitent de 5 MW à 10 MW d’énergie, selon l’Agence internationale de l’énergie. Les grands centres de données hyperscale, de plus en plus courants, ont des besoins en puissance de 100 MW ou plus."
+      ],
+      "source": "Shabana Begum, The Straits Times (article publié sur le site de JTC). « Jurong Island to host S’pore’s largest green data centre park; 10% of land set aside for new energies ». 27 octobre 2025. Disponible sur : https://www.jtc.gov.sg/jurongisland/story-articles/jurong-island-to-host-largest-green-data-centre-park-in-singapore (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Plan directeur d'aménagement",
+      "scale": "E2",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Réserver des terrains pour de nouveaux centres de données afin de stocker et de traiter les vastes quantités de données nécessaires au fonctionnement des services numériques dont les entreprises et les consommateurs dépendent au quotidien. […] Aujourd’hui, Singapour est un pôle régional de centres de données, avec une capacité totale supérieure à 1,4 gigawatt. L’Infocomm Media Development Authority (IMDA) s’associe au secteur pour définir une croissance durable des centres de données dans le cadre du Green Data Centre Roadmap. […] Un exemple réussi de mise en œuvre du Tropical Data Centre Standard est BDx, un fournisseur de centres de données en colocation à Singapour. L’installation a réduit de 7 % la consommation d’énergie liée au refroidissement, simplement en faisant passer les températures de fonctionnement de 23 °C à 25 °C. Cela a été rendu possible grâce à la concertation avec les clients et à l’utilisation de l’analyse prédictive fondée sur l’intelligence artificielle pour ajuster les températures en temps réel."
+      ],
+      "source": "Urban Redevelopment Authority (URA). « A Green and Digital Future Economy ». 4 juin 2026. Disponible sur : https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/themes/enabling-sustainable-growth/a-green-and-digital-future-economy/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}

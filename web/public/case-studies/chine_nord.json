@@ -1,0 +1,96 @@
+{
+  "number": 10,
+  "zone_id": "chine_nord",
+  "title": "Les centres de données : Chine – Pékin / Chine du Nord",
+  "subtitle": "ÉTUDE DE CAS 10 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 7.5,
+  "coordinates": [
+    116.47586,
+    39.79885
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Texte réglementaire national",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Renforcer le caractère contraignant de la planification de la répartition du projet « les données à l’est, le calcul à l’ouest » ; en principe, aucun nouveau grand ou très grand centre de données ne doit être construit en dehors des nœuds pivots nationaux. Accélérer la concentration des nouvelles capacités de calcul de toutes catégories vers les nœuds pivots nationaux et faire de ces derniers des pôles nationaux de calcul. Les régions doivent utiliser autant que possible les ressources de calcul des nœuds pivots nationaux situés à proximité, et coordonner les approches « calculer à l’est pour les données de l’est », « calculer à l’ouest pour les données de l’ouest » et « les données à l’est, le calcul à l’ouest ». […] Soutenir les régions des nœuds pivots nationaux dans l’utilisation de nouveaux modèles de systèmes électriques tels que « source-réseau-charge-stockage ». Mener des projets pilotes de coordination entre calcul et électricité au sein des nœuds pivots nationaux et entre eux, explorer la participation des énergies renouvelables distribuées aux échanges d’électricité verte, faciliter l’approvisionnement électrique des grappes de centres de données, exploiter pleinement les ressources électriques disponibles pendant les périodes creuses des centres de données et réduire les pertes d’électricité ainsi que les coûts du calcul."
+      ],
+      "source": "国家发展改革委、国家数据局、中央网信办、工业和信息化部、国家能源局. « Avis de mise en œuvre sur l’approfondissement du projet “les données à l’est, le calcul à l’ouest” et l’accélération de la construction d’un réseau national intégré de capacités de calcul ». 25 décembre 2023. Disponible sur : https://www.gov.cn/zhengce/zhengceku/202401/content_6924596.htm (consulté le 17 décembre 2026). Extrait traduit du chinois."
+    },
+    {
+      "num": 2,
+      "title": "Communiqué officiel",
+      "scale": "E3",
+      "actor": "Déclaré par l'autorité",
+      "paragraphs": [
+        "À la différence des chaînes de production des usines traditionnelles, une Token Factory se compose de fermes de serveurs. La capacité de production de la première phase de cette usine peut atteindre 14 000 milliards de tokens par jour. Son objectif à long terme est de produire 100 000 milliards de tokens quotidiennement. […] À l'avenir, elle s'articulera avec des bases d'énergie verte d'autres villes telles que Zhangjiakou et Ulanqab pour construire un cluster de puissance de calcul intégré à la région Beijing-Tianjin-Hebei, faire croître l'envergure de la puissance de calcul et réduire considérablement le seuil d'accès à la puissance de calcul IA pour tous les secteurs."
+      ],
+      "source": "french.beijing.gov.cn ; source indiquée : compte officiel WeChat « Open Beijing ». « La première usine à tokens de Beijing est officiellement en service ». 16 juin 2026. Disponible sur : https://french.beijing.gov.cn/investinginbeijing/Investmentnews/202606/t20260616_4702213.html (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 3,
+      "title": "Texte réglementaire municipal",
+      "scale": "E2",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Les projets de centres de données doivent faire pleinement usage de l’eau recyclée. Pour les centres de données situés dans le périmètre couvert par le réseau de transport et de distribution d’eau recyclée, les usages non domestiques — tels que le refroidissement des équipements, le refroidissement de la climatisation et l’humidification des salles informatiques — doivent en principe recourir à l’eau recyclée. […] Pour les projets de construction nouvelle ou d’extension, le maître d’ouvrage doit, conformément aux normes applicables telles que les « Exigences relatives aux systèmes de management de l’énergie » (GB/T23331) et la « Norme de configuration des compteurs d’eau des bâtiments » (DB11/T 1768), mettre en place et améliorer les systèmes de management de l’énergie et de gestion des économies d’eau. Les projets dont la consommation annuelle d’énergie atteint au moins 5 000 tonnes équivalent charbon doivent installer un système de surveillance en ligne de la consommation d’énergie, mesurer la valeur PUE conformément aux normes applicables et le connecter à la plateforme de services de surveillance de l’énergie de Beijing."
+      ],
+      "source": "北京市发展和改革委员会. « Avis de la Commission municipale de développement et de réforme de Beijing relatif à la publication de plusieurs dispositions visant à renforcer l’examen des économies d’énergie des projets de centres de données ». 5 juillet 2023. Disponible sur : https://www.beijing.gov.cn/zhengce/zhengcefagui/202307/t20230706_3156356.html (consulté le 17 décembre 2026). Extrait traduit du chinois."
+    },
+    {
+      "num": 4,
+      "title": "Atlas et cartes (projet universitaire)",
+      "scale": "E1–E2",
+      "actor": "Produit par la recherche",
+      "note": "Axe Beijing – Tianjin – Hebei – Zhangjiakou (ETH Zurich, Architecture of Territory).",
+      "paragraphs": [
+        "Zhangjiakou est entourée de vastes paysages d’énergies renouvelables, comprenant de grands parcs éoliens, des installations solaires et des centrales hydroélectriques reliés au réseau régional. Ces ressources, associées au climat plus frais de la région et aux terres disponibles, rendent le secteur attractif pour les infrastructures informatiques à forte consommation d’énergie.",
+        "Un élément déterminant est le réseau chinois de transport d’électricité à ultra-haute tension (UHV), qui relie les sites de production d’énergie aux principaux centres urbains de consommation. Des lignes clés, telles que les corridors de transport Zhangbei–Xiong’an et Zhangbei–Shengli, contribuent à acheminer l’électricité dans la région Beijing–Tianjin–Hebei.",
+        "[…] Dans le même temps, plusieurs aspects de ce développement restent difficiles à mesurer. Les données fiables sur les bénéfices, les effets sur l’emploi ou les parts de marché des principaux fournisseurs de services cloud sont limitées. Les analyses critiques soulignent plutôt les coûts environnementaux et territoriaux potentiels, notamment le stress hydrique dans une région déjà aride et les cas où le développement des centres de données a entraîné des expropriations foncières et des déplacements de population."
+      ],
+      "source": "Luis Berka, Mika John et Giovanny Flores Soto ; Architecture of Territory, ETH Zurich. « Architecture of Territory | Beijing-Zhangjiakou, CN — The Production of Cloud ». printemps 2026. Disponible sur : https://www.topalovic.arch.ethz.ch/courses/student-projects/fs26-beijing-zhangjiakou-cn (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 5,
+      "title": "Rapport international",
+      "scale": "E0",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Les centres de données représentaient environ 1,5 % de la consommation mondiale d’électricité en 2024, soit 415 térawattheures (TWh). Les États-Unis représentaient la plus grande part de la consommation mondiale d’électricité des centres de données en 2024 (45 %), suivis par la Chine (25 %) et l’Europe (15 %). À l’échelle mondiale, la consommation d’électricité des centres de données a augmenté d’environ 12 % par an depuis 2017, soit plus de quatre fois plus vite que le rythme de la consommation totale d’électricité. Les centres de données dédiés à l’IA peuvent consommer autant d’électricité que des usines à forte consommation d’énergie, comme les fonderies d’aluminium, mais ils sont beaucoup plus concentrés géographiquement. Près de la moitié de la capacité des centres de données aux États-Unis se trouve dans cinq grands pôles régionaux. Le secteur représente une part importante de la consommation d’électricité sur les marchés locaux. […] Le nucléaire contribue à peu près autant de production supplémentaire pour répondre à la demande des centres de données, notamment en Chine, au Japon et aux États-Unis."
+      ],
+      "source": "Agence internationale de l’énergie (IEA). « Energy and AI — Executive summary ». 2025. Disponible sur : https://www.iea.org/reports/energy-and-ai/executive-summary (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Récit de terrain",
+      "scale": "E3",
+      "actor": "Rapporté par un chercheur",
+      "paragraphs": [
+        "Selon un récent rapport de Xinhua, les centres de données de Zhangjiakou ont consommé 1,859 milliard de kWh, en hausse de 43,47 % sur un an — l’« électricité verte » représentait 574 millions de kWh, soit environ 30 %. […] « Les centres de données n’ont pas eu beaucoup de retombées économiques. Ils emploient quelques habitants, mais surtout à des postes peu qualifiés — technicien ou agent de sécurité. La plupart des ingénieurs sont diplômés d’universités situées ailleurs, ou à Pékin. » […] L’eau est également nécessaire pour refroidir les centres de données. Le pôle de centres de données de Zhangjiakou se trouve dans une région aride, même si celui de Huailai est proche du réservoir de Guanting. Mais, selon des échanges avec des villageois de la région, l’eau utilisée pour refroidir les centres de données doit être prélevée dans les eaux souterraines, et non dans le réservoir. Cela signifie que les besoins en refroidissement des centres de données pourraient aggraver l’épuisement des nappes phréatiques, qui constitue déjà un problème important dans le nord de la Chine."
+      ],
+      "source": "Andrew Stokols. « China’s Data Center Boom: a view from Zhangjiakou ». 17 novembre 2025. Disponible sur : https://sinocities.org/p/chinas-data-center-boom-a-view-from (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Rapport d'ONG",
+      "scale": "E1",
+      "actor": "Position d'association",
+      "paragraphs": [
+        "Les centres de données, en particulier ceux consacrés à l’intelligence artificielle (IA), continuent de se développer rapidement. En 2025, les centres informatiques chinois ont consommé 170 milliards de kWh d’électricité et devraient en consommer environ 800 milliards de kWh d’ici 2030, soit environ 6 % de la consommation totale d’électricité du pays. […] En avril 2026, la Commission nationale du développement et de la réforme (NDRC), l’Administration nationale de l’énergie (NEA), le ministère de l’Industrie et des Technologies de l’information (MIIT) et l’Administration nationale des données ont conjointement publié le « Plan d’action pour promouvoir l’autonomisation mutuelle de l’intelligence artificielle et de l’énergie ». Le Plan d’action encourage les centres de données et les installations informatiques à augmenter continuellement la proportion d’électricité verte, à améliorer l’efficacité énergétique, à renforcer la gestion des économies d’énergie et de la réduction des émissions de carbone, et met en avant le soutien politique au raccordement direct à l’électricité verte."
+      ],
+      "source": "Greenpeace East Asia. « Clean Cloud 2026: Tracking Renewable Energy Use in China’s Tech Industry ». septembre 2026. Disponible sur : https://www.greenpeace.org/static/planet4-eastasia-stateless/2026/09/d00f7edd-clean-cloud-2026-english-briefing.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Rapport sur l'eau",
+      "scale": "E1",
+      "actor": "Produit par un centre d'étude",
+      "paragraphs": [
+        "Le rapport révèle que les 4,3 millions de racks de centres de données en Chine consomment aujourd’hui environ 1,3 milliard de m³ d’eau ; mais la croissance des centres de données pourrait plus que doubler cette consommation, qui dépasserait alors 3 milliards de m³ d’ici 2030. Cela exercera une pression sur des ressources en eau déjà mises à rude épreuve, d’autant que l’essor de l’IA générative et des chatbots pourrait entraîner une hausse spectaculaire de la consommation d’eau, multipliée par 20. […] Les analyses de CWR montrent qu’au moins 41 % des racks de centres de données du pays se trouvent dans des régions très exposées à la sécheresse et qu’au moins 28 % sont situés dans des zones très exposées aux inondations ; au moins un cinquième est très exposé aux deux risques. Mais les menaces ne concernent pas seulement l’eau douce : « 56 % des racks de centres de données chinois se trouvent dans des régions côtières vulnérables aux ondes de tempête et à l’élévation du niveau de la mer », a ajouté le Dr Low."
+      ],
+      "source": "CWR. « China ICT running dry? The rise of AI & climate risks amplify existing water risks faced by thirsty data centres ». 24 avril 2024. Disponible sur : https://cwrrr.org/resources/analysis-reviews/china-ict-running-dry-the-rise-of-ai-climate-risks-amplify-existing-water-risks-faced-by-thirsty-data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}

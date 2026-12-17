@@ -217,6 +217,7 @@ export const RightPanel: React.FC<Props> = ({
     setActiveFactorFilter,
     compareZoneIds,
     setCompareZoneIds,
+    openCaseStudy,
   } = useDelambreStore();
 
   useEffect(() => {
@@ -296,6 +297,15 @@ export const RightPanel: React.FC<Props> = ({
         <h2 className="panel-title">
           {activeScale} — {activeZone.name}
         </h2>
+        <div className="rp-case-study-cta">
+          <button
+            type="button"
+            className="btn-primary btn-full"
+            onClick={() => openCaseStudy(activeZone.id)}
+          >
+            📄 Ouvrir l'étude de cas complète (8 docs · 2 × A3)
+          </button>
+        </div>
         {docsFile && (
           <p className="hint">
             <strong>{docsFile.question}</strong> · Résolution : {docsFile.resolution}

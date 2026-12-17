@@ -1,0 +1,97 @@
+{
+  "number": 5,
+  "zone_id": "marseille",
+  "title": "Les centres de données : Marseille (France)",
+  "subtitle": "ÉTUDE DE CAS 5 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 11.5,
+  "coordinates": [
+    5.36687,
+    43.31596
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Carte mondiale des câbles sous-marins",
+      "scale": "E0",
+      "actor": "Produit par une entreprise",
+      "note": "Carte mondiale TeleGeography 2026 : chaque faisceau représente un système de câbles sous-marins reliant les continents via Marseille.",
+      "paragraphs": [
+        "Cette nouvelle édition représente 694 systèmes de câbles et 1 893 points d’atterrissement qui sont actuellement en service ou en construction."
+      ],
+      "source": "TeleGeography (carte) ; sponsor : Telecom Egypt. « Submarine Cable Map 2026 ». 2026. Disponible sur : https://submarine-cable-map-2026.telegeography.com/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Carte de presse",
+      "scale": "E2",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "À Marseille, selon leur source, on recense près d'une quinzaine de data centers (de toutes tailles) déjà opérationnels, dont 4 appartenant au groupe américain Digital Realty (le cinquième est en cours de construction vers le Grand Port Maritime de Marseille). […] En revanche, la consultation publique vient de commencer pour le projet de data center dans le quartier de Saint-Louis (15e arrondissement), au sein de l'ancienne usine à sucre. Elle est en cours jusqu'au 24 novembre 2026. Il s'agirait d'un data center de 17 000 m² porté par le groupe américain Edged Energy. […] Le sociologue Loup Cellard, qui étudie ces sites depuis 2021, rapporte qu'« à emprise au sol équivalente, une boîte de logistique c'est entre 300 et 400 employés, alors qu'un datacenter, ça va être du 15 ou 20 »."
+      ],
+      "source": "Claire Pain, France 3 Provence-Alpes. « CARTE. Combien de data centers à Marseille ? Déjà construits, en cours ou en projet, voici les données de ce collectif qui les compte ». 2 septembre 2026. Disponible sur : https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/carte-deja-construits-en-cours-ou-en-projet-avez-vous-deja-compte-le-nombre-de-data-center-a-marseille-et-ses-environs-3409451.html (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 3,
+      "title": "Annexe de délibération métropolitaine",
+      "scale": "E2",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Ces datacenters mesurent en moyenne entre 100 et 1 000 m² quand les datacenters hyperscale nécessitent au minimum 10 000 m². On estime que les principaux datacenters implantés sur le territoire métropolitain entre 2013 et 2023 nécessitaient en moyenne 6 350 m², quand ceux actuellement en projet approchent en moyenne 17 000 m², soit un quasi triplement.",
+        "Cela interroge notamment la pertinence du rassemblement (« clusterisation ») de ces infrastructures pour une meilleure maîtrise foncière de leur accueil, une possible mutualisation ainsi que le renforcement de leur effet attractif pour l’aval de la filière.",
+        "Enfin, la question de l’acceptabilité est à souligner. En effet, l’installation de datacenters dans des zones économiques proches d’habitations n’est pas sans conséquence. Plusieurs facteurs sont à prendre en compte, les potentiels conflits d’usage, les rejets de chaleurs, le bruit, la gestion des risques."
+      ],
+      "source": "Métropole Aix-Marseille-Provence — DGD Développement économique, innovation, attractivité et relations internationales. « Orientations stratégiques territoriales pour un accueil vertueux des datacenters ». 30 juin 2025. Disponible sur : https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2025/06/30/ANNEXE/109679_137785_109679%20Annexe.pdf (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 4,
+      "title": "Avis de l'autorité environnementale",
+      "scale": "E3",
+      "actor": "Produit par l'autorité environnementale",
+      "paragraphs": [
+        "Le projet porté par la société DIGITAL MRS5 prévoit la réalisation d’un centre d’hébergement de données, ou data center, dénommé MRS5, sur une friche industrielle de 10 790 m², en lieu et place d’un ancien silo à sucre des usines Saint-Louis, dans l’enceinte portuaire du grand port maritime de Marseille (GPMM), dans le 2e arrondissement de Marseille, quartier de la Calade. […] L’étude d’impact indique que l’électricité proviendra exclusivement de sources renouvelables ; des panneaux photovoltaïques sont effectivement prévus en façade sud-ouest et sur une partie du toit des bureaux, mais l’étude ne précise pas si l’électricité produite sera suffisante pour les besoins du projet ou quelle part de cette consommation elle couvrira."
+      ],
+      "source": "Mission régionale d’autorité environnementale Provence-Alpes-Côte d’Azur (MRAe). « Avis délibéré sur le projet de construction d’un data-center (DIGITAL MRS5) à Marseille (13) ». 4 avril 2024. Disponible sur : https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2024appaca16.pdf (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 5,
+      "title": "Reportage vidéo",
+      "scale": "E2",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Pour faire tourner ces quatre data centers à Marseille, Digital Realty dit consommer 20 MW d'électricité, l'équivalent d'une ville de 25 000 habitants. Mais avec l'intelligence artificielle, cette consommation risque d'augmenter d'ici à 2030. « Il y a un point d'interrogation sur la capacité à desservir ces data centers sans renier sur l'électricité qui serait accessible, par exemple, pour l'électrification des voitures, pour l'électrification des chauffages », estime Hugues Ferreboeuf, chef de projet numérique The Shift Project. […] « Ce ne sont pas des secteurs qui créent de l'emploi. Ce sont des secteurs qui consomment du foncier à vocation économique. Donc l'idée, c'est de faire en sorte que les prochains data centers ne soient plus que dans Marseille, mais dans des zones plus disposées à les accueillir »."
+      ],
+      "source": "France 2 / France Télévisions (Franceinfo). « Marseille : les data centers gagnent du terrain ». 16 décembre 2025. Disponible sur : https://www.franceinfo.fr/internet/marseille-les-data-centers-gagnent-du-terrain_7683841.html (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 6,
+      "title": "Cahier d'acteur",
+      "scale": "E3",
+      "actor": "Déclaré par le promoteur",
+      "paragraphs": [
+        "En termes de consommation électrique, Digital Realty a déployé à date 44 MW IT de capacité pour ses 4 data centers en service à Marseille. Les sites MRS5 puis MRS6 représenteront 72 MW IT supplémentaires. En incluant ces deux projets, les consommations électriques de Digital Realty à Marseille et Bouc-Bel-Air devraient augmenter de +70 % entre 2025 et 2030. […] Au-delà de MRS6 dont la livraison en plusieurs phases aura lieu entre 2026 et 2028, les projets d’expansion de Digital Realty à Marseille sont conditionnés au déploiement de nouvelles capacités de réseaux électriques sur le territoire, et plus précisément au Nord de Marseille, à Plan de Campagne. La ligne 400 kV, alimentant directement la zone Fos-Berre est donc indispensable pour y parvenir, faute de quoi les investissements pourraient être reportés sur d’autres territoires ou donner lieu à des conflits d’usage entre projets industriels."
+      ],
+      "source": "Digital Realty. « Le point de vue de Digital Realty ». juillet 2025. Disponible sur : https://www.debatpublic.fr/sites/default/files/2025-07/FBP-CA102-Digital-Realty.pdf (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 7,
+      "title": "Texte militant",
+      "scale": "E2–E3",
+      "actor": "Position de collectif",
+      "paragraphs": [
+        "À Marseille, c'est une ancienne galerie minière souterraine d'eau qualité potable, la Galerie à la Mer de Gardanne, qui est détournée pour refroidir les data centers de Digital Realty, alors qu'elle pourrait servir d'autres usages. Ce système a d'ailleurs été co-financé par des fonds publics de l'ADEME et de la Région sud.",
+        "Durant l'enquête publique, les mairies des communes traversées par la galerie proposaient de l'utiliser pour arroser les parcs municipaux, pour les projets d'agriculture urbaine ou comme réserve pour les incendies. Dans une région extrêmement sèche comme Marseille, très dépendante des apports d'eau extérieurs, ces conflits d'usages pourraient être amenés à s'intensifier."
+      ],
+      "source": "Le collectif Le Nuage était sous nos pieds. « Construire des luttes contre les infrastructures du numérique ». 26 août 2025. Disponible sur : https://lenuageetaitsousnospieds.org/articles/2025-08-26-construire-des-luttes-contre-les-infrastructures-du-numerique.html (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 8,
+      "title": "Reportage radio",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Combien consomme en électricité un data center comme celui-ci ? « Il y a une puissance, ça, c'est le raccordement global du site. Donc là, la totalité du site avec son infrastructure, c'est un peu plus de 26 MW. Mais ce n'est pas pour ça que les clients l'utilisent 24 heures sur 24 chaque minute au même moment. Ça représente quoi 26 MW ? 26 mégawatts, c'est grosso modo la consommation d'une ville de 40 000 habitants », détaille-t-il. […] Parmi ces nouvelles installations, il y a ce projet de ligne électrique à très haute tension, qui doit traverser une partie de la Camargue. Un projet en cours qui suscite de très vives protestations de la part d'élus camarguais, des défenseurs de l'environnement ainsi que des syndicats agricoles dans les Bouches-du-Rhône."
+      ],
+      "source": "Damien Mestre — franceinfo / Radio France. « Data centers, paquebots géants... Au port de Marseille, le grand défi de l'électrification ». 7 décembre 2026. Disponible sur : https://www.franceinfo.fr/replay-radio/le-choix-franceinfo/la-bataille-de-l-electrification-a-marseille-port-autonome-et-data-centers-s-y-disputent-l-acces-a-l-electricite_8295332.html (consulté le 17 décembre 2026)."
+    }
+  ]
+}

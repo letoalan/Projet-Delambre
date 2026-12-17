@@ -1,0 +1,97 @@
+{
+  "number": 1,
+  "zone_id": "ashburn",
+  "title": "Les centres de données : Ashburn / Northern Virginia (États-Unis)",
+  "subtitle": "ÉTUDE DE CAS 1 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 10.5,
+  "coordinates": [
+    -77.47441,
+    39.02978
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Carte interactive",
+      "scale": "E1–E2",
+      "actor": "Position d'association",
+      "note": "Légende de référence PEC : centres de données existants et en projet dans le nord de la Virginie (échelle régionale ~32 km).",
+      "paragraphs": [
+        "Le Commonwealth abrite déjà le plus grand marché de centres de données au monde et celui qui connaît la croissance la plus rapide. Il accueille près de 50 % de toutes les installations des États-Unis et, selon certaines estimations, rend possible jusqu’à 70 % de l’activité Internet mondiale. À la date de publication de ce document, Loudoun compte plus de 2,51 millions de m² d’espace de centres de données, et Prince William en revendique plus de 465 000 m². […] Cependant, des centaines de milliers de m² supplémentaires de centres de données sont soit en construction, soit approuvés pour être construits dans ces deux comtés. Les deux plus grands campus de centres de données jamais envisagés, totalisant 2,04 millions de m² d’espace de centres de données, sont proposés dans le cadre du projet Prince William Digital Gateway, dans une partie rurale du comté de Prince William, à côté du parc national du champ de bataille de Manassas. De grands complexes de centres de données sont également proposés dans les comtés de King George, Stafford, Spotsylvania, Caroline, Culpeper, Orange, Mecklenburg et Surry."
+      ],
+      "source": "The Piedmont Environmental Council (PEC). « Existing and Proposed Data Centers – A Web Map » [Centres de données existants et proposés – Une carte en ligne]. 30 novembre 2023. Disponible sur : https://www.pecva.org/region/culpeper/existing-and-proposed-data-centers-a-web-map/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 2,
+      "title": "Rapport d'audit parlementaire",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Les centres de données sont des installations spécialisées qui gèrent, traitent et partagent de grandes quantités de données. Ils permettent les services numériques auxquels les gens ont recours au quotidien, notamment les sites web, les applications électroniques et les plateformes infonuagiques, comme le courrier électronique et le streaming de médias. La Virginie du Nord est le plus grand marché de centres de données au monde : elle représente 13 pour cent de la capacité opérationnelle déclarée de l’ensemble des centres de données dans le monde et 25 pour cent de la capacité des Amériques.",
+        "Plusieurs facteurs ont contribué à la prééminence de la Virginie du Nord sur ce marché, notamment un solide réseau de fibre optique, une offre d’énergie fiable et bon marché, des terrains disponibles, la proximité de grands clients nationaux et la création d’un allègement fiscal de l’État pour les centres de données. Le secteur des centres de données connaît une croissance rapide en Virginie, à la fois sur les marchés établis et sur les nouveaux marchés. Une croissance importante du marché est attendue dans les comtés situés en dehors de la Virginie du Nord et le long du corridor de l’I-95, jusqu’au centre de la Virginie."
+      ],
+      "source": "Joint Legislative Audit and Review Commission (JLARC). « Data Centers in Virginia » [Centres de données en Virginie]. s. d. Disponible sur : https://jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Page institutionnelle sur l'eau",
+      "scale": "E2",
+      "actor": "Produit par l'autorité locale",
+      "paragraphs": [
+        "Les centres de données qui s’appuient sur des systèmes de refroidissement à eau peuvent souvent utiliser des eaux usées recyclées ayant subi un traitement primaire. En 2010, Loudoun Water a investi dans un système de recyclage des eaux usées pour plusieurs centres de données de première génération, afin de contribuer à réduire la pression sur l’approvisionnement local en eau. Selon Loudoun Water, le système a fourni plus de 2,84 milliards de litres d’eau recyclée à environ 40 clients en 2025, compensant directement une éventuelle utilisation d’eau potable. En moyenne, les centres de données de Loudoun représentent 9 % de la consommation totale d’eau potable. […] Avant qu’un nouveau centre de données soit proposé ou construit, le promoteur prend généralement contact avec les autorités locales chargées de l’eau et des eaux usées afin d’évaluer la disponibilité des ressources en eau et de déterminer la meilleure marche à suivre pour son installation. Grâce à la procédure de dérogation spéciale établie par le Board of Supervisors en mars 2025, les élus et les membres du public de Loudoun ont désormais une meilleure visibilité sur les effets potentiels des centres de données nouvellement proposés sur les ressources en eau."
+      ],
+      "source": "Loudoun County Government. « Data Centers: Water Considerations » [Centres de données : considérations relatives à l’eau]. s. d. Disponible sur : https://www.loudoun.gov/6402/Water-Considerations (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 4,
+      "title": "Tableau de bord statistique",
+      "scale": "E2",
+      "actor": "Produit par l'autorité locale",
+      "paragraphs": [
+        "La superficie brute moyenne d’un centre de données existant est d’environ 21 700 m², même si les permis récents délivrés depuis 2023 montrent que la superficie moyenne des nouveaux bâtiments de centres de données est désormais plus proche de 31 500 m². […] Plus de 17 000 emplois directs et indirects liés aux centres de données ont été créés. Les centres de données offrent une variété d’emplois opérationnels permanents et ont un effet d’entraînement important, avec un grand nombre de personnes employées dans les métiers spécialisés, la technologie, les services professionnels et la sécurité. […] Au cours de l’exercice fiscal 2026, les centres de données ont généré 1,2 milliard de dollars de recettes fiscales sur les biens immobiliers et personnels, soit 39 % du budget global du comté. Le budget adopté pour l’exercice fiscal 2027 prévoit des recettes des centres de données de 1,3 milliard de dollars, soit 40 % du budget total."
+      ],
+      "source": "Loudoun County, Virginia. « Data Centers: Data Center Dashboard » [Centres de données : tableau de bord des centres de données]. s. d. Disponible sur : https://www.loudoun.gov/6439/Data-Center-Dashboard (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 5,
+      "title": "Plan de ressources de l'énergéticien",
+      "scale": "E1",
+      "actor": "Déclaré par l'opérateur",
+      "paragraphs": [
+        "En outre, la croissance des centres de données au sein de DOM LSE est corroborée par des contrats existants avec des clients ayant pris des engagements financiers contraignants. Les contrats que Dominion Energy détient actuellement étayent les prévisions de charge jusqu’en 2032, voire au-delà. Ces clients ne sont donc pas simplement un chiffre dans une projection : ils comptent sur nous pour leur fournir un service fiable. […] Les projets liés aux centres de données sont identifiés par un « Y » dans la colonne Data Center et comprennent les projets (1) lancés à la suite d’une demande de point de livraison (« DP ») indiquant spécifiquement que le raccordement concernait une nouvelle charge de centre de données ou (2) visant à résoudre les « préjudices » associés au raccordement de nouveaux DP de centres de données, tels qu’ils ont été identifiés dans le cadre de l’analyse « Do No Harm » (« DNH ») de PJM et des propriétaires de réseaux de transport."
+      ],
+      "source": "Virginia Electric and Power Company (Dominion Energy). « SCC Directed 2024 IRP Supplement » [Supplément au plan intégré des ressources 2024 ordonné par la SCC]. 15 novembre 2024. Disponible sur : https://www.scc.virginia.gov/docketsearch/DOCS/82l101!.PDF (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Images satellite commentées (presse)",
+      "scale": "E0–E1",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Les centres de données actuellement en activité se trouvent généralement dans des zones métropolitaines et urbaines relativement aisées, a déclaré David Adams, professeur associé à California State University at Fullerton, qui étudie les infrastructures publiques. Cela s’explique probablement par le fait que, pour construire ces installations, les entreprises recherchent des endroits bénéficiant d’une alimentation électrique fiable et d’un accès Internet rapide.",
+        "Mais les centres de données actuellement construits pour alimenter l’IA nécessitent beaucoup plus d’électricité en raison des puissantes puces qu’ils abritent. Cela pousse les constructions vers les zones rurales, où les coûts sont moins élevés, mais qui restent proches des lignes de fibre optique, a-t-il déclaré.",
+        "Comme les centres de données mettent à rude épreuve la capacité du réseau électrique, certains sont également construits avec leur propre production d’électricité, en partie pour atténuer les critiques locales selon lesquelles ces opérations font augmenter le coût de l’électricité pour les consommateurs. Cela peut nécessiter des sites de centres de données plus étendus."
+      ],
+      "source": "Kevin Schaul — The Washington Post. « Satellite images show the scale of America’s data center build-out ». 28 septembre 2026. Disponible sur : https://www.washingtonpost.com/technology/interactive/2026/09/28/satellite-images-show-scale-americas-data-center-build-out/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Document d'urbanisme (zonage)",
+      "scale": "E2–E3",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Le comté de Loudoun prend des mesures pour mieux encadrer le développement futur des centres de données, de manière à concilier les besoins de l’industrie et ceux des habitants grâce à une utilisation appropriée des terres. À Loudoun, les centres de données ne sont implantés que dans des zones qui ont été classées pour des usages de bureaux et industriels. Les districts de zonage du comté situés dans la zone de politique rurale, qui couvre environ les deux tiers du territoire du comté, n’ont pas autorisé et n’autorisent pas le développement de centres de données. […] Les amendements font des centres de données un usage conditionnel qui nécessite désormais une demande d’exception spéciale approuvée par le Conseil des superviseurs."
+      ],
+      "source": "Loudoun County, Virginia. « Data Centers: Land Use Considerations » [Centres de données : considérations relatives à l’utilisation des terres]. s. d. Disponible sur : https://www.loudoun.gov/6410/Land-Use-Considerations (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Récit cartographique militant",
+      "scale": "E1",
+      "actor": "Position d'association",
+      "paragraphs": [
+        "Répondre à cette demande implique de construire de nouvelles centrales électriques, des sous-stations et des lignes de transport à haute tension. Des centaines de kilomètres de corridors de transport proposés pourraient traverser des exploitations agricoles, des terres protégées, des quartiers historiques et des quartiers qui n’utiliseront jamais un kilowatt de l’électricité que ces lignes sont construites pour transporter. […] La construction de ces corridors oblige les services publics (souvent Dominion en Virginie) à acquérir des droits de passage sur des propriétés privées. Si aucun accord volontaire ne peut être conclu, un service public peut chercher à recourir à l’expropriation, c’est-à-dire acquérir une servitude sur la propriété de quelqu’un sans le consentement du propriétaire, sous réserve des exigences légales et d’une indemnisation. À Ashburn, une propriétaire nommée Vicky Hu pourrait perdre un tiers de sa propriété au profit d’un pylône de transport de 56 m (plus haut que la Statue de la Liberté) dans le cadre de la ligne « Golden to Mars » proposée par Dominion."
+      ],
+      "source": "Abena Sekum Appiah-Ofori et Alondra Cobian, Piedmont Environmental Council (PEC). « Pause to Plan: Why Virginia Needs a Data Center Moratorium ». 24 juillet 2026. Disponible sur : https://storymaps.arcgis.com/stories/2ca49b7aee68490f819064475c88ed10 (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    }
+  ]
+}

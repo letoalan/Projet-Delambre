@@ -3,7 +3,7 @@ import { normalizeWeightsWithEdit, type VarianceShares } from "../core/calc";
 import type { ScaleId } from "../core/schemas";
 import type { DelambreDataset } from "../services/dataLoader";
 
-export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark";
+export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark" | "case_studies";
 export type WeightMode = "sourced" | "manual";
 export type MobileTab = "map" | "params" | "docs" | "more";
 export type BasemapId = "sentinel2" | "esri_hybrid" | "esri_street" | "osm";
@@ -23,6 +23,7 @@ export interface DelambreState {
   pinnedZoneId: string | null;
   activeScale: ScaleId;
   viewMode: MainViewMode;
+  caseStudyZoneId: string | null;
   mobileTab: MobileTab;
   basemap: BasemapId;
   reducedMotion: boolean;
@@ -41,6 +42,7 @@ export interface DelambreState {
   togglePinZone: (zoneId: string) => void;
   setActiveScale: (scale: ScaleId) => void;
   setViewMode: (mode: MainViewMode) => void;
+  openCaseStudy: (zoneId: string | null, syncHash?: boolean) => void;
   setMobileTab: (tab: MobileTab) => void;
   setBasemap: (basemap: BasemapId) => void;
   toggleReducedMotion: () => void;
@@ -69,6 +71,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
   pinnedZoneId: null,
   activeScale: "E0",
   viewMode: "globe",
+  caseStudyZoneId: null,
   mobileTab: "map",
   basemap: "sentinel2",
   reducedMotion: prefersReducedMotion,
@@ -150,7 +153,39 @@ export const useDelambreStore = create<DelambreState>((set) => ({
       }
       return { activeScale };
     }),
-  setViewMode: (viewMode) => set({ viewMode }),
+  setViewMode: (viewMode) => {
+    if (
+      viewMode !== "case_studies" &&
+      typeof window !== "undefined" &&
+      window.location.hash.startsWith("#/etude")
+    ) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    set({ viewMode });
+  },
+  openCaseStudy: (zoneId, syncHash = true) => {
+    if (syncHash && typeof window !== "undefined") {
+      const targetHash = zoneId ? `#/etude-de-cas/${zoneId}` : "#/etudes-de-cas";
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+    }
+    set((state) => {
+      if (!zoneId) {
+        return { viewMode: "case_studies", caseStudyZoneId: null, mobileTab: "more" };
+      }
+      const zoneObj = state.dataset?.zones.find((z) => z.id === zoneId);
+      const nextScale =
+        state.activeScale === "E3" && zoneObj && !zoneObj.e3_available ? "E2" : state.activeScale;
+      return {
+        viewMode: "case_studies",
+        caseStudyZoneId: zoneId,
+        activeZoneId: zoneId,
+        activeScale: nextScale,
+        mobileTab: "more",
+      };
+    });
+  },
   setMobileTab: (mobileTab) => set({ mobileTab }),
   setBasemap: (basemap) => set({ basemap }),
   toggleReducedMotion: () => set((state) => ({ reducedMotion: !state.reducedMotion })),

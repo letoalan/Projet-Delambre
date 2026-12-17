@@ -1,0 +1,96 @@
+{
+  "number": 6,
+  "zone_id": "gironde",
+  "title": "Les centres de données : Gironde – Gauriaguet (France)",
+  "subtitle": "ÉTUDE DE CAS 6 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 11.8,
+  "coordinates": [
+    -0.39295,
+    45.03907
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Article de presse régionale",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Ce futur campus devrait peser quelque 400 mégawatts (MW) répartis en deux bâtiments, soit l’équivalent d’un demi-réacteur nucléaire. Altarea et Vantage ont retenu le groupe parisien Franc Architectures pour la conception de son premier bâtiment, le plus petit : environ 100 MW sur une superficie de sept hectares, « pour lequel une demande de permis de construire modificatif sera déposée ce mois-ci », précise Gabriel Franc, directeur général et associé du Groupe Franc Architectures. Le second centre de données, prévu ultérieurement, ferait entre 300 et 350 MW. […] Reste une interrogation : combien d’emplois ce futur centre de données générera-t-il ? Un acteur impliqué dans ce projet esquisse un début de réponse. « Des centaines d’emplois seront nécessaires pour la construction, mais une fois le site mis en service, il en faut seulement une cinquantaine. »"
+      ],
+      "source": "Marie Bardet-Crougnaud, Sud Ouest. « Gironde : ce data center géant qui pourrait voir le jour avant le projet bordelais ». 17 juin 2026. Disponible sur : https://www.sudouest.fr/economie/eco-et-entreprises/gironde-ce-data-center-geant-qui-pourrait-voir-le-jour-avant-le-projet-bordelais-29511563.php (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 2,
+      "title": "Délibération intercommunale",
+      "scale": "E2–E3",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Le projet de datacenter porté par Altarea à Peujard et Gauriaguet soulève des questions qui concernent l’ensemble du Grand Cubzaguais. Au regard de ses compétences, notamment en matière de développement économique et d’aménagement, la Communauté de communes souhaite organiser un cadre de travail collectif pour examiner ses conséquences et éclairer ses décisions. […] Les travaux porteront notamment sur les consommations d’eau et d’énergie, les effets sur l’environnement et le cadre de vie, les risques et nuisances, les emplois, ainsi que les retombées économiques et fiscales attendues pour les communes et la Communauté de communes. Ces retombées devront être précisées et étayées par le porteur de projet et les organismes compétents."
+      ],
+      "source": "Conseil communautaire de Grand Cubzaguais Communauté de communes. « Projet de datacenter à Peujard et Gauriaguet – Démarche de transparence et de participation du public ». 2 décembre 2026. Disponible sur : https://data.grand-cubzaguais.fr/OpenData/0_Actes_administratifs/2026/n2026_214_projet_datacenter_transparence_commissio_20261203165902213560.pdf (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 3,
+      "title": "Communiqué d'association",
+      "scale": "E2",
+      "actor": "Position d'association",
+      "paragraphs": [
+        "Prévue à terme comme la plus grande zone d’activité de Gironde, l’énorme base logistique était censée voir le jour en 2027. Vantée par son promoteur comme un modèle vertueux de développement durable, ce projet de plateforme logistique était prévu pour être connecté au réseau ferroviaire, afin de limiter le trafic routier de camions.",
+        "Que nenni ! Cette option est abandonnée faute de clients intéressés. Aux dernières nouvelles, une partie du trafic de camions serait remplacée par un trafic d’électrons (verts ?) pour alimenter un projet de Data Center sur ce site.",
+        "Ce changement d’affectation d’une partie de l’immense zone industrielle de Gauriaguet et Peujard passe à tout le moins par de nouvelles autorisations administratives (enquête publique, permis de construire, ...) dans lesquelles l’argument fatal « projet d’intérêt public majeur » invoqué initialement pour justifier les impacts environnementaux de la plateforme logistique serait à nouveau resservi pour justifier le Data Center."
+      ],
+      "source": "SEPANSO Gironde. « Nord-Gironde : artificialisation à grande vitesse ». 10 octobre 2026. Disponible sur : https://www.sepanso33.org/spip.php?article311 (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 4,
+      "title": "Pétition de riverains",
+      "scale": "E3",
+      "actor": "Position de riverains",
+      "paragraphs": [
+        "Nous alertons sur un projet d’aménagement industriel à Gauriaguet / Peujard qui menace la santé et l’environnement. Un complexe d’entrepôts et de data centers géants de 40 hectares doit s’implanter à moins de 500 mètres d’habitations et en bordure d’espaces forestiers. […] Les informations communiquées de la seule part du porteur de projet minimisent la nature réelle des installations et occultent les impacts possibles liés aux refroidissements, aux postes électriques, au bruit 24h/24 et infrasons. […] Une expertise acoustique indépendante couvrant bruit continu, infrasons et ultrasons doit être mandatée. Une étude écologique sur les corridors faunistiques et les effets sur les habitats doit être réalisée et rendue publique."
+      ],
+      "source": "Riverains et initiateurs de la pétition, hébergée par GreenVoice. « Non au Data center XXL Gauriaguet Peujard ». 2 décembre 2026. Disponible sur : https://agir.greenvoice.fr/petitions/non-au-data-center-xxl-gauriauget-peujard (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 5,
+      "title": "Carte de presse régionale",
+      "scale": "E1",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Mais avec une puissance colossale de 400 mégawatts, le site de Gauriaguet paraît hors norme. Ce data center représenterait à lui seul plus de 92 % de la puissance installée dans la région, et 94 % des besoins en électricité et en eau consommés par le secteur.",
+        "D’après Data for Good, son appétit énergétique équivaudrait à lui seul à la consommation de 730 000 foyers, seize fois plus que l’ensemble des huit autres data centers. Et il avalerait chaque année plus de 9,7 millions de m³ d’eau, l’équivalent de la consommation de 209 078 personnes. Le début des travaux pourrait se faire début 2027, indique Placéco."
+      ],
+      "source": "Sudouest.fr. « Data centers : dans le Sud-Ouest, huit sites déjà existants, et un futur géant qui inquiète ». 3 décembre 2026. Disponible sur : https://www.sudouest.fr/economie/economie-du-numerique/carte-data-centers-dans-le-sud-ouest-huit-sites-deja-existants-et-un-futur-geant-qui-inquiete-31767271.php (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 6,
+      "title": "Article de presse (eau)",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Le futur data center de Gauriaguet, village de Haute-Gironde, aurait besoin chaque année d’autant d’électricité que 730 000 foyers. L’estimation a été publiée jeudi par une association, qui lui prête aussi la consommation d’eau de 209 000 personnes. Le campus n’existe pourtant que sur plan, au bord de la nationale, sur un terrain d’abord promis à des entrepôts. Dans ce coin de Gironde, l’eau a manqué au robinet fin mai, et une élue du secteur se demande si la ressource suffira. […] Le terrain de la Marquette, entre Gauriaguet et Peujard, n’a pas été pensé pour l’informatique. En avril 2024, Pitch Immo, filiale d’Altarea, avait obtenu ses permis pour une base logistique de quatre entrepôts. Elle devait couvrir 38 hectares de terres agricoles, selon Rue89Bordeaux."
+      ],
+      "source": "Rémy Martineau, Ouest-France – Passion Aquitaine. « Privé d’eau fin mai, ce village girondin attend un data center géant de 730 000 foyers ». 6 décembre 2026. Disponible sur : https://passion-aquitaine.ouest-france.fr/data-center-gauriaguet-gironde-eau-electricite/ (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 7,
+      "title": "Fiche du schéma de gestion des eaux",
+      "scale": "E1–E2",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Pour satisfaire les différents usages, près de 320 millions de mètres cubes d’eau sont prélevés chaque année en Gironde. Ce volume provient pour une moitié des eaux superficielles et des nappes phréatiques, et pour l’autre moitié, des nappes profondes. Certaines nappes profondes sont localement surexploitées ou en limite de surexploitation. La préservation et la gestion des ressources souterraines profondes sont réglementées par un Schéma d’Aménagement et de Gestion des Eaux, le SAGE Nappes Profondes de Gironde. […] Il apparaît une surexploitation globale de l’Éocène (inférieur à moyen) avec une baisse généralisée de la piézométrie."
+      ],
+      "source": "SIGES Nouvelle-Aquitaine. « SAGE Nappes profondes de Gironde ». 8 août 2024. Disponible sur : https://www.siges.fr/fr/mon-territoire/nouvelle-aquitaine/sage-nappes-profondes-de-gironde (consulté le 17 décembre 2026)."
+    },
+    {
+      "num": 8,
+      "title": "Reportage de télévision régionale",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "À Gauriaguet, en Gironde, un immense projet de logistique et de data center pourrait voir le jour. Une aubaine pour la commune qui peine à développer son activité économique. Le projet suscite cependant quelques inquiétudes sur sa consommation en eau et en électricité. […] L'entreprise, Altarea, assure travailler à « la conception, la commercialisation et la réalisation de ce campus, sur un terrain détenu par Altarea et disposant d'une autorisation de raccordement électrique de 400 mégawatts », fait savoir Altarea. […] « Nous sommes très attentifs sur les exigences de ce projet en termes d'accès à l'eau et à l'électricité », avertit de son côté Valérie Guinaudie, présidente de la communauté de communes du Grand Cubzaguais. En effet, les data centers nécessitent de l'eau ou des ventilateurs afin d'être refroidis."
+      ],
+      "source": "Camille Michelland et Nathalie Pinard de Puyjoulon — France 3 Nouvelle-Aquitaine. « Pas encore sorti de terre, le projet de data center géant en Gironde inquiète déjà les habitants ». 13 juin 2026. Disponible sur : https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/pas-encore-sorti-de-terre-le-projet-de-data-center-geant-en-gironde-inquiete-deja-les-habitants-3367348.html (consulté le 17 décembre 2026)."
+    }
+  ]
+}

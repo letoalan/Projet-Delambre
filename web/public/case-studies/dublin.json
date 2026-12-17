@@ -1,0 +1,126 @@
+{
+  "number": 3,
+  "zone_id": "dublin",
+  "title": "Les centres de données : Dublin / Naas (Irlande)",
+  "subtitle": "ÉTUDE DE CAS 3 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 10.5,
+  "coordinates": [
+    -6.45174,
+    53.32132
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Statistique officielle",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "table": {
+        "caption": "Consommation d’électricité mesurée, 2015-2025 (GWh et part du total en %)",
+        "rows": [
+          [
+            "Consommation des centres de données en 2015",
+            "1 240 GWh"
+          ],
+          [
+            "Consommation des centres de données en 2025",
+            "7 663 GWh"
+          ],
+          [
+            "Hausse de la consommation des centres de données entre 2024 et 2025",
+            "10 %"
+          ],
+          [
+            "Part des centres de données dans la consommation totale en 2015",
+            "5 %"
+          ],
+          [
+            "Part des centres de données dans la consommation totale en 2025",
+            "23 %"
+          ],
+          [
+            "Consommation totale mesurée en 2025",
+            "32 986 GWh"
+          ],
+          [
+            "Consommation des centres de données au quatrième trimestre 2025",
+            "1 991 GWh"
+          ]
+        ]
+      },
+      "paragraphs": [],
+      "source": "Central Statistics Office (CSO) Ireland. « Data Centres Metered Electricity Consumption 2025 – Key Findings ». 7 juillet 2025. Disponible sur : https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Décision du régulateur",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Avec la demande actuellement contractualisée, EirGrid prévoit que le secteur des centres de données continuera de croître dans les années à venir, la demande d’électricité des centres de données devant passer de 9,4 TWh en 2025 à 14,6 TWh en 2034. Cela représente un doublement de la demande d’électricité des centres de données par rapport aux chiffres de 2023. Cette hausse de la demande fera passer la consommation d’électricité des centres de données de 22 % de la demande nationale d’électricité en 2024 à 31 % en 2034. […] La nouvelle politique a pour objectif de définir une voie permettant aux centres de données de se raccorder au système électrique, en tenant compte des contraintes actuelles du réseau et du rythme de mise à disposition de nouvelles capacités de réseau ; de la sécurité d’approvisionnement et de l’adéquation des moyens de production ; ainsi que des objectifs nationaux en matière d’énergies renouvelables. La nouvelle politique apporte davantage de clarté aux personnes qui envisagent d’investir dans de nouvelles infrastructures numériques."
+      ],
+      "source": "Commission for Regulation of Utilities (CRU). « The CRU Publishes its Decision on New Electricity Connection Policy for Data Centres ». 12 décembre 2025. Disponible sur : https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Registre de décisions d'urbanisme",
+      "scale": "E3",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Modifié à la suite d’informations complémentaires significatives, comprenant un addendum au rapport d’évaluation de l’impact sur l’environnement et une déclaration d’incidence Natura, des modifications du bâtiment de centre de données n° 4, qui réduisent la superficie du hall informatique associé de 24 756 m² à 13 683 m², la superficie de la zone extérieure des équipements à 6 065 m² et la superficie des panneaux solaires à 1 800 m², la mise en place de 17 turbines à gaz à cycle combiné en remplacement de 26 turbines à gaz à cycle ouvert et tous les travaux associés, notamment les réseaux, les emprises et les unités de stockage d’eau, de légères modifications de l’emplacement des emprises de stockage de carburant et des réservoirs sprinklers proposés, de légères modifications de la piste cyclable, du trottoir et de l’arrêt de bus proposés sur la R409, la mise en place de passages pour mammifères dans les clôtures, ainsi que tous les travaux annexes d’aménagement du site à Townlands of Halverstown, Jigginstown and Newhall, Naas, County Kildare."
+      ],
+      "source": "Kildare County Council. « Decisions on planning applications accompanied by an Environmental Impact Assessment Report (EIAR) ». 20 août 2025. Disponible sur : https://kildarecoco.ie/AllServices/Planning/PlanningApplicationsandPermission/DecisionsonPlanningApplicationswithEIAR/Decisions%20on%20planning%20applications%20accompanied%20by%20an%20Environmental%20Impact%20Assessment%20Report%20(EIAR).pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 4,
+      "title": "Note du gestionnaire de réseau",
+      "scale": "E1–E2",
+      "actor": "Produit par le gestionnaire de réseau",
+      "paragraphs": [
+        "L’Irlande compte 2 GW de centres de données sous contrat, principalement situés dans la région du Grand Dublin. Cela représentera près d’un tiers de la demande totale en Irlande une fois que tous les centres de données sous contrat seront raccordés et utiliseront la totalité de leur demande contractuelle. […] À la demande de la CRU, EirGrid a récemment réalisé une étude de marché qui a révélé un intérêt persistant pour le développement de 6 GW supplémentaires de demande des centres de données en Irlande. Si tout cet intérêt potentiel se concrétisait dans le système électrique irlandais actuel, il doublerait la pointe actuelle du système. En plus des renforcements déjà prévus, le système électrique irlandais nécessitera une approche stratégique et planifiée afin de répondre à la croissance future de la demande, notamment grâce au développement coordonné du réseau 400 kV et 220 kV."
+      ],
+      "source": "EirGrid. « Data Centre Constrained Area Overview ». 20 mai 2026. Disponible sur : https://www.eirgrid.ie/sites/default/files/publications/Data-Centre-Constrained-Area-Overview-May-2026.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 5,
+      "title": "Étude d'impact, résumé non technique",
+      "scale": "E3",
+      "actor": "Déclaré par le promoteur",
+      "paragraphs": [
+        "Le site du Projet est l’un des deux sites zonés pour le développement d’un centre de données dans le cadre du plan local de Naas 2021 – 2027. Pour ces sites, le plan local indique qu’un zonage spécifique pour le développement de centres de données a été appliqué à deux sites considérés comme adaptés à un développement nécessitant de vastes superficies ; ces zonages sont Caragh Road South (zonage P(2)) et Jigginstown (zonage P(1)). Les sites non zonés pour le développement de centres de données dans le plan local n’ont pas été pris en considération ni évalués par le demandeur, car ils auraient été jugés moins favorables au regard de la politique du plan. Le zonage P1 a été choisi pour le Projet en raison de plusieurs facteurs, notamment l’accès, les utilisations et zonages des terrains adjacents, la proximité des infrastructures de services et la relative facilité de raccordement au réseau existant de 110 kV."
+      ],
+      "source": "RPS Group Limited, préparé pour Herbata Limited. « Herbata Data Centre, Naas — EIAR Non-Technical Summary ». 1er juin 2024. Disponible sur : https://www.pleanala.ie/publicaccess/EIAR-NIS/323677/323677%20-%20eiar%20-%20non%20technical%20summary.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Article de presse locale",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Cette décision, qui a donné le feu vert à six bâtiments de deux étages, a fait l’objet d’un recours devant An Coimisiún Pleanála, l’organisme chargé des appels en matière d’urbanisme, anciennement connu sous le nom d’An Bord Pleanála, de la part de ses opposants ainsi que du promoteur, mécontent de certaines conditions d’urbanisme. […] Elle a également déclaré que le projet Herbata nécessitera suffisamment d’électricité pour alimenter 360 000 foyers. […] Le Dr McGoff a déclaré que les centres sont « extrêmement gourmands en eau » et que l’eau est nécessaire au refroidissement, faute de quoi ils ne fonctionneront pas. Elle a également affirmé que « nous n’obtenons pas de chiffres précis concernant l’utilisation de l’eau », ajoutant que le refroidissement à l’eau sera nécessaire pendant les mois d’été, lorsque les températures atteignent 25 degrés."
+      ],
+      "source": "Paul O'Meara — Leinster Leader. « Angry scenes as hundreds protest over Kildare data centre plans ». 4 septembre 2026. Disponible sur : https://www.leinsterleader.ie/news/naas/angry-scenes-as-hundreds-protest-over-kildare-data-centre-plans-8960397 (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Enquête journalistique sur l'eau",
+      "scale": "E2",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Mais la grande majorité de cette quantité peut être attribuée à seulement deux campus de centres de données : le campus de Meta à Clonee, dans le comté de Meath, et celui d’Equinix à Dublin. L’an dernier, ces deux campus ont utilisé ensemble plus de 954 millions de litres d’eau : 556 millions de litres pour le campus de Meta et 398 millions de litres pour celui d’Equinix.",
+        "Equinix a également utilisé plus d’un million de litres d’eau recyclée au cours de l’année.",
+        "Les 44 millions de litres restants provenaient de campus de centres de données exploités par Amazon, Google et Microsoft. […] La grande majorité de ces centres de données se trouvent dans la région du Grand Dublin ; seuls le campus de Meta et un centre de données d’Amazon, à Drogheda, à la frontière entre Meath et Louth, sont situés en dehors de la capitale."
+      ],
+      "source": "The Journal Investigates. « Data centres used almost one billion litres of water last year, but another industry used far more ». 24 juillet 2026. Disponible sur : https://www.thejournal.ie/investigates-data-centre-water-use-7110966-Jul2026/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Page de campagne",
+      "scale": "E1",
+      "actor": "Position d'association",
+      "paragraphs": [
+        "Bitpower estime qu’en juin 2026, 107 centres de données sont en exploitation, neuf sont en construction et 43 ont obtenu un permis d’urbanisme, selon (BitPower.ie, 2026). Alimenter les centres de données nécessite une très grande quantité d’électricité. Les centres de données représentent 23 % de toute l’électricité consommée en Irlande, davantage que l’ensemble des ménages urbains. La consommation d’électricité des centres de données a triplé entre 2019 et 2025. Cela exerce une pression sans précédent sur le réseau électrique, l’opérateur du réseau Eirgrid estimant que les centres de données pourraient représenter jusqu’à 27 % de la demande d’électricité de l’Irlande d’ici 2028."
+      ],
+      "source": "Not Here Not Anywhere. « Data Centres – Not Here Not Anywhere ». s. d. Disponible sur : https://notherenotanywhere.com/campaigns/data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}

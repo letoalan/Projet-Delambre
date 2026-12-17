@@ -246,6 +246,7 @@ export const GlobeView: React.FC<Props> = ({
     togglePinZone,
     weightMode,
     setMobileTab,
+    openCaseStudy,
   } = useDelambreStore();
 
   const updateProjectionCoords = useCallback(() => {
@@ -704,6 +705,14 @@ export const GlobeView: React.FC<Props> = ({
                   aria-pressed={pinnedZoneId === activeZone.id}
                 >
                   {pinnedZoneId === activeZone.id ? "📌 Épinglée" : "Épingler"}
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => openCaseStudy(activeZone.id)}
+                  title="Ouvrir l'étude de cas complète (8 documents + export 2 × A3)"
+                >
+                  📄 Étude de cas
                 </button>
                 {isNarrow && (
                   <button

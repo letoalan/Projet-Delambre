@@ -1,0 +1,97 @@
+{
+  "number": 2,
+  "zone_id": "dallas",
+  "title": "Les centres de données : Dallas–Fort Worth, réseau ERCOT (États-Unis)",
+  "subtitle": "ÉTUDE DE CAS 2 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 9.8,
+  "coordinates": [
+    -96.82037,
+    32.80025
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Carte et outil de recherche (presse)",
+      "scale": "E1",
+      "actor": "Rapporté par la presse",
+      "note": "Repères Texas Tribune : 660 centres de données au Texas (360 en service, 300 en projet), répartis entre urbain (299), banlieue (152), périurbain éloigné (101) et rural (108).",
+      "paragraphs": [
+        "Selon les recherches du Texas Tribune, il y a au moins 660 centres de données en activité ou prévus à travers le Texas, et de nouveaux apparaissent chaque mois. […] En août, près de 2 000 projets attendaient d’être raccordés au réseau électrique, et environ 90 % d’entre eux sont des centres de données. Cependant, certains de ces projets de centres de données sont spéculatifs. Cela indique néanmoins fortement que notre décompte est inférieur à la réalité. […] Alors que des centres de données apparaissent partout au Texas, il peut encore être difficile de trouver des informations de base. Cela inclut les lieux où ils seront implantés et la quantité d’électricité et d’eau qu’ils utiliseront."
+      ],
+      "source": "Chris Essig et Apurva Mahajan, The Texas Tribune. « Find data centers near you in Texas with our search tools ». 2 septembre 2026. Disponible sur : https://www.texastribune.org/2026/09/02/texas-data-center-information-lookups/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Rapport de recherche sur l'eau",
+      "scale": "E1",
+      "actor": "Produit par la recherche",
+      "paragraphs": [
+        "Le Texas devient rapidement un haut lieu national des centres de données, les infrastructures physiques qui sous-tendent l’intelligence artificielle, l’informatique en nuage et l’économie numérique moderne. Leur demande en énergie est déjà largement évoquée, et certaines solutions gagnent du terrain ; cependant, les conséquences imprévues de ces centres de données sur les précieuses ressources en eau du Texas n’ont pas encore été pleinement étudiées ni comprises. […] Ce livre blanc propose une feuille de route pour transformer ce défi en occasion, en formulant des recommandations pratiques, comme exiger des centres de données qu’ils rendent compte de manière transparente de leur consommation d’eau et d’électricité, encourager l’utilisation sur place de technologies sobres en eau et intégrer des prévisions prospectives au Plan de l’eau de l’État. Ces mesures permettront au Texas d’accueillir la croissance de l’économie numérique sans compromettre la fiabilité et l’abordabilité des ressources pour ses habitants."
+      ],
+      "source": "Margaret Cook, PhD — Houston Advanced Research Center (HARC). « Thirsty Data and the Lone Star State: The Impact of Data Center Growth on Texas’ Water Supply ». 21 janvier 2026. Disponible sur : https://harcresearch.org/research/thirsty-data-and-the-lone-star-state-the-impact-of-data-center-growth-on-texas-water-supply/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Étude de marché immobilier",
+      "scale": "E2",
+      "actor": "Déclaré par un acteur du marché",
+      "paragraphs": [
+        "Les prix des terrains alimentés en électricité continuent d’augmenter dans toute la région métropolitaine de Dallas-Fort Worth. Le système de traitement par lots de Dallas devrait aider à résorber l’arriéré de la file d’attente des demandes de raccordement, en créant une voie d’accès à l’électricité plus organisée et plus prévisible pour les projets de centres de données dans tout l’État. Les projets qui produisent leur électricité sur place gagnent en acceptation en raison de l’allongement des délais d’accès à l’électricité du réseau. La demande de sites d’une capacité inférieure à 75 MW a augmenté, sous l’effet des restrictions visant les fortes charges électriques. […] Plusieurs grands projets nouveaux sont en cours de développement dans la région de Fort Worth, en dehors du rayon de 48 km d’Infomart. En raison des coûts élevés nécessaires pour obtenir une place dans la file d’attente des raccordements des services publics, de nouveaux investisseurs en fonds propres financent les dépôts de raccordement."
+      ],
+      "source": "CBRE Research / CBRE Data Center Solutions. « Dallas-Ft. Worth Data Center Market ». 1er semestre 2026. Disponible sur : https://www.cbre.com.mx/en/insights/books/north-america-data-center-trends-h1-2026/dallas-ft-worth-data-center-market (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 4,
+      "title": "Statistiques et graphiques",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Au cours des neuf premiers mois de 2025, la demande d’électricité dans l’ERCOT, qui gère environ 90 % de la charge de l’État, a atteint un niveau record par rapport à la même période des années précédentes. Au cours de ces mêmes mois, l’ERCOT a connu la plus forte croissance de la demande d’électricité parmi les réseaux électriques américains entre 2024 et 2025. De janvier à septembre 2025, la demande d’électricité dans l’ERCOT a augmenté de 5 % par rapport à la même période en 2024, pour atteindre 372 térawattheures (TWh), soit 23 % de plus que pendant les mêmes mois de 2021. Depuis 2023, l’éolien et le solaire, en particulier le solaire à grande échelle, sont les sources d’électricité qui progressent le plus rapidement dans l’ERCOT et répondent de plus en plus à la hausse de la demande."
+      ],
+      "source": "U.S. Energy Information Administration (EIA). « ERCOT increasingly meets rising demand with solar, wind, and batteries ». 24 octobre 2025. Disponible sur : https://www.eia.gov/todayinenergy/detail.php?id=66464 (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 5,
+      "title": "Reportage de télévision locale",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "À Red Oak, les habitants continuent de s’opposer aux projets de nouveaux centres de données, disant se sentir exclus des décisions qui pourraient changer considérablement leur communauté. Une manifestation est prévue mardi devant une réunion conjointe du conseil municipal de Red Oak et de la commission de zonage de la ville. Le groupe Red Oak Say No More Data Center affirme que les responsables discuteront du reclassement de terrains supplémentaires pour des centres de données. […] En mai, la ville a approuvé le reclassement de plus de 324 hectares pour un autre grand projet. Une plainte déposée en septembre accuse la ville de ne pas avoir correctement informé les habitants ni installé une signalisation appropriée.",
+        "« Notre principal problème avec la ville de Red Oak, c’est qu’elle a été totalement opaque », a déclaré Cindi Stephenson, du groupe Red Oak Say No More Data Center."
+      ],
+      "source": "Jala Washington, NBC 5 Dallas-Fort Worth (NBC Universal). « Red Oak residents push back against plans for more data centers ». 17 novembre 2026. Disponible sur : https://www.nbcdfw.com/news/local/red-oak-residents-push-back-against-plans-for-more-data-centers/4107459/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 6,
+      "title": "Texte de loi",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Les normes ne doivent s’appliquer qu’aux clients demandant un nouveau raccordement ou l’extension d’un raccordement, lorsque la charge totale sur un même site dépasserait un seuil de demande fixé par la commission en fonction de la taille des charges ayant un impact significatif sur les besoins du réseau de transport d’électricité dans la région électrique ERCOT. La commission doit fixer un seuil de demande de 75 mégawatts, sauf si elle détermine qu’un seuil inférieur est nécessaire pour atteindre les objectifs décrits au paragraphe (b). […] Les normes doivent prévoir une méthode permettant à un client dont la charge est élevée, soumis au paragraphe (c), de démontrer qu’il maîtrise le site prévu pour la charge, par un droit de propriété, un bail ou un autre droit juridique acceptable pour la commission."
+      ],
+      "source": "Législature du Texas. « 89(R) SB 6 - Enrolled version - Bill Text ». s. d. Disponible sur : https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 7,
+      "title": "Article de presse spécialisée",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Equinix prévoit d’agrandir l’emblématique bâtiment Infomart à Dallas, au Texas. L’agrandissement de 180 millions de dollars fait suite à une extension réalisée en 2020 pour 142 millions de dollars, deux ans après qu’Equinix a acquis le bâtiment situé au 1990 N. Stemmons Freeway pour 800 millions de dollars. […] Selon The Dallas Morning News, le nouvel agrandissement ajoutera plus de 19 600 m² et comprendra un immeuble de bureaux de quatre étages et un centre de données de quatre étages, d’après les documents de planification déposés auprès de l’État.",
+        "L’Infomart a été construit à l’origine pour accueillir un salon professionnel permanent destiné aux fournisseurs de technologies de l’information. Son architecture s’inspirait du Crystal Palace, une immense structure de verre et d’acier qui remplissait une fonction similaire dans la Grande-Bretagne victorienne."
+      ],
+      "source": "Sebastian Moss — Data Centre Dynamics (DCD). « Equinix plans $180m expansion to Dallas Infomart data center ». 31 mars 2023. Disponible sur : https://www.datacenterdynamics.com/en/news/equinix-plans-180m-expansion-to-dallas-infomart-data-center/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 8,
+      "title": "Présentation du gestionnaire de réseau",
+      "scale": "E1",
+      "actor": "Produit par le gestionnaire de réseau",
+      "paragraphs": [
+        "ERCOT suit environ 410 GW de grandes charges en attente de raccordement, dont ~87 % sont des centres de données. […] Le processus de concertation des parties prenantes est en cours en vue de passer à un processus par lots pour le raccordement fiable des grandes charges. […] Après 2026, seules les grandes charges ayant signé un accord de raccordement qui satisfait aux exigences du projet 58481 de la PUC seront incluses dans les prévisions de grandes charges. Ces exigences seront intégrées aux futures demandes de révision.",
+        "— Établit des critères alternatifs de filtrage pour inclure les grandes charges dans les prévisions de grandes charges de 2026, utilisées dans les évaluations de planification jusqu’à ce que de nouveaux scénarios soient élaborés en 2027 selon les nouveaux critères réglementaires."
+      ],
+      "source": "ERCOT (présenté par Pablo Vegas, président-directeur général). « ERCOT Update — Senate Committee on Business & Commerce, April 1, 2026 ». 1er avril 2026. Disponible sur : https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}

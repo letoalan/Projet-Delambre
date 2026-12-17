@@ -25,6 +25,9 @@ const ScenariosView = lazy(() =>
 const BenchmarkView = lazy(() =>
   import("./app/components/BenchmarkView").then((m) => ({ default: m.BenchmarkView }))
 );
+const CaseStudyPage = lazy(() =>
+  import("./app/components/CaseStudyPage").then((m) => ({ default: m.CaseStudyPage }))
+);
 
 export const App: React.FC = () => {
   const {
@@ -39,6 +42,7 @@ export const App: React.FC = () => {
     activeZoneId,
     activeScale,
     viewMode,
+    caseStudyZoneId,
     mobileTab,
     reducedMotion,
     setDataset,
@@ -46,6 +50,7 @@ export const App: React.FC = () => {
     setActiveZoneId,
     setActiveScale,
     setViewMode,
+    openCaseStudy,
     setMobileTab,
     toggleReducedMotion,
   } = useDelambreStore();
@@ -59,6 +64,24 @@ export const App: React.FC = () => {
       .then(setDataset)
       .catch((err) => setError(err instanceof Error ? err.message : String(err)));
   }, [setDataset, setError]);
+
+  // Synchronisation URL hash (#/etudes-de-cas et #/etude-de-cas/{zoneId})
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#/etudes-de-cas" || hash === "#/etudes-de-cas/") {
+        openCaseStudy(null, false);
+        return;
+      }
+      const m = hash.match(/^#\/etude-de-cas\/([a-z0-9_]+)$/i);
+      if (m) {
+        openCaseStudy(m[1], false);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [openCaseStudy]);
 
   const currentUsage = useMemo(
     () => dataset?.usages.find((u) => u.id === usageId) ?? dataset?.usages[0],
@@ -195,6 +218,18 @@ export const App: React.FC = () => {
             Tableau accessible
           </button>
 
+          <button
+            type="button"
+            className={viewMode === "case_studies" ? "tab-btn active" : "tab-btn"}
+            onClick={() => {
+              openCaseStudy(null);
+              setScenariosMenuOpen(false);
+            }}
+            aria-pressed={viewMode === "case_studies"}
+          >
+            Études de cas (10)
+          </button>
+
           <div className="dropdown-wrap">
             <button
               type="button"
@@ -254,67 +289,71 @@ export const App: React.FC = () => {
       </header>
 
       {/* Bandeau KPI mobile ultra-compact sur 1 ligne (dépliable au toucher) */}
-      <button
-        type="button"
-        className="mobile-only mobile-kpi-strip"
-        onClick={() => setMobileKpiExpanded((v) => !v)}
-        aria-expanded={mobileKpiExpanded}
-        aria-label="Afficher ou masquer le détail des fourchettes globales"
-      >
-        <span>
-          ⚡ {formatSigFr(eScaled.min)}–{formatSigFr(eScaled.max)} {eScaled.unit}
-        </span>
-        <span>
-          ☁ {cScaled ? `${formatSigFr(cScaled.min)}–${formatSigFr(cScaled.max)} ${cScaled.unit}` : "N/D"}
-        </span>
-        <span>
-          💧 {formatSigFr(wScaled.min)}–{formatSigFr(wScaled.max)} {wScaled.unit}
-        </span>
-        <span aria-hidden="true" className="mobile-kpi-chevron">
-          {mobileKpiExpanded ? "▴" : "▾"}
-        </span>
-      </button>
+      {viewMode !== "case_studies" && (
+        <button
+          type="button"
+          className="mobile-only mobile-kpi-strip"
+          onClick={() => setMobileKpiExpanded((v) => !v)}
+          aria-expanded={mobileKpiExpanded}
+          aria-label="Afficher ou masquer le détail des fourchettes globales"
+        >
+          <span>
+            ⚡ {formatSigFr(eScaled.min)}–{formatSigFr(eScaled.max)} {eScaled.unit}
+          </span>
+          <span>
+            ☁ {cScaled ? `${formatSigFr(cScaled.min)}–${formatSigFr(cScaled.max)} ${cScaled.unit}` : "N/D"}
+          </span>
+          <span>
+            💧 {formatSigFr(wScaled.min)}–{formatSigFr(wScaled.max)} {wScaled.unit}
+          </span>
+          <span aria-hidden="true" className="mobile-kpi-chevron">
+            {mobileKpiExpanded ? "▴" : "▾"}
+          </span>
+        </button>
+      )}
 
       {/* Barre de KPI complète (toujours visible sur desktop, dépliable sur mobile) */}
-      <section
-        className={mobileKpiExpanded ? "summary-bar is-mobile-open" : "summary-bar"}
-        aria-label="Fourchettes pondérées globales"
-        aria-live="polite"
-      >
-        <RangeBarChart
-          label="Énergie (inférence + PUE)"
-          interval={weighted.energyWh}
-          unit="Wh"
-          proof="modelise"
-        />
-        <RangeBarChart
-          label="CO₂ (location-based pondéré)"
-          interval={weighted.co2G}
-          unit="gCO₂eq"
-          proof={weighted.co2G ? "modelise" : "non_determinable"}
-          missingReason={
-            weighted.co2MissingZones.length > 0
-              ? `zones non déterminables : ${weighted.co2MissingZones.join(", ")}`
-              : null
-          }
-        />
-        <RangeBarChart
-          label="Eau totale (site + réseau)"
-          interval={weighted.waterTotalMl}
-          unit="mL"
-          proof="modelise"
-        />
-        <div className="summary-meta-card">
-          <span className="summary-label">Build &amp; sources</span>
-          <p className="summary-meta-text">
-            v{dataset.manifest.version} · {dataset.manifest.sources.length} sources ·{" "}
-            {dataset.manifest.non_determinable_fields.length} champs non déterminables
-          </p>
-          {hasChinaEstimated && (
-            <span className="badge badge-warn">Zone estimée, fiabilité réduite (Chine)</span>
-          )}
-        </div>
-      </section>
+      {viewMode !== "case_studies" && (
+        <section
+          className={mobileKpiExpanded ? "summary-bar is-mobile-open" : "summary-bar"}
+          aria-label="Fourchettes pondérées globales"
+          aria-live="polite"
+        >
+          <RangeBarChart
+            label="Énergie (inférence + PUE)"
+            interval={weighted.energyWh}
+            unit="Wh"
+            proof="modelise"
+          />
+          <RangeBarChart
+            label="CO₂ (location-based pondéré)"
+            interval={weighted.co2G}
+            unit="gCO₂eq"
+            proof={weighted.co2G ? "modelise" : "non_determinable"}
+            missingReason={
+              weighted.co2MissingZones.length > 0
+                ? `zones non déterminables : ${weighted.co2MissingZones.join(", ")}`
+                : null
+            }
+          />
+          <RangeBarChart
+            label="Eau totale (site + réseau)"
+            interval={weighted.waterTotalMl}
+            unit="mL"
+            proof="modelise"
+          />
+          <div className="summary-meta-card">
+            <span className="summary-label">Build &amp; sources</span>
+            <p className="summary-meta-text">
+              v{dataset.manifest.version} · {dataset.manifest.sources.length} sources ·{" "}
+              {dataset.manifest.non_determinable_fields.length} champs non déterminables
+            </p>
+            {hasChinaEstimated && (
+              <span className="badge badge-warn">Zone estimée, fiabilité réduite (Chine)</span>
+            )}
+          </div>
+        </section>
+      )}
 
       {saveNotice && (
         <div className="toast" role="status">
@@ -329,7 +368,11 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      <div className={`workspace-grid mobile-tab-${mobileTab}`}>
+      <div
+        className={`workspace-grid mobile-tab-${mobileTab}${
+          viewMode === "case_studies" ? " is-case-study-mode" : ""
+        }`}
+      >
         <div className="pane-wrap pane-left">
           <LeftPanel dataset={dataset} />
         </div>
@@ -339,6 +382,15 @@ export const App: React.FC = () => {
           {mobileTab === "more" && (
             <div className="mobile-only mobile-more-bar">
               <div className="mobile-sub-tabs" role="tablist" aria-label="Autres vues">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "case_studies"}
+                  className={viewMode === "case_studies" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => openCaseStudy(null)}
+                >
+                  Études de cas (10)
+                </button>
                 <button
                   type="button"
                   role="tab"
@@ -423,6 +475,17 @@ export const App: React.FC = () => {
               />
             )}
             {viewMode === "benchmark" && <BenchmarkView />}
+            {viewMode === "case_studies" && (
+              <CaseStudyPage
+                zoneId={caseStudyZoneId}
+                onSelectCase={(zid) => openCaseStudy(zid)}
+                onOpenOnGlobe={(zid) => {
+                  setActiveZoneId(zid);
+                  setViewMode("globe");
+                  setMobileTab("map");
+                }}
+              />
+            )}
           </Suspense>
         </main>
 

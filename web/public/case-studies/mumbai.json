@@ -1,0 +1,95 @@
+{
+  "number": 7,
+  "zone_id": "mumbai",
+  "title": "Les centres de données : Mumbai / Navi Mumbai (Inde)",
+  "subtitle": "ÉTUDE DE CAS 7 · GÉOGRAPHIE, SECONDE · THÈME 1 — SOCIÉTÉS ET ENVIRONNEMENTS : DES ÉQUILIBRES FRAGILES",
+  "default_zoom": 10.8,
+  "coordinates": [
+    73.02357,
+    19.1093
+  ],
+  "documents": [
+    {
+      "num": 1,
+      "title": "Document de politique publique",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "Le Maharashtra est un important pôle de technologie et d’innovation. Depuis les années 1990, l’État est devenu un pôle majeur pour les secteurs des technologies de l’information et des services qui leur sont associés (IT & ITeS), de l’électronique et de l’externalisation captive des activités des entreprises, développant ainsi un avantage concurrentiel sur les marchés nationaux et mondiaux. Grâce à l’amélioration constante des infrastructures, des compétences et de l’écosystème politique, l’État est devenu une destination de premier plan pour les entreprises informatiques, qui se développent au-delà de Mumbai, Pune et Thane, jusqu’à des districts comme Raigad, Nagpur, Aurangabad, Nasik et Kolhapur. […] • Capacité électrique la plus élevée : le Maharashtra dispose d’un réseau électrique solide et d’une disponibilité d’électricité permettant de répondre aux besoins du secteur IT & ITeS dans l’État.",
+        "• Infrastructures solides : la Maharashtra Industrial Development Corporation (MIDC), la City and Industrial Development Corporation of Maharashtra Limited (CIDCO), ainsi que le secteur privé, ont développé des parcs informatiques publics et privés dans l’État pour répondre aux besoins des unités IT & ITeS."
+      ],
+      "source": "Government of Maharashtra, Industries Department. « Maharashtra IT-ITeS Policy 2023 ». 2023. Disponible sur : https://industry.maharashtra.gov.in/sites/default/files/2025-09/it-policy-booklet_1_11zon.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 2,
+      "title": "Étude de marché (présentation)",
+      "scale": "E2",
+      "actor": "Déclaré par un acteur du marché",
+      "paragraphs": [
+        "Une contrainte plus structurelle se dessine désormais autour de l’allocation d’électricité du réseau pour le marché de Mumbai. MSEDCL a alloué environ 6 GW de capacité électrique du réseau aux centres de données du principal pôle de Navi Mumbai. Selon le suivi actuel de Structure Research, la capacité engagée et en construction approche déjà ce seuil sur une base nette en MW ; toute nouvelle expansion de grande ampleur dépendant du réseau dans les pôles établis de Navi Mumbai se heurte donc à un plafond que la seule réforme des procédures d’autorisation ne peut résoudre.",
+        "Cette situation accélère deux réponses déjà engagées. Premièrement, les nouveaux projets se déplacent vers des zones périphériques telles que Panvel, Taloja et Rasayani, où des infrastructures de sous-stations distinctes peuvent être mises en service indépendamment du réseau contraint du pôle central. Deuxièmement, les opérateurs adoptent à grande échelle la production d’énergie renouvelable captive, rendue possible par le cadre mis en place par le Maharashtra en octobre 2025, qui autorise les parcs de centres de données à produire et à distribuer leur propre électricité, en remplacement partiel de leur dépendance au réseau."
+      ],
+      "source": "Structure Research. « Mumbai + Pune DCAI Report 2026: Data Centre Colocation, Hyperscale Cloud, AI & Interconnection ». 6 juillet 2026. Disponible sur : https://www.structureresearch.net/product/mumbai-pune-dcai-report-2026-data-centre-colocation-hyperscale-cloud-ai-interconnection/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 3,
+      "title": "Fiche de conflit d'usage",
+      "scale": "E3",
+      "actor": "Produit par une ONG de recherche",
+      "paragraphs": [
+        "En 2024, le gouvernement du Maharashtra a approuvé la création de parcs intégrés de centres de données verts, avec un investissement attendu de 1,60 lakh crore de roupies. Dans le cadre du projet, le gouvernement de l’État prévoit d’installer trois centres de données d’une capacité de 500 MW chacun à Mumbai et Navi Mumbai. […] Auparavant, le gouvernement du Maharashtra avait annoncé la fermeture de la centrale thermique de Tata à Trombay et des centrales électriques d’Adani à Mahul afin de réduire la pollution de l’air. Cependant, en 2023, les deux centrales ont obtenu des prolongations d’exploitation, compte tenu de la hausse de la demande d’énergie, notamment de celle des centres de données à Mumbai. Un rapport divulgué a révélé que Mumbai compte 16 centres de données AWS appartenant à Amazon et qu’en 2023, les besoins en énergie de ces seuls centres de données ont dépassé 624 518 MWh, soit l’équivalent de la consommation énergétique de 400 000 ménages."
+      ],
+      "source": "Shubham Kothari — Land Conflict Watch. « Green data centres or carbon lock-in? Energy, water and environmental concerns in Mahul, Mumbai ». avril 2026. Disponible sur : https://www.landconflictwatch.org/conflicts/green-data-centres-or-carbon-lock-in-energy-water-and-environmental-concerns-in-mahul-mumbai (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 4,
+      "title": "Résolution gouvernementale",
+      "scale": "E1",
+      "actor": "Décidé par l'autorité",
+      "paragraphs": [
+        "La ville de Mumbai compte le plus grand nombre de stations d’atterrissement de câbles sous-marins du pays, reliant ainsi la région Asie-Pacifique aux parties est et ouest du monde. C’est le plus grand lien pour l’expansion des marchés mondiaux. La NITI Aayog a récemment publié, avec la coopération du gouvernement de l’État, un rapport visant à faire de la région métropolitaine de Mumbai une économie de mille milliards de dollars. Il souligne que la région métropolitaine de Mumbai peut devenir un pôle de parcs intégrés de centres de données, et notamment un pôle de centres de données verts. Grâce à un approvisionnement électrique durable, à la possibilité d’atterrissement des câbles sous-marins et à la disponibilité de main-d’œuvre technique qualifiée, la zone 1 (Mumbai et Navi Mumbai) se développe comme un pôle de centres de données de l’Asie-Pacifique. […] Cependant, la grande quantité d’énergie consommée par les centres de données suscite également une forte inquiétude concernant le réchauffement climatique."
+      ],
+      "source": "Gouvernement du Maharashtra, Département de l’industrie, de l’énergie, du travail et des mines. « Établissement de parcs de centres de données intégrés verts dans l’État ». 9 octobre 2024. Disponible sur : https://gr.maharashtra.gov.in/Site/Upload/Government%20Resolutions/English/202410091138509610.pdf (consulté le 17 décembre 2026). Extrait traduit du marathi."
+    },
+    {
+      "num": 5,
+      "title": "Communiqué statistique officiel",
+      "scale": "E1",
+      "actor": "Produit par une institution",
+      "paragraphs": [
+        "Le secteur des centres de données en Inde connaît une croissance régulière. La capacité des centres de données du pays est passée de 375 MW en 2020 à plus de 1 500 MW jusqu’en 2025. Les centres de données sont répartis dans tout le pays et, selon les sources du secteur, les principales capacités se trouvent dans les villes suivantes : […] Quatre (4) systèmes de câbles sous-marins sont actuellement en cours de mise en service dans différentes stations d’atterrissement de câbles (CLS) par divers fournisseurs de services de télécommunications (TSP). Les détails figurent au tableau 1 de l’annexe I. En outre, trois (3) systèmes de câbles sous-marins sont en projet par différents TSP, qui ont soumis des demandes au DoT. Les détails figurent au tableau 2 de l’annexe I et, à ce jour, le gouvernement ne prévoit pas d’établir de nouvelles passerelles sous-marines."
+      ],
+      "source": "Press Information Bureau (PIB), ministère de l’Électronique et des Technologies de l’information, gouvernement indien. « Data centre capacity in the country has grown from 375 MW in 2020 to more than 1500 MW ». 18 mars 2026. Disponible sur : https://pib.gov.in/PressReleasePage.aspx?PRID=2241783 (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 6,
+      "title": "Article de presse locale",
+      "scale": "E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Pour certains, le terrain voisin de leurs maisons, autrefois occupé par une entreprise chimique, était resté vacant. Une installation Amazon semblait être une occasion pour une communauté qui avait déjà perdu ses moyens de subsistance lorsque l’usine avait fermé. Ce n’est que plus tard que les habitants ont appris ce qui allait réellement être construit : un centre de données hyperscale de 21,4 hectares, qui devrait consommer 422 MW d’électricité, 125 000 litres d’eau traitée par jour et disposer de 193 générateurs diesel en réserve. […] Cette découverte a transformé l’enthousiasme en résistance. Pour les villageois et les habitants des vastes ensembles d’appartements voisins du site, la question n’est plus de savoir ce qu’Amazon pourrait apporter à Thane, mais ce que la ville devra peut-être lui céder : de l’eau, de l’électricité, du calme et, craignent-ils, un peu plus d’espace pour respirer."
+      ],
+      "source": "Nayonika Bose et Mohamed Thaver, The Indian Express. « In the shadow of the cloud: Thane protests proposed hyperscale data centre ». 6 septembre 2026. Disponible sur : https://indianexpress.com/article/cities/mumbai/the-rise-against-data-centres-10865048/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
+    },
+    {
+      "num": 7,
+      "title": "Enquête journalistique",
+      "scale": "E2–E3",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Les centres de données de colocation d’Amazon à Mumbai ont utilisé 624 518 mégawattheures d’électricité en 2023, assez pour alimenter plus de 400 000 foyers indiens pendant un an, montrent les données divulguées. L’Inde s’apprête à dépasser le Japon et l’Australie pour devenir le deuxième plus grand utilisateur d’électricité des centres de données dans la région Asie-Pacifique, selon les prévisions de S&P. D’ici 2030, les centres de données consommeront un tiers de l’énergie de Mumbai, selon Ankit Saraiya, directeur général de Techno & Electric Engineering, un fournisseur indien d’infrastructures électriques. […] Alors qu’elle s’efforce de répondre à la demande croissante d’électricité, l’administration de l’État du Maharashtra a prolongé d’au moins cinq ans la durée de vie de la centrale à charbon de Tata, à Mahul. Elle a également reporté la fermeture d’une centrale de 500 mégawatts exploitée par le rival de Tata, Adani Group, au nord de la ville."
+      ],
+      "source": "Luke Barratt, Atika Rehman et Sushmita — The Guardian et SourceMaterial. « ‘It’s hell for us here’: Mumbai families suffer as datacentres keep the city hooked on coal ». 24 novembre 2025. Disponible sur : https://www.theguardian.com/technology/2025/nov/24/mumbai-datacentres-coal-air-pollution (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    },
+    {
+      "num": 8,
+      "title": "Article de presse",
+      "scale": "E1",
+      "actor": "Rapporté par la presse",
+      "paragraphs": [
+        "Selon la Banque mondiale, l’Inde compte 18 % de la population mondiale, mais seulement 4 % de ses ressources en eau, ce qui en fait l’un des pays les plus exposés au stress hydrique au monde. La consommation d’eau des centres de données en Inde, quant à elle, devrait plus que doubler, passant de 150 milliards de litres en 2025 à 358 milliards de litres d’ici 2030, ce qui accentuera la pression sur ses nappes phréatiques. De plus, la plupart des centres de données indiens sont concentrés dans des pôles urbains comme Mumbai, Hyderabad, Chennai et Bengaluru, où les besoins en eau concurrents sont importants. Selon des experts, une opposition des habitants ou une perte des licences de construction et d’exploitation de ces centres en raison du stress hydrique croissant pourrait durement affecter le secteur à long terme."
+      ],
+      "source": "Nikhil Inamdar, BBC News. « India's data centre boom confronts a looming water challenge ». 9 novembre 2025. Disponible sur : https://www.bbc.com/news/articles/cgr417pwek7o (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
+    }
+  ]
+}
