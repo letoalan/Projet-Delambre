@@ -3,7 +3,7 @@
 > **Estimer, situer et contextualiser l'empreinte matérielle de l'inférence IA — sans boîte noire ni fausse précision.**
 
 - **Application en ligne (GitLab Pages)** : https://duvalalan.forge.apps.education.fr/projet-delambre/
-- **Présentation du sujet et du projet pédagogique (diaporama)** : [Consulter la présentation du projet pédagogique](https://docs.google.com/presentation/d/e/2PACX-1vSkHi4hMDzwULjqGMJeNgm6o1GPMhEtxfmUn7ndg2jYnv3ZVnJ7Y68uP3Nf8pako92FVVcIU2RmUgWU/pub?start=false&loop=false&delayms=60000)
+- **Présentation du sujet et du projet pédagogique (diaporama)** : [Consulter la présentation du projet pédagogique](https://nuage02.apps.education.fr/index.php/s/dpWjCmiGXDHggHN)
 
 ---
 
