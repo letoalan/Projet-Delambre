@@ -6,6 +6,7 @@ import type { DelambreDataset } from "../services/dataLoader";
 export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark";
 export type WeightMode = "sourced" | "manual";
 export type MobileTab = "map" | "params" | "docs" | "more";
+export type BasemapId = "sentinel2" | "esri_hybrid" | "esri_street" | "osm";
 
 export interface DelambreState {
   dataset: DelambreDataset | null;
@@ -23,6 +24,7 @@ export interface DelambreState {
   activeScale: ScaleId;
   viewMode: MainViewMode;
   mobileTab: MobileTab;
+  basemap: BasemapId;
   reducedMotion: boolean;
   externalImageryUrl: string;
   activeFactorFilter: keyof VarianceShares | null;
@@ -40,6 +42,7 @@ export interface DelambreState {
   setActiveScale: (scale: ScaleId) => void;
   setViewMode: (mode: MainViewMode) => void;
   setMobileTab: (tab: MobileTab) => void;
+  setBasemap: (basemap: BasemapId) => void;
   toggleReducedMotion: () => void;
   setExternalImageryUrl: (url: string) => void;
   setActiveFactorFilter: (factor: keyof VarianceShares | null) => void;
@@ -67,6 +70,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
   activeScale: "E0",
   viewMode: "globe",
   mobileTab: "map",
+  basemap: "sentinel2",
   reducedMotion: prefersReducedMotion,
   externalImageryUrl: "",
   activeFactorFilter: null,
@@ -148,6 +152,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
     }),
   setViewMode: (viewMode) => set({ viewMode }),
   setMobileTab: (mobileTab) => set({ mobileTab }),
+  setBasemap: (basemap) => set({ basemap }),
   toggleReducedMotion: () => set((state) => ({ reducedMotion: !state.reducedMotion })),
   setExternalImageryUrl: (externalImageryUrl) => set({ externalImageryUrl }),
   setActiveFactorFilter: (activeFactorFilter) =>

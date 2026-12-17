@@ -3,7 +3,7 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { formatRange, type ZoneCalculation } from "../../core/calc";
 import type { ScaleId, Zone } from "../../core/schemas";
-import { useDelambreStore } from "../store";
+import { useDelambreStore, type BasemapId } from "../store";
 import { ProofBadge, RangeBarChart } from "./Charts";
 
 interface Props {
@@ -29,22 +29,143 @@ const SCALE_LABELS: Record<ScaleId, string> = {
   E3: "E3 Site",
 };
 
-function buildRasterStyle(externalUrl: string): maplibregl.StyleSpecification {
-  const tileUrl =
-    externalUrl.trim() ||
-    "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg";
-  const attribution = externalUrl.trim()
-    ? "Imagerie externe fournie par l'utilisateur"
-    : "Sentinel-2 cloudless © EOX, CC BY-NC-SA (2021)";
+const BASEMAP_OPTIONS: Array<{
+  id: BasemapId;
+  label: string;
+  description: string;
+  attribution: string;
+}> = [
+  {
+    id: "sentinel2",
+    label: "Sentinel-2 cloudless",
+    description: "Satellite sans nuages (EOX 2021)",
+    attribution: "Sentinel-2 cloudless © EOX, CC BY-NC-SA · Image : 2021",
+  },
+  {
+    id: "esri_hybrid",
+    label: "ESRI Imagerie + repères",
+    description: "Satellite + limites admin., villes, fleuves et océans",
+    attribution: "© Esri, Maxar, Earthstar Geographics, GEBCO, NOAA",
+  },
+  {
+    id: "esri_street",
+    label: "ESRI World Street Map",
+    description: "Carte routière et topographique ESRI",
+    attribution: "© Esri, HERE, Garmin, OpenStreetMap contributors",
+  },
+  {
+    id: "osm",
+    label: "OpenStreetMap (OSM)",
+    description: "Carte libre collaborative OpenStreetMap",
+    attribution: "© OpenStreetMap contributors (ODbL 1.0)",
+  },
+];
+
+function buildMapStyle(basemap: BasemapId, externalUrl: string): maplibregl.StyleSpecification {
+  if (externalUrl.trim()) {
+    return {
+      version: 8,
+      sources: {
+        "custom-raster": {
+          type: "raster",
+          tiles: [externalUrl.trim()],
+          tileSize: 256,
+          attribution: "Imagerie externe fournie par l'utilisateur",
+        },
+      },
+      layers: [
+        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
+        { id: "custom-layer", type: "raster", source: "custom-raster", minzoom: 0, maxzoom: 18 },
+      ],
+    };
+  }
+
+  if (basemap === "esri_hybrid") {
+    return {
+      version: 8,
+      sources: {
+        "esri-imagery": {
+          type: "raster",
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          attribution: "© Esri, Maxar, Earthstar Geographics",
+        },
+        "esri-ocean-ref": {
+          type: "raster",
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          attribution: "© Esri, GEBCO, NOAA",
+        },
+        "esri-boundaries": {
+          type: "raster",
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          attribution: "© Esri",
+        },
+      },
+      layers: [
+        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
+        { id: "esri-imagery-layer", type: "raster", source: "esri-imagery", minzoom: 0, maxzoom: 18 },
+        { id: "esri-ocean-ref-layer", type: "raster", source: "esri-ocean-ref", minzoom: 0, maxzoom: 13 },
+        { id: "esri-boundaries-layer", type: "raster", source: "esri-boundaries", minzoom: 0, maxzoom: 18 },
+      ],
+    };
+  }
+
+  if (basemap === "esri_street") {
+    return {
+      version: 8,
+      sources: {
+        "esri-street": {
+          type: "raster",
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          attribution: "© Esri, HERE, Garmin, OpenStreetMap contributors",
+        },
+      },
+      layers: [
+        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
+        { id: "esri-street-layer", type: "raster", source: "esri-street", minzoom: 0, maxzoom: 18 },
+      ],
+    };
+  }
+
+  if (basemap === "osm") {
+    return {
+      version: 8,
+      sources: {
+        "osm-standard": {
+          type: "raster",
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+          tileSize: 256,
+          attribution: "© OpenStreetMap contributors (ODbL 1.0)",
+        },
+      },
+      layers: [
+        { id: "background", type: "background", paint: { "background-color": "#0e1726" } },
+        { id: "osm-layer", type: "raster", source: "osm-standard", minzoom: 0, maxzoom: 19 },
+      ],
+    };
+  }
 
   return {
     version: 8,
     sources: {
       "s2-cloudless": {
         type: "raster",
-        tiles: [tileUrl],
+        tiles: [
+          "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg",
+        ],
         tileSize: 256,
-        attribution,
+        attribution: "Sentinel-2 cloudless © EOX, CC BY-NC-SA (2021)",
       },
     },
     layers: [
@@ -111,11 +232,14 @@ export const GlobeView: React.FC<Props> = ({
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [showSources, setShowSources] = useState(false);
   const [showImageryInput, setShowImageryInput] = useState(false);
+  const [layersMenuOpen, setLayersMenuOpen] = useState(false);
   const [markerScreen, setMarkerScreen] = useState<{ x: number; y: number } | null>(null);
   const [stageSize, setStageSize] = useState<{ w: number; h: number }>({ w: 800, h: 600 });
 
   const {
     reducedMotion,
+    basemap,
+    setBasemap,
     externalImageryUrl,
     setExternalImageryUrl,
     pinnedZoneId,
@@ -141,7 +265,7 @@ export const GlobeView: React.FC<Props> = ({
     try {
       map = new maplibregl.Map({
         container: containerRef.current,
-        style: buildRasterStyle(externalImageryUrl),
+        style: buildMapStyle(basemap, externalImageryUrl),
         center: activeZone.coordinates,
         zoom: SCALE_ZOOM[activeScale],
         attributionControl: false,
@@ -196,7 +320,7 @@ export const GlobeView: React.FC<Props> = ({
       map.remove();
       mapRef.current = null;
     };
-  }, [externalImageryUrl]);
+  }, [basemap, externalImageryUrl]);
 
   // Marqueurs HTML permanents avec libellé visible + focus clavier (Entrée / Échap)
   useEffect(() => {
@@ -365,9 +489,64 @@ export const GlobeView: React.FC<Props> = ({
         />
       )}
 
-      {/* §1.4 — Indicateur du Nord permanent */}
-      <div className="map-north-badge" aria-label="Orientation : Nord vers le haut" title="Nord">
-        <span aria-hidden="true">▲</span> N
+      {/* §1.4 — Indicateur du Nord + sélecteur de couches (icône superposition de layers) */}
+      <div className="map-top-right-controls">
+        <div className="map-north-badge" aria-label="Orientation : Nord vers le haut" title="Nord">
+          <span aria-hidden="true">▲</span> N
+        </div>
+
+        <div className="layer-switcher-wrap">
+          <button
+            type="button"
+            className={layersMenuOpen ? "layer-switcher-btn active" : "layer-switcher-btn"}
+            onClick={() => setLayersMenuOpen((v) => !v)}
+            aria-expanded={layersMenuOpen}
+            aria-label="Choisir le fond de carte (couches)"
+            title="Changer de fond de carte"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+          </button>
+
+          {layersMenuOpen && (
+            <div className="layer-switcher-menu" role="radiogroup" aria-label="Fonds de carte disponibles">
+              <div className="layer-menu-title">Fonds de carte</div>
+              {BASEMAP_OPTIONS.map((opt) => {
+                const selected = !externalImageryUrl.trim() && basemap === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className={selected ? "layer-opt-btn active" : "layer-opt-btn"}
+                    onClick={() => {
+                      setExternalImageryUrl("");
+                      setBasemap(opt.id);
+                      setLayersMenuOpen(false);
+                    }}
+                  >
+                    <strong>{opt.label}</strong>
+                    <span className="subtext">{opt.description}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* §1.1 — Trait de rappel SVG reliant le marqueur actif à la fiche flottante */}
@@ -568,7 +747,8 @@ export const GlobeView: React.FC<Props> = ({
         <span>
           {externalImageryUrl.trim()
             ? "Imagerie externe utilisateur"
-            : "Sentinel-2 cloudless © EOX, CC BY-NC-SA · Image : 2021"}
+            : BASEMAP_OPTIONS.find((b) => b.id === basemap)?.attribution ??
+              "Sentinel-2 cloudless © EOX, CC BY-NC-SA · Image : 2021"}
         </span>
         <button
           type="button"
