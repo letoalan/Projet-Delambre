@@ -57,6 +57,7 @@ Delambre **ne prétend ni mesurer ce qu'il ne peut pas mesurer, ni attribuer à 
 - **Chantier modèles chinois (Scénarios A, B, C)** : isole l'effet de région (même modèle Qwen 3 sur Singapour, Virginie, Pékin, Marseille), l'effet de taille active et le surcoût du raisonnement.
 - **Banc d'essai navigateur** : scénarios figés locaux sans installation (détection WebGPU, `coi-serviceworker` pour COOP/COEP sur GitLab Pages) avec énergie locale explicitement étiquetée comme estimée.
 - **Persistance locale** : enregistrement IndexedDB et export JSON de la session.
+- **Affichage universel multi-écrans** : échelle fluide (`clamp` largeur × hauteur), sélecteur de densité (*Compact*, *Standard*, *Confort*, *Projection classe TNI*), panneaux latéraux repliables avec mémorisation locale, *container queries* par composant, cadrage automatique du globe et matrice de tests visuels Playwright sur 8 formats (`npm --prefix web run test:e2e`).
 
 ---
 

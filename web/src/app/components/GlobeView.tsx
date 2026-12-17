@@ -32,11 +32,17 @@ const SCALE_LABELS: Record<ScaleId, string> = {
 
 function getResponsiveZoom(scale: ScaleId, stageW: number, stageH: number): number {
   if (scale !== "E0") return SCALE_ZOOM[scale];
-  const minDim = Math.min(stageW, stageH);
-  if (minDim < 540) return 1.2;
-  if (minDim < 660) return 1.5;
-  if (minDim < 780) return 1.75;
-  return SCALE_ZOOM.E0;
+  const minDim = Math.max(260, Math.min(stageW, stageH));
+  const raw = Math.log2((minDim * 0.72) / 155);
+  return Math.round(Math.max(0.75, Math.min(2.45, raw)) * 100) / 100;
+}
+
+function getCardPadding(stageW: number, cardVisible: boolean): maplibregl.PaddingOptions {
+  if (!cardVisible || stageW < 640) {
+    return { top: 12, bottom: 20, left: 0, right: 0 };
+  }
+  const padRight = stageW < 920 ? 110 : 140;
+  return { top: 12, bottom: 20, left: 0, right: padRight };
 }
 
 function buildZonesGeoJson(
@@ -361,18 +367,18 @@ export const GlobeView: React.FC<Props> = ({
       // ignore
     }
     const rect = wrapperRef.current?.getBoundingClientRect();
-    const targetZoom = getResponsiveZoom(
-      activeScale,
-      rect?.width ?? stageSize.w,
-      rect?.height ?? stageSize.h
-    );
+    const w = rect?.width ?? stageSize.w;
+    const h = rect?.height ?? stageSize.h;
+    const targetZoom = getResponsiveZoom(activeScale, w, h);
+    const padding = getCardPadding(w, true);
     setCardOpen(true);
     if (reducedMotion) {
-      map.jumpTo({ center: activeZone.coordinates, zoom: targetZoom });
+      map.jumpTo({ center: activeZone.coordinates, zoom: targetZoom, padding });
     } else {
       map.flyTo({
         center: activeZone.coordinates,
         zoom: targetZoom,
+        padding,
         duration: 750,
         essential: false,
       });

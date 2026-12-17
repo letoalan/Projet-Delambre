@@ -7,6 +7,48 @@ export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark" | "case
 export type WeightMode = "sourced" | "manual";
 export type MobileTab = "map" | "params" | "docs" | "more";
 export type BasemapId = "sentinel2" | "esri_hybrid" | "esri_street" | "osm";
+export type DensityId = "compact" | "standard" | "comfort" | "projection";
+
+/** Préférences d'affichage mémorisées localement (aucune donnée personnelle). */
+interface DisplayPrefs {
+  density: DensityId;
+  leftCollapsed: boolean | null; // null = automatique selon la largeur
+  rightCollapsed: boolean | null;
+}
+
+const DISPLAY_KEY = "delambre.display.v1";
+
+function loadDisplayPrefs(): DisplayPrefs {
+  const fallback: DisplayPrefs = { density: "standard", leftCollapsed: null, rightCollapsed: null };
+  if (typeof window === "undefined" || !window.localStorage) return fallback;
+  try {
+    const raw = window.localStorage.getItem(DISPLAY_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<DisplayPrefs>;
+    const density: DensityId = ["compact", "standard", "comfort", "projection"].includes(
+      parsed.density as string
+    )
+      ? (parsed.density as DensityId)
+      : "standard";
+    return {
+      density,
+      leftCollapsed: typeof parsed.leftCollapsed === "boolean" ? parsed.leftCollapsed : null,
+      rightCollapsed: typeof parsed.rightCollapsed === "boolean" ? parsed.rightCollapsed : null,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function saveDisplayPrefs(prefs: DisplayPrefs): void {
+  try {
+    window.localStorage?.setItem(DISPLAY_KEY, JSON.stringify(prefs));
+  } catch {
+    // stockage indisponible (navigation privée) : préférence non mémorisée
+  }
+}
+
+const initialDisplay = loadDisplayPrefs();
 
 export interface DelambreState {
   dataset: DelambreDataset | null;
@@ -30,7 +72,9 @@ export interface DelambreState {
   externalImageryUrl: string;
   activeFactorFilter: keyof VarianceShares | null;
   compareZoneIds: string[];
-
+  density: DensityId;
+  leftCollapsed: boolean | null;
+  rightCollapsed: boolean | null;
   setDataset: (dataset: DelambreDataset) => void;
   setError: (error: string) => void;
   setUsageId: (id: string) => void;
@@ -49,6 +93,8 @@ export interface DelambreState {
   setExternalImageryUrl: (url: string) => void;
   setActiveFactorFilter: (factor: keyof VarianceShares | null) => void;
   setCompareZoneIds: (ids: string[]) => void;
+  setDensity: (density: DensityId) => void;
+  setPaneCollapsed: (pane: "left" | "right", collapsed: boolean | null) => void;
 }
 
 const prefersReducedMotion =
@@ -78,7 +124,9 @@ export const useDelambreStore = create<DelambreState>((set) => ({
   externalImageryUrl: "",
   activeFactorFilter: null,
   compareZoneIds: ["ashburn", "marseille", "chine_nord"],
-
+  density: initialDisplay.density,
+  leftCollapsed: initialDisplay.leftCollapsed,
+  rightCollapsed: initialDisplay.rightCollapsed,
   setDataset: (dataset) => {
     const firstModel = dataset.models.find((m) => m.id === "openai_terra_gpt5") ?? dataset.models[0];
     const firstZone = Object.keys(firstModel.default_zone_weights)[0] ?? dataset.zones[0].id;
@@ -196,4 +244,23 @@ export const useDelambreStore = create<DelambreState>((set) => ({
         state.activeFactorFilter === activeFactorFilter ? null : activeFactorFilter,
     })),
   setCompareZoneIds: (compareZoneIds) => set({ compareZoneIds: compareZoneIds.slice(0, 3) }),
+  setDensity: (density) =>
+    set((state) => {
+      saveDisplayPrefs({
+        density,
+        leftCollapsed: state.leftCollapsed,
+        rightCollapsed: state.rightCollapsed,
+      });
+      return { density };
+    }),
+  setPaneCollapsed: (pane, collapsed) =>
+    set((state) => {
+      const next = {
+        density: state.density,
+        leftCollapsed: pane === "left" ? collapsed : state.leftCollapsed,
+        rightCollapsed: pane === "right" ? collapsed : state.rightCollapsed,
+      };
+      saveDisplayPrefs(next);
+      return { leftCollapsed: next.leftCollapsed, rightCollapsed: next.rightCollapsed };
+    }),
 }));

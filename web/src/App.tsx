@@ -8,7 +8,7 @@ import {
 } from "./core/calc";
 import { loadCoreDataset } from "./services/dataLoader";
 import { exportSessionJson, saveSessionLocal } from "./services/storage";
-import { useDelambreStore } from "./app/store";
+import { useDelambreStore, type DensityId } from "./app/store";
 import { LeftPanel } from "./app/components/LeftPanel";
 import { RightPanel } from "./app/components/RightPanel";
 import { RangeBarChart } from "./app/components/Charts";
@@ -53,7 +53,39 @@ export const App: React.FC = () => {
     openCaseStudy,
     setMobileTab,
     toggleReducedMotion,
+    density,
+    leftCollapsed,
+    rightCollapsed,
+    setDensity,
+    setPaneCollapsed,
   } = useDelambreStore();
+
+  const [viewportW, setViewportW] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1440
+  );
+
+  // Densité d'affichage appliquée à la racine (pilote la taille de base fluide en CSS)
+  useEffect(() => {
+    document.documentElement.dataset.density = density;
+  }, [density]);
+
+  // Largeur utile (pixels CSS) pour le repli automatique des panneaux
+  useEffect(() => {
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setViewportW(window.innerWidth));
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const isDesktopLayout = viewportW > 960;
+  const leftIsCollapsed = isDesktopLayout && (leftCollapsed ?? viewportW < 1280);
+  const rightIsCollapsed = isDesktopLayout && (rightCollapsed ?? viewportW < 1080);
 
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [scenariosMenuOpen, setScenariosMenuOpen] = useState(false);
@@ -274,6 +306,20 @@ export const App: React.FC = () => {
         </nav>
 
         <div className="topbar-actions desktop-only">
+          <label className="density-label">
+            <span>Affichage</span>
+            <select
+              className="density-select"
+              value={density}
+              onChange={(e) => setDensity(e.target.value as DensityId)}
+              aria-label="Densité d'affichage"
+            >
+              <option value="compact">Compact</option>
+              <option value="standard">Standard</option>
+              <option value="comfort">Confort</option>
+              <option value="projection">Projection classe (TNI)</option>
+            </select>
+          </label>
           <button
             type="button"
             className="btn-ghost"
@@ -369,12 +415,46 @@ export const App: React.FC = () => {
       )}
 
       <div
-        className={`workspace-grid mobile-tab-${mobileTab}${
-          viewMode === "case_studies" ? " is-case-study-mode" : ""
-        }`}
+        className={[
+          "workspace-grid",
+          `mobile-tab-${mobileTab}`,
+          viewMode === "case_studies" ? "is-case-study-mode" : "",
+          leftIsCollapsed ? "left-collapsed" : "",
+          rightIsCollapsed ? "right-collapsed" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
       >
         <div className="pane-wrap pane-left">
-          <LeftPanel dataset={dataset} />
+          {leftIsCollapsed ? (
+            <button
+              type="button"
+              className="pane-rail is-left"
+              onClick={() => setPaneCollapsed("left", false)}
+              aria-expanded={false}
+              aria-label="Déplier le panneau Paramètres"
+              title="Déplier le panneau Paramètres"
+            >
+              <span aria-hidden="true">›</span>
+              <span className="pane-rail-text">Paramètres</span>
+            </button>
+          ) : (
+            <>
+              <LeftPanel dataset={dataset} />
+              {isDesktopLayout && (
+                <button
+                  type="button"
+                  className="pane-toggle is-left"
+                  onClick={() => setPaneCollapsed("left", true)}
+                  aria-expanded={true}
+                  aria-label="Replier le panneau Paramètres"
+                  title="Replier le panneau Paramètres"
+                >
+                  ‹
+                </button>
+              )}
+            </>
+          )}
         </div>
 
         <main id="main-content" className="main-stage pane-wrap pane-main">
@@ -420,6 +500,20 @@ export const App: React.FC = () => {
                 </button>
               </div>
               <div className="mobile-utility-row">
+                <label className="density-label">
+                  <span>Affichage</span>
+                  <select
+                    className="density-select"
+                    value={density}
+                    onChange={(e) => setDensity(e.target.value as DensityId)}
+                    aria-label="Densité d'affichage"
+                  >
+                    <option value="compact">Compact</option>
+                    <option value="standard">Standard</option>
+                    <option value="comfort">Confort</option>
+                    <option value="projection">Projection classe</option>
+                  </select>
+                </label>
                 <button
                   type="button"
                   className="btn-ghost"
@@ -490,16 +584,44 @@ export const App: React.FC = () => {
         </main>
 
         <div className="pane-wrap pane-right">
-          <RightPanel
-            zones={dataset.zones}
-            perZone={perZone}
-            weighted={weighted}
-            equivalents={dataset.equivalents}
-            activeZone={activeZone}
-            activeScale={activeScale}
-            onSelectScale={setActiveScale}
-            variance={perZone[activeZone.id]?.variance ?? weighted.variance}
-          />
+          {rightIsCollapsed ? (
+            <button
+              type="button"
+              className="pane-rail is-right"
+              onClick={() => setPaneCollapsed("right", false)}
+              aria-expanded={false}
+              aria-label="Déplier le panneau Dossiers par échelle"
+              title="Déplier le panneau Dossiers par échelle"
+            >
+              <span aria-hidden="true">‹</span>
+              <span className="pane-rail-text">Dossiers E0–E3</span>
+            </button>
+          ) : (
+            <>
+              {isDesktopLayout && (
+                <button
+                  type="button"
+                  className="pane-toggle is-right"
+                  onClick={() => setPaneCollapsed("right", true)}
+                  aria-expanded={true}
+                  aria-label="Replier le panneau Dossiers par échelle"
+                  title="Replier le panneau Dossiers par échelle"
+                >
+                  ›
+                </button>
+              )}
+              <RightPanel
+                zones={dataset.zones}
+                perZone={perZone}
+                weighted={weighted}
+                equivalents={dataset.equivalents}
+                activeZone={activeZone}
+                activeScale={activeScale}
+                onSelectScale={setActiveScale}
+                variance={perZone[activeZone.id]?.variance ?? weighted.variance}
+              />
+            </>
+          )}
         </div>
       </div>
 
