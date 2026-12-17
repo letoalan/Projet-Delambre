@@ -34,6 +34,26 @@ interface CaseStudyLayout {
   print_font_pt: number;
   sheet2_font_pt: number;
   sheet1_cols: string;
+  sheet2_cols?: string;
+}
+
+interface CaseStudyGuidelines {
+  question: string;
+  analyse: string;
+  qqcoqp: string;
+  delambre_activity: string;
+  proof_reminder: string;
+  intro: {
+    terms: string;
+    reformulation: string;
+    plan_part1: string;
+    plan_part2: string;
+  };
+  conclusion: {
+    description: string;
+    explanation: string;
+    opening: string;
+  };
 }
 
 interface CaseStudyDetail {
@@ -44,6 +64,7 @@ interface CaseStudyDetail {
   default_zoom: number;
   coordinates: [number, number];
   layout?: CaseStudyLayout;
+  guidelines?: CaseStudyGuidelines;
   documents: CaseStudyDoc[];
 }
 
@@ -67,11 +88,12 @@ const SCALE_FILTERS = ["ALL", "E0", "E1", "E2", "E3"] as const;
 type ScaleFilter = (typeof SCALE_FILTERS)[number];
 
 const DEFAULT_LAYOUT: CaseStudyLayout = {
-  map_height_px: 460,
-  map_height_mm: 138,
-  print_font_pt: 9.0,
-  sheet2_font_pt: 9.6,
+  map_height_px: 450,
+  map_height_mm: 128,
+  print_font_pt: 8.7,
+  sheet2_font_pt: 8.6,
   sheet1_cols: "1.06fr 1.06fr 1fr",
+  sheet2_cols: "1fr 1fr 1.18fr",
 };
 
 function buildPageVars(layout?: CaseStudyLayout): React.CSSProperties {
@@ -82,6 +104,7 @@ function buildPageVars(layout?: CaseStudyLayout): React.CSSProperties {
     "--cs-print-font-pt": `${l.print_font_pt}pt`,
     "--cs-s2-font-pt": `${l.sheet2_font_pt}pt`,
     "--cs-s1-cols": l.sheet1_cols,
+    "--cs-s2-cols": l.sheet2_cols ?? "1fr 1fr 1.18fr",
   } as React.CSSProperties;
 }
 
@@ -284,6 +307,89 @@ const DocCard: React.FC<{ doc: CaseStudyDoc; dimmed: boolean }> = ({ doc, dimmed
   </article>
 );
 
+const GuidelinesPanel: React.FC<{ guidelines?: CaseStudyGuidelines }> = ({ guidelines }) => {
+  if (!guidelines) return null;
+  return (
+    <aside className="cs-guide-card" aria-label="Consignes guidées de l'étude de cas">
+      <header className="cs-guide-head">
+        <span className="cs-guide-badge">Consignes guidées · Élève</span>
+        <h3>Démarche, activité Delambre &amp; rédaction</h3>
+      </header>
+
+      <div className="cs-guide-step">
+        <h4>1. Analyser le sujet &amp; 2. Prélever les informations (QQCOQP)</h4>
+        <p>{guidelines.analyse}</p>
+        <p>{guidelines.qqcoqp}</p>
+      </div>
+
+      <div className="cs-guide-step cs-guide-delambre">
+        <h4>3. Activité sur le site Delambre</h4>
+        <p>{guidelines.delambre_activity}</p>
+        <p className="cs-guide-proof">{guidelines.proof_reminder}</p>
+      </div>
+
+      <div className="cs-guide-step">
+        <h4>4. Rédiger l'introduction</h4>
+        <table className="cs-guide-table">
+          <tbody>
+            <tr>
+              <th scope="row">Explication des termes</th>
+              <td>
+                <p>{guidelines.intro.terms}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Reformulation du sujet</th>
+              <td>
+                <p>{guidelines.intro.reformulation}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Annonce du plan</th>
+              <td>
+                <p>{guidelines.intro.plan_part1}</p>
+                <p>{guidelines.intro.plan_part2}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="cs-guide-step">
+        <h4>5. Rédiger la conclusion</h4>
+        <table className="cs-guide-table">
+          <tbody>
+            <tr>
+              <th scope="row">Bilan : description</th>
+              <td>
+                <p>{guidelines.conclusion.description}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bilan : explication</th>
+              <td>
+                <p>{guidelines.conclusion.explanation}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ouverture</th>
+              <td>
+                <p>{guidelines.conclusion.opening}</p>
+                <div className="cs-write-zone" aria-hidden="true" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  );
+};
+
 const BulkPrintBundle: React.FC<{
   items: Array<{ detail: CaseStudyDetail; snapshot: MapSnapshot }>;
 }> = ({ items }) => (
@@ -307,6 +413,11 @@ const BulkPrintBundle: React.FC<{
               </div>
               <h2>{detail.title}</h2>
               <p className="cs-sheet-subtitle">{detail.subtitle}</p>
+              {detail.guidelines && (
+                <p className="cs-question-banner">
+                  <strong>Problématique :</strong> {detail.guidelines.question}
+                </p>
+              )}
             </header>
 
             <div className="cs-sheet1-grid">
@@ -354,11 +465,14 @@ const BulkPrintBundle: React.FC<{
             <div className="cs-sheet2-grid">
               <div className="cs-col">
                 {docs[4] && <DocCard doc={docs[4]} dimmed={false} />}
-                {docs[6] && <DocCard doc={docs[6]} dimmed={false} />}
+                {docs[5] && <DocCard doc={docs[5]} dimmed={false} />}
               </div>
               <div className="cs-col">
-                {docs[5] && <DocCard doc={docs[5]} dimmed={false} />}
+                {docs[6] && <DocCard doc={docs[6]} dimmed={false} />}
                 {docs[7] && <DocCard doc={docs[7]} dimmed={false} />}
+              </div>
+              <div className="cs-col">
+                <GuidelinesPanel guidelines={detail.guidelines} />
               </div>
             </div>
           </div>
@@ -731,6 +845,11 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
           </div>
           <h2>{detail.title}</h2>
           <p className="cs-sheet-subtitle">{detail.subtitle}</p>
+          {detail.guidelines && (
+            <p className="cs-question-banner">
+              <strong>Problématique :</strong> {detail.guidelines.question}
+            </p>
+          )}
         </header>
 
         <div className="cs-sheet1-grid">
@@ -802,11 +921,14 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         <div className="cs-sheet2-grid">
           <div className="cs-col">
             {doc5 && <DocCard doc={doc5} dimmed={!matchesScale(doc5.scale, scaleFilter)} />}
-            {doc7 && <DocCard doc={doc7} dimmed={!matchesScale(doc7.scale, scaleFilter)} />}
+            {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
           </div>
           <div className="cs-col">
-            {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
+            {doc7 && <DocCard doc={doc7} dimmed={!matchesScale(doc7.scale, scaleFilter)} />}
             {doc8 && <DocCard doc={doc8} dimmed={!matchesScale(doc8.scale, scaleFilter)} />}
+          </div>
+          <div className="cs-col">
+            <GuidelinesPanel guidelines={detail.guidelines} />
           </div>
         </div>
       </div>

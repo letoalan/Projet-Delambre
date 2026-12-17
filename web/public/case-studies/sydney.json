@@ -95,10 +95,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 485,
-    "map_height_mm": 146,
-    "print_font_pt": 8.8,
-    "sheet2_font_pt": 9.7,
-    "sheet1_cols": "1.06fr 1.06fr 1.08fr"
+    "map_height_px": 475,
+    "map_height_mm": 136,
+    "print_font_pt": 8.6,
+    "sheet2_font_pt": 8.6,
+    "sheet1_cols": "1.06fr 1.06fr 1.08fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment les centres de données se concentrent-ils dans l'ouest de Sydney (Eastern Creek, Marsden Park) et quelles pressions spatiales en résultent sur l'eau et l'électricité ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Localiser Eastern Creek et Marsden Park sur la carte E2. Comparer les puissances des dossiers (612 et 504 MW) à la puissance E2. Lire le mix E1 et le stress hydrique. Ouvrir le dossier E3.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : concentration spatiale ; projet d'importance étatique ; poste électrique ; eau recyclée.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Une concentration dans l'ouest de Sydney : sites approuvés, grands projets, concentration locale. (doc. 1, 2, 7, 8)",
+      "plan_part2": "II. Des pressions sur l'eau et l'électricité : eau recyclée, prévisions de demande, cadre politique et rapport parlementaire. (doc. 3, 4, 5, 6)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un pôle où la planification est plus stricte (cas 3 ou 8)."
+    }
   }
 }

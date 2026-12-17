@@ -124,10 +124,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 465,
-    "map_height_mm": 140,
-    "print_font_pt": 9.0,
-    "sheet2_font_pt": 9.8,
-    "sheet1_cols": "1.06fr 1.06fr 1fr"
+    "map_height_px": 460,
+    "map_height_mm": 130,
+    "print_font_pt": 8.8,
+    "sheet2_font_pt": 8.7,
+    "sheet1_cols": "1.06fr 1.06fr 1fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment l'Irlande concentre-t-elle ses centres de données autour de Dublin, et quelles pressions cela exerce-t-il sur le réseau électrique et l'eau ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Rapprocher la part de 23 % du doc. 1 du mix électrique E1 irlandais. Lire la puissance E2. Ouvrir le dossier E3 (EIAR de Naas) et le comparer au doc. 5.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : concentration spatiale ; raccordement au réseau ; zone contrainte ; refroidissement.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Une concentration autour de Dublin : politique de raccordement, zones contraintes, zonage de Naas. (doc. 2, 3, 4, 5)",
+      "plan_part2": "II. Des pressions sur l'électricité et l'eau : part dans la consommation nationale, consommation d'eau, nuisances locales. (doc. 1, 6, 7, 8)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un autre pays où les centres de données pèsent lourd dans la consommation (cas 8)."
+    }
   }
 }

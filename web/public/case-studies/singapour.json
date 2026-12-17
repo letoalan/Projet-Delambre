@@ -134,10 +134,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 445,
-    "map_height_mm": 130,
-    "print_font_pt": 8.8,
-    "sheet2_font_pt": 9.4,
-    "sheet1_cols": "1.04fr 1.04fr 1.02fr"
+    "map_height_px": 435,
+    "map_height_mm": 120,
+    "print_font_pt": 8.6,
+    "sheet2_font_pt": 8.4,
+    "sheet1_cols": "1.04fr 1.04fr 1.02fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment un territoire exigu comme Singapour aménage-t-il l'accueil des centres de données, et que révèle son mix électrique sur leur empreinte ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Lire la barre de mix E1 et la comparer au tableau du doc. 5. Le palier E3 est verrouillé : lire la fiche « E3 non disponible : pourquoi » et formuler une hypothèse sur la raison.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : territoire exigu ; moratoire ; mix électrique ; efficacité hydrique.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Un aménagement contraint par le foncier : appels à candidatures, moratoire, feuille de route, parc de Jurong Island. (doc. 1, 3, 4, 7)",
+      "plan_part2": "II. Une empreinte révélée par le mix : part du gaz naturel et consommation d'eau par MWh. (doc. 5, 6)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un territoire à mix très différent (cas 6, France)."
+    }
   }
 }

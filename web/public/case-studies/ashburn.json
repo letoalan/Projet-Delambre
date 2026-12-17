@@ -95,10 +95,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 440,
-    "map_height_mm": 128,
-    "print_font_pt": 8.6,
-    "sheet2_font_pt": 9.4,
-    "sheet1_cols": "1fr 1fr 1.06fr"
+    "map_height_px": 430,
+    "map_height_mm": 118,
+    "print_font_pt": 8.4,
+    "sheet2_font_pt": 8.3,
+    "sheet1_cols": "1fr 1fr 1.06fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment l'urbanisation liée aux centres de données transforme-t-elle l'occupation du sol dans les comtés de Loudoun et de Prince William, et quelles consommations électriques et nuisances en résultent ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Comparer la carte du doc. 1 à la fiche E2 Delambre (puissance, densité de sites). Lire le mix électrique E1. Utiliser la visionneuse paysagère (groupes froid, emprise foncière). Ouvrir le dossier E3 de la zone.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : centre de données ; urbanisation ; occupation du sol (zonage) ; consommation électrique.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. L'urbanisation et l'occupation du sol : où s'implantent les centres de données, sur quels terrains, selon quel zonage ? (doc. 1, 4, 6, 7)",
+      "plan_part2": "II. Les besoins en électricité et les nuisances : quelles lignes, quelles consommations d'eau, quelles gênes pour les territoires voisins ? (doc. 3, 5, 8 ; et doc. 6 pour la production d'électricité sur site)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un autre pôle d'Amérique du Nord (cas 2) ou avec un pôle européen (cas 3 ou 4)."
+    }
   }
 }

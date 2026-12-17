@@ -94,10 +94,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 435,
-    "map_height_mm": 126,
-    "print_font_pt": 8.5,
-    "sheet2_font_pt": 9.3,
-    "sheet1_cols": "1fr 1fr 1.10fr"
+    "map_height_px": 425,
+    "map_height_mm": 116,
+    "print_font_pt": 8.3,
+    "sheet2_font_pt": 8.2,
+    "sheet1_cols": "1fr 1fr 1.10fr",
+    "sheet2_cols": "1.02fr 1.02fr 1.16fr"
+  },
+  "guidelines": {
+    "question": "Comment la Chine du Nord organise-t-elle ses grands pôles de centres de données, et que peut-on établir de leurs consommations d'énergie et d'eau malgré des données limitées ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Lire la mention « zone estimée, fiabilité réduite ». Lire la fiche « E3 non disponible » et le badge « non déterminable ». Lire le chantier Chine (modèle Qwen sur plusieurs régions).",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : pôle régional ; consommation d'électricité ; zone estimée ; données non déterminables.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Une organisation en grands pôles : localisation, rôle de Zhangjiakou, place de la Chine dans le monde. (doc. 5, 6 et documents de cadrage de la liasse)",
+      "plan_part2": "II. Des consommations connues et inconnues : ce que les sources établissent, ce qu'elles ne permettent pas d'établir. (doc. 5, 6 et documents de la liasse sur l'énergie et l'eau)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec une zone où les données sont mesurées (cas 3, Irlande)."
+    }
   }
 }

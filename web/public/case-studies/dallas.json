@@ -95,10 +95,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 470,
-    "map_height_mm": 142,
-    "print_font_pt": 9.0,
-    "sheet2_font_pt": 9.6,
-    "sheet1_cols": "1.08fr 1.08fr 0.98fr"
+    "map_height_px": 465,
+    "map_height_mm": 132,
+    "print_font_pt": 8.8,
+    "sheet2_font_pt": 8.6,
+    "sheet1_cols": "1.08fr 1.08fr 0.98fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Aux échelles de l'État, de l'agglomération et du site, comment les centres de données s'inscrivent-ils dans l'espace texan et mobilisent-ils eau et électricité ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Suivre l'emboîtement E1 → E2 sur le globe. Lire le mix E1 et le comparer au doc. 4. Le palier E3 est verrouillé : lire la fiche « E3 non disponible : pourquoi » et la rapprocher du doc. 1 (informations difficiles à trouver). Utiliser la visionneuse paysagère.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : échelle (E1, E2, E3) ; réseau ERCOT ; grande charge électrique ; ressource en eau.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Une implantation à plusieurs échelles : de la carte du Texas (doc. 1) à l'agglomération (doc. 3) et au site (doc. 5, 7). (doc. 1, 3, 5, 7)",
+      "plan_part2": "II. Des ressources mobilisées et un cadre de régulation : eau, électricité, loi et gestion du réseau. (doc. 2, 4, 6, 8)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer un réseau isolé (ERCOT) avec un réseau interconnecté (cas 3, 4 ou 5)."
+    }
   }
 }

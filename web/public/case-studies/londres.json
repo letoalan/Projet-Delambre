@@ -96,10 +96,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 465,
-    "map_height_mm": 138,
-    "print_font_pt": 8.9,
-    "sheet2_font_pt": 9.5,
-    "sheet1_cols": "1.05fr 1.05fr 1fr"
+    "map_height_px": 460,
+    "map_height_mm": 128,
+    "print_font_pt": 8.7,
+    "sheet2_font_pt": 8.4,
+    "sheet1_cols": "1.05fr 1.05fr 1fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment une ancienne zone industrielle de l'ouest de Londres est-elle devenue un pôle de centres de données, et avec quelles contraintes électriques et environnementales ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Utiliser la visionneuse paysagère de Slough. Lire le mix E1 et la puissance E2. Ouvrir le dossier E3 et le comparer au doc. 7 (groupes diesel).",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : zone industrielle ; zone de planification simplifiée ; capacité du réseau ; groupe électrogène.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Une reconversion de l'espace : héritage industriel, fibre optique, décisions d'aménagement. (doc. 1, 2, 4, 5)",
+      "plan_part2": "II. Des contraintes électriques et environnementales : eau, alimentation électrique, qualité de l'air, saturation du réseau. (doc. 3, 6, 7, 8)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec une autre reconversion d'espace (cas 5, Marseille)."
+    }
   }
 }

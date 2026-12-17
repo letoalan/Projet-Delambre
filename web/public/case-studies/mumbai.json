@@ -93,10 +93,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 445,
-    "map_height_mm": 130,
-    "print_font_pt": 8.7,
-    "sheet2_font_pt": 9.5,
-    "sheet1_cols": "1.02fr 1.02fr 1.04fr"
+    "map_height_px": 435,
+    "map_height_mm": 120,
+    "print_font_pt": 8.5,
+    "sheet2_font_pt": 8.4,
+    "sheet1_cols": "1.02fr 1.02fr 1.04fr",
+    "sheet2_cols": "1fr 1fr 1.18fr"
+  },
+  "guidelines": {
+    "question": "Comment la région de Mumbai est-elle aménagée en pôle numérique d'Asie, et quel est le coût énergétique et hydrique de cette croissance ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Lire le mix E1 et le rapprocher du doc. 7 (charbon). Lire l'indicateur de stress hydrique (WRI Aqueduct) et le rapprocher du doc. 8. Ouvrir le dossier E3.",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : pôle numérique ; atterrissement de câbles ; mix électrique ; stress hydrique.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Un pôle numérique aménagé : politique publique, câbles, parcs de centres de données, croissance des capacités. (doc. 1, 4, 5)",
+      "plan_part2": "II. Un coût énergétique et hydrique : consommation d'électricité, centrales à charbon, eau. (doc. 6, 7, 8)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un pôle asiatique plus contraint (cas 8) ou plus vaste (cas 10)."
+    }
   }
 }

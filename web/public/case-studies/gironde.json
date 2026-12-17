@@ -94,10 +94,29 @@
     }
   ],
   "layout": {
-    "map_height_px": 500,
-    "map_height_mm": 150,
-    "print_font_pt": 9.3,
-    "sheet2_font_pt": 10.0,
-    "sheet1_cols": "1.12fr 1.12fr 0.96fr"
+    "map_height_px": 490,
+    "map_height_mm": 140,
+    "print_font_pt": 9.1,
+    "sheet2_font_pt": 8.9,
+    "sheet1_cols": "1.12fr 1.12fr 0.96fr",
+    "sheet2_cols": "0.98fr 0.98fr 1.22fr"
+  },
+  "guidelines": {
+    "question": "Comment un projet logistique devient-il un projet de campus de centres de données en Gironde, et quels besoins en électricité et en eau annonce-t-il pour un territoire rural ?",
+    "analyse": "Je souligne les mots-clés et je repère le lieu. Je choisis les documents de la liasse pour chaque partie du plan.",
+    "qqcoqp": "Dans chaque document, je note la nature, l'auteur, la date, l'échelle (E0 à E3) et le type de point de vue. J'applique QQCOQP : Qui ? Quoi ? Où ? Comment ? Quand ? Pourquoi ? Je relève au moins un chiffre ou un fait précis par document.",
+    "delambre_activity": "Lire le mix électrique français (E1). Comparer 400 MW à la capacité E2. Ouvrir le dossier E3 et distinguer ce qui est déclaré de ce qui est mesuré (badges de preuve).",
+    "proof_reminder": "Je note pour chaque donnée relevée son badge de preuve (mesuré, déclaré, rapporté, modélisé, contexte, non déterminable) et je retiens que les indicateurs de contexte ne prouvent pas un effet local (« Contexte ≠ effet »).",
+    "intro": {
+      "terms": "Je définis : campus de centres de données ; zone d'activité ; changement d'affectation ; nappe profonde.",
+      "reformulation": "Je reformule le sujet avec mes mots et j'ajoute le contexte (localisation, échelle, enjeux).",
+      "plan_part1": "I. Un changement d'usage d'un terrain : du projet logistique au campus de centres de données. (doc. 1, 2, 3, 4)",
+      "plan_part2": "II. Des besoins annoncés pour un territoire rural : puissance, eau, nappes. (doc. 5, 6, 7)"
+    },
+    "conclusion": {
+      "description": "Je reprends ce que j'ai relevé dans les documents et sur Delambre (lieux, chiffres, échelles).",
+      "explanation": "J'explique les raisons de cette situation et ses effets sur l'espace, l'énergie et l'eau.",
+      "opening": "Comparer avec un territoire rural touché par le même phénomène (cas 1, comtés ruraux de Virginie)."
+    }
   }
 }
