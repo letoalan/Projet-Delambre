@@ -94,5 +94,12 @@
       ],
       "source": "Greater London Authority (GLA), avec SSEN et National Grid (NGET). « West London Electrical Capacity Constraints ». juillet 2022. Disponible sur : https://www.london.gov.uk/media/4975/download (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 465,
+    "map_height_mm": 138,
+    "print_font_pt": 8.9,
+    "sheet2_font_pt": 9.5,
+    "sheet1_cols": "1.05fr 1.05fr 1fr"
+  }
 }

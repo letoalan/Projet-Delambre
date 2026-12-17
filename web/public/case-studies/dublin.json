@@ -122,5 +122,12 @@
       ],
       "source": "Not Here Not Anywhere. « Data Centres – Not Here Not Anywhere ». s. d. Disponible sur : https://notherenotanywhere.com/campaigns/data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 465,
+    "map_height_mm": 140,
+    "print_font_pt": 9.0,
+    "sheet2_font_pt": 9.8,
+    "sheet1_cols": "1.06fr 1.06fr 1fr"
+  }
 }

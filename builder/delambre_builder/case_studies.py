@@ -489,14 +489,101 @@ CASE_STUDIES_PART1: list[dict[str, Any]] = [
 ]
 
 
+STUDY_LAYOUTS: dict[str, dict[str, Any]] = {
+    "ashburn": {
+        "map_height_px": 440,
+        "map_height_mm": 128,
+        "print_font_pt": 8.6,
+        "sheet2_font_pt": 9.4,
+        "sheet1_cols": "1fr 1fr 1.06fr",
+    },
+    "dallas": {
+        "map_height_px": 470,
+        "map_height_mm": 142,
+        "print_font_pt": 9.0,
+        "sheet2_font_pt": 9.6,
+        "sheet1_cols": "1.08fr 1.08fr 0.98fr",
+    },
+    "dublin": {
+        "map_height_px": 465,
+        "map_height_mm": 140,
+        "print_font_pt": 9.0,
+        "sheet2_font_pt": 9.8,
+        "sheet1_cols": "1.06fr 1.06fr 1fr",
+    },
+    "londres": {
+        "map_height_px": 465,
+        "map_height_mm": 138,
+        "print_font_pt": 8.9,
+        "sheet2_font_pt": 9.5,
+        "sheet1_cols": "1.05fr 1.05fr 1fr",
+    },
+    "marseille": {
+        "map_height_px": 510,
+        "map_height_mm": 154,
+        "print_font_pt": 9.3,
+        "sheet2_font_pt": 10.0,
+        "sheet1_cols": "1.14fr 1.14fr 0.94fr",
+    },
+    "gironde": {
+        "map_height_px": 500,
+        "map_height_mm": 150,
+        "print_font_pt": 9.3,
+        "sheet2_font_pt": 10.0,
+        "sheet1_cols": "1.12fr 1.12fr 0.96fr",
+    },
+    "mumbai": {
+        "map_height_px": 445,
+        "map_height_mm": 130,
+        "print_font_pt": 8.7,
+        "sheet2_font_pt": 9.5,
+        "sheet1_cols": "1.02fr 1.02fr 1.04fr",
+    },
+    "singapour": {
+        "map_height_px": 445,
+        "map_height_mm": 130,
+        "print_font_pt": 8.8,
+        "sheet2_font_pt": 9.4,
+        "sheet1_cols": "1.04fr 1.04fr 1.02fr",
+    },
+    "sydney": {
+        "map_height_px": 485,
+        "map_height_mm": 146,
+        "print_font_pt": 8.8,
+        "sheet2_font_pt": 9.7,
+        "sheet1_cols": "1.06fr 1.06fr 1.08fr",
+    },
+    "chine_nord": {
+        "map_height_px": 435,
+        "map_height_mm": 126,
+        "print_font_pt": 8.5,
+        "sheet2_font_pt": 9.3,
+        "sheet1_cols": "1fr 1fr 1.10fr",
+    },
+}
+
+
 def export_case_studies(part2: list[dict[str, Any]], out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     all_cases = CASE_STUDIES_PART1 + part2
     index_items = []
     for cs in all_cases:
         zid = cs["zone_id"]
+        enriched = {
+            **cs,
+            "layout": STUDY_LAYOUTS.get(
+                zid,
+                {
+                    "map_height_px": 460,
+                    "map_height_mm": 138,
+                    "print_font_pt": 9.0,
+                    "sheet2_font_pt": 9.6,
+                    "sheet1_cols": "1.06fr 1.06fr 1fr",
+                },
+            ),
+        }
         (out_dir / f"{zid}.json").write_text(
-            json.dumps(cs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(enriched, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         index_items.append(
             {

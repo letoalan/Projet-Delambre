@@ -93,5 +93,12 @@
       ],
       "source": "Abena Sekum Appiah-Ofori et Alondra Cobian, Piedmont Environmental Council (PEC). « Pause to Plan: Why Virginia Needs a Data Center Moratorium ». 24 juillet 2026. Disponible sur : https://storymaps.arcgis.com/stories/2ca49b7aee68490f819064475c88ed10 (consulté le 17 décembre 2026). Extrait traduit de l'anglais (unités converties en système métrique)."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 440,
+    "map_height_mm": 128,
+    "print_font_pt": 8.6,
+    "sheet2_font_pt": 9.4,
+    "sheet1_cols": "1fr 1fr 1.06fr"
+  }
 }

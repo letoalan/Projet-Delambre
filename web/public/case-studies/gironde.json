@@ -92,5 +92,12 @@
       ],
       "source": "Camille Michelland et Nathalie Pinard de Puyjoulon — France 3 Nouvelle-Aquitaine. « Pas encore sorti de terre, le projet de data center géant en Gironde inquiète déjà les habitants ». 13 juin 2026. Disponible sur : https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/pas-encore-sorti-de-terre-le-projet-de-data-center-geant-en-gironde-inquiete-deja-les-habitants-3367348.html (consulté le 17 décembre 2026)."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 500,
+    "map_height_mm": 150,
+    "print_font_pt": 9.3,
+    "sheet2_font_pt": 10.0,
+    "sheet1_cols": "1.12fr 1.12fr 0.96fr"
+  }
 }

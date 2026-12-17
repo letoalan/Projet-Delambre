@@ -93,5 +93,12 @@
       ],
       "source": "Damien Mestre — franceinfo / Radio France. « Data centers, paquebots géants... Au port de Marseille, le grand défi de l'électrification ». 7 décembre 2026. Disponible sur : https://www.franceinfo.fr/replay-radio/le-choix-franceinfo/la-bataille-de-l-electrification-a-marseille-port-autonome-et-data-centers-s-y-disputent-l-acces-a-l-electricite_8295332.html (consulté le 17 décembre 2026)."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 510,
+    "map_height_mm": 154,
+    "print_font_pt": 9.3,
+    "sheet2_font_pt": 10.0,
+    "sheet1_cols": "1.14fr 1.14fr 0.94fr"
+  }
 }

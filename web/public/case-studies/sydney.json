@@ -93,5 +93,12 @@
       ],
       "source": "City of Ryde Council. « Submission No 41 — Inquiry into Data Centres ». 26 mars 2026. Disponible sur : https://www.parliament.nsw.gov.au/lcdocs/submissions/94939/0041%20City%20of%20Ryde.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 485,
+    "map_height_mm": 146,
+    "print_font_pt": 8.8,
+    "sheet2_font_pt": 9.7,
+    "sheet1_cols": "1.06fr 1.06fr 1.08fr"
+  }
 }

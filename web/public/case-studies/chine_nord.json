@@ -92,5 +92,12 @@
       ],
       "source": "CWR. « China ICT running dry? The rise of AI & climate risks amplify existing water risks faced by thirsty data centres ». 24 avril 2024. Disponible sur : https://cwrrr.org/resources/analysis-reviews/china-ict-running-dry-the-rise-of-ai-climate-risks-amplify-existing-water-risks-faced-by-thirsty-data-centres/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 435,
+    "map_height_mm": 126,
+    "print_font_pt": 8.5,
+    "sheet2_font_pt": 9.3,
+    "sheet1_cols": "1fr 1fr 1.10fr"
+  }
 }

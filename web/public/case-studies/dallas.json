@@ -93,5 +93,12 @@
       ],
       "source": "ERCOT (présenté par Pablo Vegas, président-directeur général). « ERCOT Update — Senate Committee on Business & Commerce, April 1, 2026 ». 1er avril 2026. Disponible sur : https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 470,
+    "map_height_mm": 142,
+    "print_font_pt": 9.0,
+    "sheet2_font_pt": 9.6,
+    "sheet1_cols": "1.08fr 1.08fr 0.98fr"
+  }
 }

@@ -26,6 +26,14 @@ interface CaseStudyDoc {
   source: string;
 }
 
+interface CaseStudyLayout {
+  map_height_px: number;
+  map_height_mm: number;
+  print_font_pt: number;
+  sheet2_font_pt: number;
+  sheet1_cols: string;
+}
+
 interface CaseStudyDetail {
   number: number;
   zone_id: string;
@@ -33,6 +41,7 @@ interface CaseStudyDetail {
   subtitle: string;
   default_zoom: number;
   coordinates: [number, number];
+  layout?: CaseStudyLayout;
   documents: CaseStudyDoc[];
 }
 
@@ -320,9 +329,27 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const doc7 = docs[6];
   const doc8 = docs[7];
   const shortTitle = detail.title.replace(/^Les centres de données\s*:\s*/i, "");
+  const layout: CaseStudyLayout = detail.layout ?? {
+    map_height_px: 460,
+    map_height_mm: 138,
+    print_font_pt: 9.0,
+    sheet2_font_pt: 9.6,
+    sheet1_cols: "1.06fr 1.06fr 1fr",
+  };
+  const pageVars = {
+    "--cs-map-h-px": `${layout.map_height_px}px`,
+    "--cs-map-h-mm": `${layout.map_height_mm}mm`,
+    "--cs-print-font-pt": `${layout.print_font_pt}pt`,
+    "--cs-s2-font-pt": `${layout.sheet2_font_pt}pt`,
+    "--cs-s1-cols": layout.sheet1_cols,
+  } as React.CSSProperties;
 
   return (
-    <section className="cs-container cs-page" aria-label={`Étude de cas n°${detail.number}`}>
+    <section
+      className="cs-container cs-page"
+      style={pageVars}
+      aria-label={`Étude de cas n°${detail.number}`}
+    >
       {/* Barre d'outils écran (masquée à l'impression) */}
       <div className="cs-toolbar" role="toolbar" aria-label="Actions sur l'étude de cas">
         <div className="cs-toolbar-left">
@@ -396,7 +423,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
       </div>
 
       {/* =================================================================
-          FEUILLE 1 A3 PAYSAGE : En-tête + Carte interactive/figée + Docs 1–3
+          FEUILLE 1 A3 PAYSAGE : Carte panoramique (2 col.) + Docs 1–2 dessous + Docs 3–4 à droite
           ================================================================= */}
       <div className="cs-sheet cs-sheet-1">
         <header className="cs-sheet-header">
@@ -408,9 +435,9 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
           <p className="cs-sheet-subtitle">{detail.subtitle}</p>
         </header>
 
-        <div className="cs-grid-3">
-          {/* Colonne 1 : Carte interactive (écran) / Carte figée (impression) + Doc 1 */}
-          <div className="cs-col">
+        <div className="cs-sheet1-grid">
+          {/* Grande carte panoramique sur les colonnes 1 et 2 */}
+          <div className="cs-hero-map-slot">
             <div className="screen-only-map">
               <CaseStudyMap
                 ref={mapHandleRef}
@@ -442,24 +469,28 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
                   : `${detail.coordinates[1].toFixed(3)}°N, ${detail.coordinates[0].toFixed(3)}°E`}
               </figcaption>
             </figure>
+          </div>
 
+          {/* Colonne 1 sous la carte : Doc 1 */}
+          <div className="cs-s1-doc1">
             {doc1 && <DocCard doc={doc1} dimmed={!matchesScale(doc1.scale, scaleFilter)} />}
           </div>
 
-          {/* Colonne 2 : Doc 2 */}
-          <div className="cs-col">
+          {/* Colonne 2 sous la carte : Doc 2 */}
+          <div className="cs-s1-doc2">
             {doc2 && <DocCard doc={doc2} dimmed={!matchesScale(doc2.scale, scaleFilter)} />}
           </div>
 
-          {/* Colonne 3 : Doc 3 */}
-          <div className="cs-col">
+          {/* Colonne 3 pleine hauteur : Docs 3 & 4 */}
+          <div className="cs-col cs-s1-right-col">
             {doc3 && <DocCard doc={doc3} dimmed={!matchesScale(doc3.scale, scaleFilter)} />}
+            {doc4 && <DocCard doc={doc4} dimmed={!matchesScale(doc4.scale, scaleFilter)} />}
           </div>
         </div>
       </div>
 
       {/* =================================================================
-          FEUILLE 2 A3 PAYSAGE : En-tête suite + Docs 4–8
+          FEUILLE 2 A3 PAYSAGE : Grille équilibrée 2 × 2 (Docs 5 à 8)
           ================================================================= */}
       <div className="cs-sheet cs-sheet-2">
         <header className="cs-sheet-header cs-sheet-header-compact">
@@ -467,24 +498,16 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
             <span className="cs-sheet-badge">Étude de cas n°{detail.number} · Feuille 2/2 (suite)</span>
             <span className="cs-sheet-metric-tag">Projet Delambre · Géographie Seconde</span>
           </div>
-          <h2>{shortTitle} — documents complémentaires (4 à 8)</h2>
+          <h2>{shortTitle} — documents complémentaires (5 à 8)</h2>
         </header>
 
-        <div className="cs-grid-3">
-          {/* Colonne 1 : Docs 4 & 5 */}
+        <div className="cs-sheet2-grid">
           <div className="cs-col">
-            {doc4 && <DocCard doc={doc4} dimmed={!matchesScale(doc4.scale, scaleFilter)} />}
             {doc5 && <DocCard doc={doc5} dimmed={!matchesScale(doc5.scale, scaleFilter)} />}
-          </div>
-
-          {/* Colonne 2 : Docs 6 & 7 */}
-          <div className="cs-col">
-            {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
             {doc7 && <DocCard doc={doc7} dimmed={!matchesScale(doc7.scale, scaleFilter)} />}
           </div>
-
-          {/* Colonne 3 : Doc 8 */}
           <div className="cs-col">
+            {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
             {doc8 && <DocCard doc={doc8} dimmed={!matchesScale(doc8.scale, scaleFilter)} />}
           </div>
         </div>

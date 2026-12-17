@@ -132,5 +132,12 @@
       ],
       "source": "Urban Redevelopment Authority (URA). « A Green and Digital Future Economy ». 4 juin 2026. Disponible sur : https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/themes/enabling-sustainable-growth/a-green-and-digital-future-economy/ (consulté le 17 décembre 2026). Extrait traduit de l'anglais."
     }
-  ]
+  ],
+  "layout": {
+    "map_height_px": 445,
+    "map_height_mm": 130,
+    "print_font_pt": 8.8,
+    "sheet2_font_pt": 9.4,
+    "sheet1_cols": "1.04fr 1.04fr 1.02fr"
+  }
 }
