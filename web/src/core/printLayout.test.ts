@@ -71,4 +71,19 @@ describe("computePrintPlan — optimisation dynamique 1 × A3 ou 2 × A3", () =>
     });
     expect(light.sheet1.mapHeightMm).toBeGreaterThan(dense.sheet1.mapHeightMm);
   });
+
+  it("intègre une 2e carte et la photo de paysage dans le plan 2 × A3", () => {
+    const plan = computePrintPlan({
+      docs: makeDocs(6, 1100),
+      includeMap: true,
+      includeSecondMap: true,
+      includeLandscape: true,
+      includeGuidelines: true,
+      questionLength: 120,
+    });
+    expect(plan.pageCount).toBe(2);
+    expect(plan.secondMapPlacement).toBe("sheet2");
+    expect(plan.landscapePlacement).toBe("sheet2");
+    expect(plan.extraVisualHeightMm).toBeGreaterThanOrEqual(58);
+  });
 });

@@ -17,6 +17,8 @@ export interface PrintableDocInput {
 export interface PrintPlanInput {
   docs: PrintableDocInput[];
   includeMap: boolean;
+  includeSecondMap?: boolean;
+  includeLandscape?: boolean;
   includeGuidelines: boolean;
   questionLength: number;
 }
@@ -44,6 +46,10 @@ export interface PrintPlan {
   };
   /** Consignes placées en colonne 3 de Feuille 1 (cas 1 × A3) */
   guidelinesOnSheet1: boolean;
+  /** Emplacement des blocs visuels optionnels (2e carte & photo de paysage) */
+  secondMapPlacement: "none" | "sheet1" | "sheet2";
+  landscapePlacement: "none" | "sheet1" | "sheet2";
+  extraVisualHeightMm: number;
   /** Taille de police (pt) et hauteur des zones d'écriture (mm) des consignes */
   guideFontPt: number;
   writeZoneMm: number;
@@ -112,11 +118,26 @@ function balanceIntoColumns(
 }
 
 export function computePrintPlan(input: PrintPlanInput): PrintPlan {
-  const { docs, includeMap, includeGuidelines, questionLength } = input;
+  const {
+    docs,
+    includeMap,
+    includeSecondMap = false,
+    includeLandscape = false,
+    includeGuidelines,
+    questionLength,
+  } = input;
   const n = docs.length;
   const allIndices = docs.map((_, i) => i);
   const headerExtraMm = questionLength > 140 ? 4 : 0;
   const s1Avail = A3_USEFUL_H_MM - headerExtraMm;
+  const extraCount = (includeSecondMap ? 1 : 0) + (includeLandscape ? 1 : 0);
+  const extraReserveMm = extraCount * 84;
+  const extraLabel = [
+    includeSecondMap ? "+ 2ᵉ carte" : "",
+    includeLandscape ? "+ paysage" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   // =========================================================================
   // 1. TENTER UN FORMAT UNIQUE 1 × A3 PAYSAGE (du plus grand corps vers le plus compact)
@@ -127,13 +148,12 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
     // Cas 1A : Carte + Consignes + Docs sur 1 seule A3
     if (includeMap && includeGuidelines) {
       const [c1, c2] = balanceIntoColumns(docs, allIndices, [130, 130], fontPt);
-      const maxDocH = Math.max(
-        sumHeights(docs, c1, 130, fontPt),
-        sumHeights(docs, c2, 130, fontPt)
-      );
-      const availForMap = s1Avail - maxDocH - (n > 0 ? 7 : 4);
-      if (availForMap >= 96 && GUIDELINES_EST_MM <= s1Avail + 10) {
-        const mapMm = Math.min(185, Math.max(96, Math.round(availForMap)));
+      const h1 = sumHeights(docs, c1, 130, fontPt) + (includeSecondMap ? 82 : 0);
+      const h2 = sumHeights(docs, c2, 130, fontPt) + (includeLandscape ? 82 : 0);
+      const maxDocH = Math.max(h1, h2);
+      const availForMap = s1Avail - maxDocH - (n + extraCount > 0 ? 7 : 4);
+      if (availForMap >= 92 && GUIDELINES_EST_MM <= s1Avail + 10) {
+        const mapMm = Math.min(185, Math.max(92, Math.round(availForMap)));
         return {
           pageCount: 1,
           sheet1: {
@@ -147,16 +167,19 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
           },
           sheet2: { col1: [], col2: [], col3: [], colsTemplate: "1fr", fontPt, hasGuidelines: false },
           guidelinesOnSheet1: true,
+          secondMapPlacement: includeSecondMap ? "sheet1" : "none",
+          landscapePlacement: includeLandscape ? "sheet1" : "none",
+          extraVisualHeightMm: 76,
           guideFontPt: 7.4,
           writeZoneMm: 9.0,
-          summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""}, carte ${mapMm} mm + consignes, corps ${fontPt} pt)`,
+          summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""}, carte ${mapMm} mm ${extraLabel} + consignes, corps ${fontPt} pt)`,
         };
       }
     }
 
     // Cas 1B : Carte seule (sans consignes) + Docs sur 1 seule A3
     if (includeMap && !includeGuidelines) {
-      if (n <= 2) {
+      if (n <= 2 && extraCount === 0) {
         const c1 = n >= 1 ? [0] : [];
         const c2 = n >= 2 ? [1] : [];
         const maxDocH = Math.max(
@@ -179,22 +202,25 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
             },
             sheet2: { col1: [], col2: [], col3: [], colsTemplate: "1fr", fontPt, hasGuidelines: false },
             guidelinesOnSheet1: false,
+            secondMapPlacement: "none",
+            landscapePlacement: "none",
+            extraVisualHeightMm: 82,
             guideFontPt: 7.4,
             writeZoneMm: 9.0,
             summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""}, grande carte ${mapMm} mm, corps ${fontPt} pt)`,
           };
         }
       } else {
-        const c1 = [0];
-        const c2 = [1];
+        const c1 = n >= 1 ? [0] : [];
+        const c2 = n >= 2 ? [1] : [];
         const c3 = allIndices.slice(2);
         const h12 = Math.max(
           sumHeights(docs, c1, 134, fontPt),
           sumHeights(docs, c2, 134, fontPt)
         );
-        const h3 = sumHeights(docs, c3, 136, fontPt);
+        const h3 = sumHeights(docs, c3, 136, fontPt) + extraReserveMm;
         const availMap = s1Avail - h12 - 7;
-        if (availMap >= 98 && h3 <= s1Avail) {
+        if (availMap >= 96 && h3 <= s1Avail) {
           const mapMm = Math.min(165, Math.round(availMap));
           return {
             pageCount: 1,
@@ -209,21 +235,24 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
             },
             sheet2: { col1: [], col2: [], col3: [], colsTemplate: "1fr", fontPt, hasGuidelines: false },
             guidelinesOnSheet1: false,
+            secondMapPlacement: includeSecondMap ? "sheet1" : "none",
+            landscapePlacement: includeLandscape ? "sheet1" : "none",
+            extraVisualHeightMm: 78,
             guideFontPt: 7.4,
             writeZoneMm: 9.0,
-            summary: `1 × A3 optimisé (${n} docs, carte ${mapMm} mm, corps ${fontPt} pt)`,
+            summary: `1 × A3 optimisé (${n} docs, carte ${mapMm} mm ${extraLabel}, corps ${fontPt} pt)`,
           };
         }
       }
     }
 
-    // Cas 1C : Sans carte, avec ou sans consignes, sur 1 seule A3
+    // Cas 1C : Sans carte principale, avec ou sans consignes, sur 1 seule A3
     if (!includeMap) {
       if (includeGuidelines) {
         const [c1, c2] = balanceIntoColumns(docs, allIndices, [130, 130], fontPt);
         const maxH = Math.max(
-          sumHeights(docs, c1, 130, fontPt),
-          sumHeights(docs, c2, 130, fontPt)
+          sumHeights(docs, c1, 130, fontPt) + (includeSecondMap ? 84 : 0),
+          sumHeights(docs, c2, 130, fontPt) + (includeLandscape ? 84 : 0)
         );
         if (maxH <= s1Avail) {
           return {
@@ -239,16 +268,21 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
             },
             sheet2: { col1: [], col2: [], col3: [], colsTemplate: "1fr", fontPt, hasGuidelines: false },
             guidelinesOnSheet1: true,
+            secondMapPlacement: includeSecondMap ? "sheet1" : "none",
+            landscapePlacement: includeLandscape ? "sheet1" : "none",
+            extraVisualHeightMm: 80,
             guideFontPt: 7.5,
             writeZoneMm: 9.5,
-            summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""} + consignes, sans carte, corps ${fontPt} pt)`,
+            summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""} ${extraLabel} + consignes, corps ${fontPt} pt)`,
           };
         }
       } else {
-        const colCount = n <= 2 ? Math.max(1, n) : 3;
+        const colCount = n + extraCount <= 2 ? Math.max(1, n + extraCount) : 3;
         const widths = colCount === 1 ? [400] : colCount === 2 ? [198, 198] : [132, 132, 132];
         const cols = balanceIntoColumns(docs, allIndices, widths, fontPt);
-        const maxH = Math.max(...cols.map((c, idx) => sumHeights(docs, c, widths[idx], fontPt)));
+        const maxH =
+          Math.max(...cols.map((c, idx) => sumHeights(docs, c, widths[idx], fontPt))) +
+          (extraCount > 0 ? 84 : 0);
         if (maxH <= s1Avail) {
           return {
             pageCount: 1,
@@ -263,9 +297,12 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
             },
             sheet2: { col1: [], col2: [], col3: [], colsTemplate: "1fr", fontPt, hasGuidelines: false },
             guidelinesOnSheet1: false,
+            secondMapPlacement: includeSecondMap ? "sheet1" : "none",
+            landscapePlacement: includeLandscape ? "sheet1" : "none",
+            extraVisualHeightMm: 82,
             guideFontPt: 7.5,
             writeZoneMm: 9.5,
-            summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""}, sans carte, corps ${fontPt} pt)`,
+            summary: `1 × A3 optimisé (${n} doc${n > 1 ? "s" : ""} ${extraLabel}, corps ${fontPt} pt)`,
           };
         }
       }
@@ -275,13 +312,11 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
   // =========================================================================
   // 2. MODE 2 × A3 PAYSAGE ÉQUILIBRÉ (remplissage maximal Feuille 1 + Feuille 2)
   // =========================================================================
-  // Avec carte : placer 4 docs sur Feuille 1 (2 sous la carte + 2 en col. 3) dès qu'il y a >= 5 docs
-  // afin d'éviter toute colonne 3 à moitié vide !
   const s1Count = includeMap ? Math.min(4, Math.max(3, n - 2)) : Math.min(6, Math.ceil(n * 0.55));
   const s1Indices = allIndices.slice(0, s1Count);
   const s2Indices = allIndices.slice(s1Count);
 
-  // Calibrer Feuille 1 : maximiser la taille de police (jusqu'à 10.5 pt) ET la hauteur de carte (jusqu'à 155 mm)
+  // Calibrer Feuille 1
   let s1Font = 7.8;
   let s1MapMm = includeMap ? 120 : 0;
   let s1Col1: number[] = [];
@@ -324,19 +359,19 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
     }
   }
 
-  // Calibrer Feuille 2 : profiter de l'espace libre (jusqu'à 11.2 pt quand il reste 2–3 docs + consignes)
-  let s2Font = 8.0;
+  // Calibrer Feuille 2 (intègre la 2ᵉ carte et/ou le bloc Paysage en col 1 / col 2)
+  let s2Font = 7.6;
   let s2Col1: number[] = [];
   let s2Col2: number[] = [];
   let s2Col3: number[] = [];
   let s2ColsTemplate = includeGuidelines ? "1fr 1fr 1.2fr" : "1fr 1fr";
+  let extraVisualHeightMm = 76;
 
-  for (const fpt of [11.2, 10.6, 10.0, 9.4, 8.8, 8.4, 8.0, 7.6]) {
+  for (const fpt of [11.0, 10.2, 9.5, 8.8, 8.2, 7.7, 7.3, 7.0]) {
     if (includeGuidelines) {
-      // Si seulement 1 ou 2 docs sur Feuille 2 : 1 seule large colonne docs + 1 large colonne consignes !
-      if (s2Indices.length <= 2) {
+      if (s2Indices.length <= 2 && extraCount === 0) {
         const hSingle = sumHeights(docs, s2Indices, 200, fpt);
-        if (hSingle <= A3_SHEET2_H_MM || fpt === 7.6) {
+        if (hSingle <= A3_SHEET2_H_MM || fpt === 7.0) {
           s2Font = fpt;
           s2Col1 = s2Indices;
           s2Col2 = [];
@@ -346,27 +381,36 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
         }
       } else {
         const [c1, c2] = balanceIntoColumns(docs, s2Indices, [126, 126], fpt);
-        const maxH = Math.max(sumHeights(docs, c1, 126, fpt), sumHeights(docs, c2, 126, fpt));
-        if (maxH <= A3_SHEET2_H_MM || fpt === 7.6) {
+        const h1 = sumHeights(docs, c1, 126, fpt) + (includeSecondMap ? 72 : 0);
+        const h2 = sumHeights(docs, c2, 126, fpt) + (includeLandscape ? 72 : 0);
+        const maxH = Math.max(h1, h2);
+        if (maxH <= A3_SHEET2_H_MM || fpt === 7.0) {
           s2Font = fpt;
           s2Col1 = c1;
           s2Col2 = c2;
           s2Col3 = [];
           s2ColsTemplate = "1fr 1fr 1.22fr";
+          const spare = Math.max(0, A3_SHEET2_H_MM - Math.max(sumHeights(docs, c1, 126, fpt), sumHeights(docs, c2, 126, fpt)));
+          extraVisualHeightMm = Math.max(58, Math.min(96, Math.round(spare - 6)));
           break;
         }
       }
     } else {
-      const colCount = s2Indices.length <= 2 ? Math.max(1, s2Indices.length) : 3;
+      const colCount = s2Indices.length + extraCount <= 2 ? Math.max(1, s2Indices.length + extraCount) : 3;
       const widths = colCount === 1 ? [400] : colCount === 2 ? [198, 198] : [132, 132, 132];
       const cols = balanceIntoColumns(docs, s2Indices, widths, fpt);
-      const maxH = Math.max(...cols.map((c, idx) => sumHeights(docs, c, widths[idx], fpt)));
-      if (maxH <= A3_SHEET2_H_MM || fpt === 7.6) {
+      const maxH = Math.max(
+        sumHeights(docs, cols[0] ?? [], widths[0], fpt) + (includeSecondMap ? 78 : 0),
+        sumHeights(docs, cols[1] ?? [], widths[1] ?? widths[0], fpt) + (includeLandscape ? 78 : 0),
+        sumHeights(docs, cols[2] ?? [], widths[2] ?? widths[0], fpt)
+      );
+      if (maxH <= A3_SHEET2_H_MM || fpt === 7.0) {
         s2Font = fpt;
         s2Col1 = cols[0] ?? [];
         s2Col2 = cols[1] ?? [];
         s2Col3 = cols[2] ?? [];
         s2ColsTemplate = colCount === 1 ? "1fr" : colCount === 2 ? "1fr 1fr" : "1fr 1fr 1fr";
+        extraVisualHeightMm = 82;
         break;
       }
     }
@@ -392,10 +436,13 @@ export function computePrintPlan(input: PrintPlanInput): PrintPlan {
       hasGuidelines: includeGuidelines,
     },
     guidelinesOnSheet1: false,
-    guideFontPt: s2Indices.length <= 2 ? 7.8 : 7.0,
-    writeZoneMm: s2Indices.length <= 2 ? 10.5 : 8.5,
+    secondMapPlacement: includeSecondMap ? "sheet2" : "none",
+    landscapePlacement: includeLandscape ? "sheet2" : "none",
+    extraVisualHeightMm,
+    guideFontPt: s2Indices.length <= 2 && extraCount === 0 ? 7.8 : 7.0,
+    writeZoneMm: s2Indices.length <= 2 && extraCount === 0 ? 10.5 : 8.5,
     summary: `2 × A3 optimisé (${n} docs${includeMap ? `, carte ${s1MapMm} mm` : ""}${
-      includeGuidelines ? " + consignes" : ""
-    }, F1 ${s1Font} pt / F2 ${s2Font} pt)`,
+      extraLabel ? ` ${extraLabel}` : ""
+    }${includeGuidelines ? " + consignes" : ""}, F1 ${s1Font} pt / F2 ${s2Font} pt)`,
   };
 }

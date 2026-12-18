@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import { computePrintPlan } from "../../core/printLayout";
+import type { ZoneContext } from "../../core/schemas";
+import { loadZoneContext } from "../../services/dataLoader";
 import { useDelambreStore, type BasemapId } from "../store";
 import { BASEMAP_OPTIONS, buildBasemapStyle } from "../../services/basemaps";
 import { CaseStudyMap, type CaseStudyMapHandle } from "./CaseStudyMap";
@@ -311,6 +313,54 @@ const DocCard: React.FC<{ doc: CaseStudyDoc; dimmed: boolean }> = ({ doc, dimmed
   </article>
 );
 
+const LandscapeCard: React.FC<{
+  zoneTitle: string;
+  media: NonNullable<ZoneContext["media"]>;
+}> = ({ zoneTitle, media }) => {
+  if (!media.available || !media.url) return null;
+  const annotations = media.annotations ?? [];
+  return (
+    <figure className="cs-landscape-card" aria-label={`Analyse paysagère : ${zoneTitle}`}>
+      <div className="cs-landscape-head">
+        <span className="cs-doc-num">Paysage</span>
+        <span className="cs-doc-scale-badge">
+          {media.view_type === "aerienne" ? "Vue aérienne" : "Vue au sol"} · {media.date ?? ""}
+        </span>
+      </div>
+      <div className="cs-landscape-stage">
+        <img src={media.url} alt={media.caption ?? zoneTitle} className="cs-landscape-img" />
+        {annotations.map((ann, idx) => (
+          <span
+            key={ann.id}
+            className="cs-landscape-pin"
+            style={{ left: `${ann.x_pct}%`, top: `${ann.y_pct}%` }}
+            title={`${idx + 1}. ${ann.label}`}
+          >
+            {idx + 1}
+          </span>
+        ))}
+      </div>
+      <figcaption className="cs-landscape-caption">
+        <p className="cs-landscape-title">
+          <strong>{media.caption}</strong>
+        </p>
+        {annotations.length > 0 && (
+          <ol className="cs-landscape-clues">
+            {annotations.map((ann) => (
+              <li key={ann.id}>
+                <strong>{ann.label} :</strong> {ann.clue_prompt}
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="cs-landscape-credit">
+          Crédit : {media.credit} ({media.license})
+        </p>
+      </figcaption>
+    </figure>
+  );
+};
+
 const GuidelinesPanel: React.FC<{ guidelines?: CaseStudyGuidelines }> = ({ guidelines }) => {
   if (!guidelines) return null;
   return (
@@ -502,14 +552,20 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     snapshot: MapSnapshot;
   }> | null>(null);
 
-  // Mode Enseignant : sélection des documents cibles + éditeur de sujet & consignes
+  // Mode Enseignant : sélection des documents cibles + 2e carte + photo paysage + éditeur de sujet
   const [teacherOpen, setTeacherOpen] = useState(false);
   const [selectedDocNums, setSelectedDocNums] = useState<number[]>([]);
   const [includeMap, setIncludeMap] = useState(true);
+  const [includeSecondMap, setIncludeSecondMap] = useState(false);
+  const [secondBasemap, setSecondBasemap] = useState<BasemapId>("osm");
+  const [printSnapshot2, setPrintSnapshot2] = useState<MapSnapshot | null>(null);
+  const [includeLandscape, setIncludeLandscape] = useState(false);
+  const [zoneContext, setZoneContext] = useState<ZoneContext | null>(null);
   const [includeGuidelines, setIncludeGuidelines] = useState(true);
   const [customGuidelines, setCustomGuidelines] = useState<CaseStudyGuidelines | undefined>(undefined);
 
   const mapHandleRef = useRef<CaseStudyMapHandle | null>(null);
+  const map2HandleRef = useRef<CaseStudyMapHandle | null>(null);
 
   // Nettoyer le bundle d'impression des 10 études après la fermeture de la boîte d'impression
   useEffect(() => {
@@ -559,19 +615,27 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     setLoading(true);
     setError(null);
     setPrintSnapshot(null);
+    setPrintSnapshot2(null);
     setScaleFilter("ALL");
     setMobileSection("map");
+    setZoneContext(null);
 
-    fetch(`${BASE}case-studies/${zoneId}.json`)
-      .then((res) => {
+    Promise.all([
+      fetch(`${BASE}case-studies/${zoneId}.json`).then((res) => {
         if (!res.ok) throw new Error(`Étude de cas « ${zoneId} » introuvable (HTTP ${res.status})`);
-        return res.json();
-      })
-      .then((json: CaseStudyDetail) => {
+        return res.json() as Promise<CaseStudyDetail>;
+      }),
+      loadZoneContext(zoneId).catch(() => null),
+    ])
+      .then(([json, ctx]) => {
         if (!cancelled) {
           setDetail(json);
+          setZoneContext(ctx);
           setSelectedDocNums(json.documents.map((d) => d.num));
           setIncludeMap(true);
+          setIncludeSecondMap(false);
+          setSecondBasemap(basemap === "osm" ? "esri_hybrid" : "osm");
+          setIncludeLandscape(false);
           setIncludeGuidelines(Boolean(json.guidelines));
           setCustomGuidelines(json.guidelines);
           setLoading(false);
@@ -590,25 +654,31 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
 
   const handleFreezeMap = () => {
     const snap = mapHandleRef.current?.captureSnapshot();
-    if (!snap) return;
-    setPrintSnapshot(snap);
-    setFreezeNotice(
-      `Carte figée : ${snap.basemapLabel} · zoom ${snap.zoom.toFixed(1)} (${snap.center[1]}°N, ${snap.center[0]}°E)`
-    );
+    const snap2 = includeSecondMap ? map2HandleRef.current?.captureSnapshot() : null;
+    if (snap) setPrintSnapshot(snap);
+    if (snap2) setPrintSnapshot2(snap2);
+    if (!snap && !snap2) return;
+    const msg1 = snap
+      ? `Carte 1 : ${snap.basemapLabel} · zoom ${snap.zoom.toFixed(1)}`
+      : "";
+    const msg2 = snap2
+      ? ` · Carte 2 : ${snap2.basemapLabel} · zoom ${snap2.zoom.toFixed(1)}`
+      : "";
+    setFreezeNotice(`Carte(s) figée(s) — ${msg1}${msg2}`);
     window.setTimeout(() => setFreezeNotice(null), 5000);
   };
 
   const handlePrintA3 = () => {
     setBulkItems(null);
     const snap = mapHandleRef.current?.captureSnapshot();
-    if (snap) {
-      setPrintSnapshot(snap);
-    }
-    // Laisser un cycle de rendu pour monter l'image figée avant window.print()
+    const snap2 = includeSecondMap ? map2HandleRef.current?.captureSnapshot() : null;
+    if (snap) setPrintSnapshot(snap);
+    if (snap2) setPrintSnapshot2(snap2);
+    // Laisser un cycle de rendu pour monter la ou les images figées avant window.print()
     requestAnimationFrame(() => {
       window.setTimeout(() => {
         window.print();
-      }, 120);
+      }, 140);
     });
   };
 
@@ -660,15 +730,19 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
 
   const effectiveGuidelines = customGuidelines ?? detail?.guidelines;
 
+  const hasLandscapePhoto = Boolean(zoneContext?.media?.available && zoneContext.media.url);
+
   const printPlan = useMemo(
     () =>
       computePrintPlan({
         docs: activeDocs,
         includeMap,
+        includeSecondMap,
+        includeLandscape: includeLandscape && hasLandscapePhoto,
         includeGuidelines: includeGuidelines && Boolean(effectiveGuidelines),
         questionLength: effectiveGuidelines?.question.length ?? 0,
       }),
-    [activeDocs, includeMap, includeGuidelines, effectiveGuidelines]
+    [activeDocs, includeMap, includeSecondMap, includeLandscape, hasLandscapePhoto, includeGuidelines, effectiveGuidelines]
   );
 
   const toggleDocNum = (num: number) => {
@@ -681,6 +755,8 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     if (!detail) return;
     setSelectedDocNums(detail.documents.map((d) => d.num));
     setIncludeMap(true);
+    setIncludeSecondMap(false);
+    setIncludeLandscape(false);
     setIncludeGuidelines(Boolean(detail.guidelines));
     setCustomGuidelines(detail.guidelines);
   };
@@ -813,6 +889,7 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const dynamicVars = {
     "--cs-map-h-px": `${detail.layout?.map_height_px ?? 450}px`,
     "--cs-map-h-mm": `${printPlan.sheet1.mapHeightMm}mm`,
+    "--cs-extra-vis-mm": `${printPlan.extraVisualHeightMm}mm`,
     "--cs-print-font-pt": `${printPlan.sheet1.fontPt}pt`,
     "--cs-s2-font-pt": `${printPlan.sheet2.fontPt}pt`,
     "--cs-s1-cols": printPlan.sheet1.colsTemplate,
@@ -824,8 +901,54 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   const isCustomised =
     activeDocs.length !== detail.documents.length ||
     !includeMap ||
+    includeSecondMap ||
+    includeLandscape ||
     includeGuidelines !== Boolean(detail.guidelines) ||
     customGuidelines?.question !== detail.guidelines?.question;
+
+  const secondMapBlock = includeSecondMap ? (
+    <div className="cs-extra-map-card">
+      <div className="cs-landscape-head">
+        <span className="cs-doc-num">Carte 2</span>
+        <span className="cs-doc-scale-badge">Changement d'échelle / autre tuile</span>
+      </div>
+      <div className="screen-only-map cs-second-map-wrap">
+        <CaseStudyMap
+          ref={map2HandleRef}
+          zoneName={`${detail.title} (carte 2)`}
+          coordinates={detail.coordinates}
+          defaultZoom={Math.max(4, detail.default_zoom - 3)}
+          basemap={secondBasemap}
+          onChangeBasemap={setSecondBasemap}
+        />
+      </div>
+      <figure className="print-map-figure">
+        {printSnapshot2?.dataUrl ? (
+          <img
+            src={printSnapshot2.dataUrl}
+            alt={`Carte 2 figée de ${shortTitle}`}
+            className="print-extra-map-img"
+          />
+        ) : (
+          <div className="print-map-fallback">
+            Carte 2 : {shortTitle} ({detail.coordinates[1].toFixed(3)}°N,{" "}
+            {detail.coordinates[0].toFixed(3)}°E)
+          </div>
+        )}
+        <figcaption className="print-map-caption">
+          <strong>Carte 2 (▲ N)</strong> —{" "}
+          {printSnapshot2
+            ? `${printSnapshot2.basemapLabel} · zoom ${printSnapshot2.zoom} · ${printSnapshot2.attribution}`
+            : "Cadrage secondaire"}
+        </figcaption>
+      </figure>
+    </div>
+  ) : null;
+
+  const landscapeBlock =
+    includeLandscape && hasLandscapePhoto && zoneContext?.media ? (
+      <LandscapeCard zoneTitle={shortTitle} media={zoneContext.media} />
+    ) : null;
 
   const s1Col1Docs = printPlan.sheet1.col1.map((i) => docs[i]).filter(Boolean);
   const s1Col2Docs = printPlan.sheet1.col2.map((i) => docs[i]).filter(Boolean);
@@ -961,7 +1084,34 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
                     checked={includeMap}
                     onChange={(e) => setIncludeMap(e.target.checked)}
                   />
-                  <span>🗺️ Inclure la carte interactive / figée</span>
+                  <span>🗺️ Inclure la carte principale</span>
+                </label>
+                <label className="cs-check-pill">
+                  <input
+                    type="checkbox"
+                    checked={includeSecondMap}
+                    onChange={(e) => setIncludeSecondMap(e.target.checked)}
+                  />
+                  <span>🗺️ Ajouter une carte supplémentaire</span>
+                </label>
+                <label
+                  className={hasLandscapePhoto ? "cs-check-pill" : "cs-check-pill is-disabled"}
+                  title={
+                    hasLandscapePhoto
+                      ? "Ajoute la photo réelle annotée issue de l'interface Globe 3D"
+                      : "Aucune photographie locale vérifiée disponible pour cette zone"
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    disabled={!hasLandscapePhoto}
+                    checked={includeLandscape && hasLandscapePhoto}
+                    onChange={(e) => setIncludeLandscape(e.target.checked)}
+                  />
+                  <span>
+                    📷 Paysage (photo Globe 3D)
+                    {!hasLandscapePhoto ? " — indisponible" : ""}
+                  </span>
                 </label>
                 {effectiveGuidelines && (
                   <label className="cs-check-pill">
@@ -1196,19 +1346,21 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
             </div>
           )}
 
-          {s1Col1Docs.length > 0 && (
+          {(s1Col1Docs.length > 0 || printPlan.secondMapPlacement === "sheet1") && (
             <div className="cs-col cs-s1-doc1">
               {s1Col1Docs.map((d) => (
                 <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
               ))}
+              {printPlan.secondMapPlacement === "sheet1" && secondMapBlock}
             </div>
           )}
 
-          {s1Col2Docs.length > 0 && (
+          {(s1Col2Docs.length > 0 || printPlan.landscapePlacement === "sheet1") && (
             <div className="cs-col cs-s1-doc2">
               {s1Col2Docs.map((d) => (
                 <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
               ))}
+              {printPlan.landscapePlacement === "sheet1" && landscapeBlock}
             </div>
           )}
 
@@ -1245,15 +1397,17 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
           </header>
 
           <div className="cs-sheet2-grid">
-            {s2Col1Docs.length > 0 && (
+            {(s2Col1Docs.length > 0 || printPlan.secondMapPlacement === "sheet2") && (
               <div className="cs-col cs-s2-docs-col">
+                {printPlan.secondMapPlacement === "sheet2" && secondMapBlock}
                 {s2Col1Docs.map((d) => (
                   <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
                 ))}
               </div>
             )}
-            {s2Col2Docs.length > 0 && (
+            {(s2Col2Docs.length > 0 || printPlan.landscapePlacement === "sheet2") && (
               <div className="cs-col cs-s2-docs-col">
+                {printPlan.landscapePlacement === "sheet2" && landscapeBlock}
                 {s2Col2Docs.map((d) => (
                   <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
                 ))}
