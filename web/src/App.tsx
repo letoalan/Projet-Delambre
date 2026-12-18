@@ -28,6 +28,9 @@ const BenchmarkView = lazy(() =>
 const CaseStudyPage = lazy(() =>
   import("./app/components/CaseStudyPage").then((m) => ({ default: m.CaseStudyPage }))
 );
+const MethodologyView = lazy(() =>
+  import("./app/components/MethodologyView").then((m) => ({ default: m.MethodologyView }))
+);
 
 export const App: React.FC = () => {
   const {
@@ -262,6 +265,18 @@ export const App: React.FC = () => {
             Études de cas (10)
           </button>
 
+          <button
+            type="button"
+            className={viewMode === "methodology" ? "tab-btn active" : "tab-btn"}
+            onClick={() => {
+              setViewMode("methodology");
+              setScenariosMenuOpen(false);
+            }}
+            aria-pressed={viewMode === "methodology"}
+          >
+            Méthode &amp; Sources
+          </button>
+
           <div className="dropdown-wrap">
             <button
               type="button"
@@ -418,7 +433,7 @@ export const App: React.FC = () => {
         className={[
           "workspace-grid",
           `mobile-tab-${mobileTab}`,
-          viewMode === "case_studies" ? "is-case-study-mode" : "",
+          viewMode === "case_studies" || viewMode === "methodology" ? "is-case-study-mode" : "",
           leftIsCollapsed ? "left-collapsed" : "",
           rightIsCollapsed ? "right-collapsed" : "",
         ]
@@ -470,6 +485,15 @@ export const App: React.FC = () => {
                   onClick={() => openCaseStudy(null)}
                 >
                   Études de cas (10)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "methodology"}
+                  className={viewMode === "methodology" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => setViewMode("methodology")}
+                >
+                  Méthode &amp; Sources
                 </button>
                 <button
                   type="button"
@@ -578,6 +602,19 @@ export const App: React.FC = () => {
                   setViewMode("globe");
                   setMobileTab("map");
                 }}
+              />
+            )}
+            {viewMode === "methodology" && currentUsage && currentModel && (
+              <MethodologyView
+                dataset={dataset}
+                usage={currentUsage}
+                model={currentModel}
+                contextMultiplier={contextMultiplier}
+                weightMode={weightMode}
+                zoneWeights={zoneWeights}
+                activeZone={activeZone}
+                activeCalc={perZone[activeZone.id]}
+                weighted={weighted}
               />
             )}
           </Suspense>

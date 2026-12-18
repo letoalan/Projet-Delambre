@@ -3,7 +3,13 @@ import { normalizeWeightsWithEdit, type VarianceShares } from "../core/calc";
 import type { ScaleId } from "../core/schemas";
 import type { DelambreDataset } from "../services/dataLoader";
 
-export type MainViewMode = "globe" | "table" | "scenarios" | "benchmark" | "case_studies";
+export type MainViewMode =
+  | "globe"
+  | "table"
+  | "scenarios"
+  | "benchmark"
+  | "case_studies"
+  | "methodology";
 export type WeightMode = "sourced" | "manual";
 export type MobileTab = "map" | "params" | "docs" | "more";
 export type BasemapId = "sentinel2" | "esri_hybrid" | "esri_street" | "osm";
