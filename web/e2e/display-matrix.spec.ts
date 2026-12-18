@@ -35,7 +35,11 @@ test.describe("Matrice d'affichage universelle (8 formats)", () => {
       }));
       expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth + 2);
 
-      // 2. Contrôles spécifiques mobile vs desktop
+      // 2. Vérifier la landing page puis ouvrir le Globe 3D interactif
+      await expect(page.locator(".land-hero")).toBeVisible();
+      await page.locator(".land-cta-main").click();
+
+      // 3. Contrôles spécifiques mobile vs desktop sur le Globe 3D
       if (vp.isMobile) {
         await expect(page.locator(".mobile-bottom-nav")).toBeVisible();
         await expect(page.locator(".mobile-kpi-strip")).toBeVisible();
@@ -68,6 +72,7 @@ test.describe("Matrice d'affichage universelle (8 formats)", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 750 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator(".land-cta-main").click();
 
     const select = page.locator(".topbar .density-select");
     await expect(select).toBeVisible();

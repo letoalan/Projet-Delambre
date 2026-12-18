@@ -31,6 +31,9 @@ const CaseStudyPage = lazy(() =>
 const MethodologyView = lazy(() =>
   import("./app/components/MethodologyView").then((m) => ({ default: m.MethodologyView }))
 );
+const LandingPage = lazy(() =>
+  import("./app/components/LandingPage").then((m) => ({ default: m.LandingPage }))
+);
 
 export const App: React.FC = () => {
   const {
@@ -232,6 +235,17 @@ export const App: React.FC = () => {
         <nav className="mode-nav desktop-only" aria-label="Vues principales">
           <button
             type="button"
+            className={viewMode === "landing" ? "tab-btn active" : "tab-btn"}
+            onClick={() => {
+              setViewMode("landing");
+              setScenariosMenuOpen(false);
+            }}
+            aria-pressed={viewMode === "landing"}
+          >
+            Accueil
+          </button>
+          <button
+            type="button"
             className={viewMode === "globe" ? "tab-btn active" : "tab-btn"}
             onClick={() => {
               setViewMode("globe");
@@ -350,7 +364,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* Bandeau KPI mobile ultra-compact sur 1 ligne (dépliable au toucher) */}
-      {viewMode !== "case_studies" && (
+      {viewMode !== "case_studies" && viewMode !== "landing" && (
         <button
           type="button"
           className="mobile-only mobile-kpi-strip"
@@ -374,7 +388,7 @@ export const App: React.FC = () => {
       )}
 
       {/* Barre de KPI complète (toujours visible sur desktop, dépliable sur mobile) */}
-      {viewMode !== "case_studies" && (
+      {viewMode !== "case_studies" && viewMode !== "landing" && (
         <section
           className={mobileKpiExpanded ? "summary-bar is-mobile-open" : "summary-bar"}
           aria-label="Fourchettes pondérées globales"
@@ -433,7 +447,9 @@ export const App: React.FC = () => {
         className={[
           "workspace-grid",
           `mobile-tab-${mobileTab}`,
-          viewMode === "case_studies" || viewMode === "methodology" ? "is-case-study-mode" : "",
+          viewMode === "landing" || viewMode === "case_studies" || viewMode === "methodology"
+            ? "is-case-study-mode"
+            : "",
           leftIsCollapsed ? "left-collapsed" : "",
           rightIsCollapsed ? "right-collapsed" : "",
         ]
@@ -477,6 +493,15 @@ export const App: React.FC = () => {
           {mobileTab === "more" && (
             <div className="mobile-only mobile-more-bar">
               <div className="mobile-sub-tabs" role="tablist" aria-label="Autres vues">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "landing"}
+                  className={viewMode === "landing" ? "tab-btn active" : "tab-btn"}
+                  onClick={() => setViewMode("landing")}
+                >
+                  Accueil
+                </button>
                 <button
                   type="button"
                   role="tab"
@@ -560,6 +585,20 @@ export const App: React.FC = () => {
               </div>
             }
           >
+            {viewMode === "landing" && (
+              <LandingPage
+                zones={dataset.zones}
+                onLaunchGlobe={() => {
+                  setViewMode("globe");
+                  setMobileTab("map");
+                }}
+                onOpenCaseStudies={(zid) => openCaseStudy(zid ?? null)}
+                onOpenMethodology={() => {
+                  setViewMode("methodology");
+                  setMobileTab("more");
+                }}
+              />
+            )}
             {viewMode === "globe" && (
               <GlobeView
                 zones={dataset.zones}

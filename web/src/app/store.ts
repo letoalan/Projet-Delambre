@@ -4,6 +4,7 @@ import type { ScaleId } from "../core/schemas";
 import type { DelambreDataset } from "../services/dataLoader";
 
 export type MainViewMode =
+  | "landing"
   | "globe"
   | "table"
   | "scenarios"
@@ -122,7 +123,7 @@ export const useDelambreStore = create<DelambreState>((set) => ({
   activeZoneId: "ashburn",
   pinnedZoneId: null,
   activeScale: "E0",
-  viewMode: "globe",
+  viewMode: "landing",
   caseStudyZoneId: null,
   mobileTab: "map",
   basemap: "sentinel2",
