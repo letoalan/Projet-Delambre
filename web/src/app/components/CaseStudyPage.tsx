@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
+import { computePrintPlan } from "../../core/printLayout";
 import { useDelambreStore, type BasemapId } from "../store";
 import { BASEMAP_OPTIONS, buildBasemapStyle } from "../../services/basemaps";
 import { CaseStudyMap, type CaseStudyMapHandle } from "./CaseStudyMap";
@@ -501,6 +502,13 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     snapshot: MapSnapshot;
   }> | null>(null);
 
+  // Mode Enseignant : sélection des documents cibles + éditeur de sujet & consignes
+  const [teacherOpen, setTeacherOpen] = useState(false);
+  const [selectedDocNums, setSelectedDocNums] = useState<number[]>([]);
+  const [includeMap, setIncludeMap] = useState(true);
+  const [includeGuidelines, setIncludeGuidelines] = useState(true);
+  const [customGuidelines, setCustomGuidelines] = useState<CaseStudyGuidelines | undefined>(undefined);
+
   const mapHandleRef = useRef<CaseStudyMapHandle | null>(null);
 
   // Nettoyer le bundle d'impression des 10 études après la fermeture de la boîte d'impression
@@ -562,6 +570,10 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
       .then((json: CaseStudyDetail) => {
         if (!cancelled) {
           setDetail(json);
+          setSelectedDocNums(json.documents.map((d) => d.num));
+          setIncludeMap(true);
+          setIncludeGuidelines(Boolean(json.guidelines));
+          setCustomGuidelines(json.guidelines);
           setLoading(false);
         }
       })
@@ -639,6 +651,62 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         `Erreur lors de l'export des 10 études : ${err instanceof Error ? err.message : String(err)}`
       );
     }
+  };
+
+  const activeDocs = useMemo(() => {
+    if (!detail) return [];
+    return detail.documents.filter((d) => selectedDocNums.includes(d.num));
+  }, [detail, selectedDocNums]);
+
+  const effectiveGuidelines = customGuidelines ?? detail?.guidelines;
+
+  const printPlan = useMemo(
+    () =>
+      computePrintPlan({
+        docs: activeDocs,
+        includeMap,
+        includeGuidelines: includeGuidelines && Boolean(effectiveGuidelines),
+        questionLength: effectiveGuidelines?.question.length ?? 0,
+      }),
+    [activeDocs, includeMap, includeGuidelines, effectiveGuidelines]
+  );
+
+  const toggleDocNum = (num: number) => {
+    setSelectedDocNums((prev) =>
+      prev.includes(num) ? prev.filter((n) => n !== num) : [...prev, num].sort((a, b) => a - b)
+    );
+  };
+
+  const resetTeacherEdits = () => {
+    if (!detail) return;
+    setSelectedDocNums(detail.documents.map((d) => d.num));
+    setIncludeMap(true);
+    setIncludeGuidelines(Boolean(detail.guidelines));
+    setCustomGuidelines(detail.guidelines);
+  };
+
+  const updateGuidelineField = (patch: Partial<CaseStudyGuidelines>) => {
+    setCustomGuidelines((prev) => {
+      const base = prev ?? detail?.guidelines;
+      if (!base) return prev;
+      return { ...base, ...patch };
+    });
+  };
+
+  const updateIntroField = (patch: Partial<CaseStudyGuidelines["intro"]>) => {
+    setCustomGuidelines((prev) => {
+      const base = prev ?? detail?.guidelines;
+      if (!base) return prev;
+      return { ...base, intro: { ...base.intro, ...patch } };
+    });
+  };
+
+  const updateConclusionField = (patch: Partial<CaseStudyGuidelines["conclusion"]>) => {
+    setCustomGuidelines((prev) => {
+      const base = prev ?? detail?.guidelines;
+      if (!base) return prev;
+      return { ...base, conclusion: { ...base.conclusion, ...patch } };
+    });
   };
 
   if (loading) {
@@ -738,19 +806,31 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
   }
 
   // =========================================================================
-  // VUE DÉDIÉE D'UNE ÉTUDE DE CAS (2 FEUILLES A3 PAYSAGE)
+  // VUE DÉDIÉE D'UNE ÉTUDE DE CAS (1 × A3 OU 2 × A3 DYNAMIQUE)
   // =========================================================================
-  const docs = detail.documents;
-  const doc1 = docs[0];
-  const doc2 = docs[1];
-  const doc3 = docs[2];
-  const doc4 = docs[3];
-  const doc5 = docs[4];
-  const doc6 = docs[5];
-  const doc7 = docs[6];
-  const doc8 = docs[7];
+  const docs = activeDocs;
   const shortTitle = detail.title.replace(/^Les centres de données\s*:\s*/i, "");
-  const pageVars = buildPageVars(detail.layout);
+  const dynamicVars = {
+    "--cs-map-h-px": `${detail.layout?.map_height_px ?? 450}px`,
+    "--cs-map-h-mm": `${printPlan.sheet1.mapHeightMm}mm`,
+    "--cs-print-font-pt": `${printPlan.sheet1.fontPt}pt`,
+    "--cs-s2-font-pt": `${printPlan.sheet2.fontPt}pt`,
+    "--cs-s1-cols": printPlan.sheet1.colsTemplate,
+    "--cs-s2-cols": printPlan.sheet2.colsTemplate,
+  } as React.CSSProperties;
+
+  const isCustomised =
+    activeDocs.length !== detail.documents.length ||
+    !includeMap ||
+    includeGuidelines !== Boolean(detail.guidelines) ||
+    customGuidelines?.question !== detail.guidelines?.question;
+
+  const s1Col1Docs = printPlan.sheet1.col1.map((i) => docs[i]).filter(Boolean);
+  const s1Col2Docs = printPlan.sheet1.col2.map((i) => docs[i]).filter(Boolean);
+  const s1Col3Docs = printPlan.sheet1.col3.map((i) => docs[i]).filter(Boolean);
+  const s2Col1Docs = printPlan.sheet2.col1.map((i) => docs[i]).filter(Boolean);
+  const s2Col2Docs = printPlan.sheet2.col2.map((i) => docs[i]).filter(Boolean);
+  const s2Col3Docs = printPlan.sheet2.col3.map((i) => docs[i]).filter(Boolean);
 
   return (
     <section
@@ -758,11 +838,13 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         "cs-container",
         "cs-page",
         `cs-mobile-sec-${mobileSection}`,
+        printPlan.pageCount === 1 ? "cs-single-a3" : "",
+        !includeMap ? "cs-no-map" : "",
         bulkItems ? "is-bulk-printing" : "",
       ]
         .filter(Boolean)
         .join(" ")}
-      style={pageVars}
+      style={dynamicVars}
       aria-label={`Étude de cas n°${detail.number}`}
     >
       {/* Barre d'outils écran (masquée à l'impression) */}
@@ -800,6 +882,15 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
         <div className="cs-toolbar-right">
           <button
             type="button"
+            className={teacherOpen || isCustomised ? "btn-ghost is-accent" : "btn-ghost"}
+            onClick={() => setTeacherOpen((v) => !v)}
+            aria-expanded={teacherOpen}
+            title="Choisir les documents à imprimer et modifier le sujet (mode enseignant)"
+          >
+            ✏️ Personnaliser{isCustomised ? ` (${docs.length}/8)` : ""}
+          </button>
+          <button
+            type="button"
             className="btn-ghost cs-desktop-tool"
             disabled={Boolean(bulkBusy)}
             onClick={handlePrintAll10A3}
@@ -811,15 +902,178 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
             type="button"
             className="btn-ghost cs-desktop-tool"
             onClick={handleFreezeMap}
-            title="Capture le cadrage, le zoom et la tuile actuels pour l'impression 2 × A3"
+            title="Capture le cadrage, le zoom et la tuile actuels pour l'impression A3"
           >
             📸 Figer la carte
           </button>
           <button type="button" className="btn-primary" onClick={handlePrintA3}>
-            🖨️ <span className="cs-print-btn-long">Imprimer / Exporter en </span>2 × A3
+            🖨️ <span className="cs-print-btn-long">Imprimer / Exporter en </span>
+            {printPlan.pageCount} × A3
           </button>
         </div>
       </div>
+
+      {/* Panneau Enseignant : sélection des documents + éditeur de sujet + plan A3 dynamique */}
+      {teacherOpen && (
+        <section className="cs-teacher-panel" aria-label="Personnalisation enseignant du dossier A3">
+          <div className="cs-teacher-top">
+            <div>
+              <span className="cs-guide-badge">Mode enseignant · Édition &amp; mise en page auto</span>
+              <h3>Composer la fiche à imprimer ({printPlan.pageCount} × A3 paysage)</h3>
+            </div>
+            <div className="cs-teacher-plan-pill" role="status">
+              📐 {printPlan.summary}
+            </div>
+          </div>
+
+          <div className="cs-teacher-grid">
+            {/* Colonne gauche : sélection des documents + carte + consignes */}
+            <div className="cs-teacher-block">
+              <div className="cs-teacher-block-head">
+                <h4>1. Choisir les blocs et documents ({docs.length} / {detail.documents.length})</h4>
+                <div className="cs-teacher-quick-btns">
+                  <button
+                    type="button"
+                    className="chip-btn"
+                    onClick={() => setSelectedDocNums(detail.documents.map((d) => d.num))}
+                  >
+                    Tous (8)
+                  </button>
+                  <button
+                    type="button"
+                    className="chip-btn"
+                    onClick={() => setSelectedDocNums(detail.documents.slice(0, 4).map((d) => d.num))}
+                  >
+                    4 docs (1 × A3)
+                  </button>
+                  <button type="button" className="chip-btn" onClick={resetTeacherEdits}>
+                    ↺ Réinitialiser
+                  </button>
+                </div>
+              </div>
+
+              <div className="cs-teacher-toggles">
+                <label className="cs-check-pill">
+                  <input
+                    type="checkbox"
+                    checked={includeMap}
+                    onChange={(e) => setIncludeMap(e.target.checked)}
+                  />
+                  <span>🗺️ Inclure la carte interactive / figée</span>
+                </label>
+                {effectiveGuidelines && (
+                  <label className="cs-check-pill">
+                    <input
+                      type="checkbox"
+                      checked={includeGuidelines}
+                      onChange={(e) => setIncludeGuidelines(e.target.checked)}
+                    />
+                    <span>✏️ Inclure les consignes guidées</span>
+                  </label>
+                )}
+              </div>
+
+              <div className="cs-doc-checklist">
+                {detail.documents.map((d) => {
+                  const checked = selectedDocNums.includes(d.num);
+                  return (
+                    <label
+                      key={d.num}
+                      className={checked ? "cs-doc-check is-checked" : "cs-doc-check"}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleDocNum(d.num)}
+                      />
+                      <span className="cs-doc-check-num">Doc. {d.num}</span>
+                      <span className="cs-doc-check-title">{d.title}</span>
+                      <span className="cs-doc-scale-badge">{d.scale}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Colonne droite : éditeur de texte du sujet et des consignes */}
+            {effectiveGuidelines && (
+              <div className="cs-teacher-block">
+                <div className="cs-teacher-block-head">
+                  <h4>2. Éditeur de texte du sujet &amp; des consignes</h4>
+                  <button
+                    type="button"
+                    className="chip-btn"
+                    onClick={() => setCustomGuidelines(detail.guidelines)}
+                  >
+                    ↺ Texte d'origine
+                  </button>
+                </div>
+
+                <label className="cs-editor-field">
+                  <span>Problématique / Sujet affiché en tête de fiche :</span>
+                  <textarea
+                    rows={3}
+                    className="cs-textarea"
+                    value={effectiveGuidelines.question}
+                    onChange={(e) => updateGuidelineField({ question: e.target.value })}
+                  />
+                </label>
+
+                <details className="cs-editor-more">
+                  <summary>Modifier aussi les consignes guidées (activité, termes, plan, ouverture)</summary>
+                  <div className="cs-editor-subfields">
+                    <label className="cs-editor-field">
+                      <span>Activité sur le site Delambre :</span>
+                      <textarea
+                        rows={2}
+                        className="cs-textarea"
+                        value={effectiveGuidelines.delambre_activity}
+                        onChange={(e) => updateGuidelineField({ delambre_activity: e.target.value })}
+                      />
+                    </label>
+                    <label className="cs-editor-field">
+                      <span>Termes du sujet à définir :</span>
+                      <input
+                        type="text"
+                        className="cs-text-input"
+                        value={effectiveGuidelines.intro.terms}
+                        onChange={(e) => updateIntroField({ terms: e.target.value })}
+                      />
+                    </label>
+                    <label className="cs-editor-field">
+                      <span>Annonce du plan — Partie I :</span>
+                      <input
+                        type="text"
+                        className="cs-text-input"
+                        value={effectiveGuidelines.intro.plan_part1}
+                        onChange={(e) => updateIntroField({ plan_part1: e.target.value })}
+                      />
+                    </label>
+                    <label className="cs-editor-field">
+                      <span>Annonce du plan — Partie II :</span>
+                      <input
+                        type="text"
+                        className="cs-text-input"
+                        value={effectiveGuidelines.intro.plan_part2}
+                        onChange={(e) => updateIntroField({ plan_part2: e.target.value })}
+                      />
+                    </label>
+                    <label className="cs-editor-field">
+                      <span>Piste d'ouverture (conclusion) :</span>
+                      <input
+                        type="text"
+                        className="cs-text-input"
+                        value={effectiveGuidelines.conclusion.opening}
+                        onChange={(e) => updateConclusionField({ opening: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                </details>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Onglets dédiés smartphone (<= 820px) : Carte / 8 Docs / Consignes */}
       <nav className="cs-mobile-tabs" aria-label="Sections de l'étude de cas (mobile)">
@@ -884,103 +1138,140 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
       </div>
 
       {/* =================================================================
-          FEUILLE 1 A3 PAYSAGE : Carte panoramique (2 col.) + Docs 1–2 dessous + Docs 3–4 à droite
+          FEUILLE 1 A3 PAYSAGE (1/1 ou 1/2 selon l'algorithme d'optimisation)
           ================================================================= */}
       <div className="cs-sheet cs-sheet-1">
         <header className="cs-sheet-header">
           <div className="cs-sheet-title-row">
-            <span className="cs-sheet-badge">Étude de cas n°{detail.number} · Feuille 1/2</span>
+            <span className="cs-sheet-badge">
+              Étude de cas n°{detail.number} · Feuille 1/{printPlan.pageCount}
+            </span>
             <span className="cs-sheet-metric-tag">Unités converties en système métrique</span>
           </div>
           <h2>{detail.title}</h2>
           <p className="cs-sheet-subtitle">{detail.subtitle}</p>
-          {detail.guidelines && (
+          {effectiveGuidelines && (
             <p className="cs-question-banner">
-              <strong>Problématique :</strong> {detail.guidelines.question}
+              <strong>Problématique :</strong> {effectiveGuidelines.question}
             </p>
           )}
         </header>
 
         <div className="cs-sheet1-grid">
-          {/* Grande carte panoramique sur les colonnes 1 et 2 */}
-          <div className="cs-hero-map-slot">
-            <div className="screen-only-map">
-              <CaseStudyMap
-                ref={mapHandleRef}
-                zoneName={detail.title}
-                coordinates={detail.coordinates}
-                defaultZoom={detail.default_zoom}
-                basemap={basemap}
-                onChangeBasemap={setBasemap}
-              />
-            </div>
-
-            <figure className="print-map-figure">
-              {printSnapshot?.dataUrl ? (
-                <img
-                  src={printSnapshot.dataUrl}
-                  alt={`Carte figée de ${shortTitle} (${printSnapshot.basemapLabel}, zoom ${printSnapshot.zoom})`}
-                  className="print-map-img"
+          {includeMap && (
+            <div className="cs-hero-map-slot">
+              <div className="screen-only-map">
+                <CaseStudyMap
+                  ref={mapHandleRef}
+                  zoneName={detail.title}
+                  coordinates={detail.coordinates}
+                  defaultZoom={detail.default_zoom}
+                  basemap={basemap}
+                  onChangeBasemap={setBasemap}
                 />
-              ) : (
-                <div className="print-map-fallback">
-                  Carte de localisation : {shortTitle} ({detail.coordinates[1].toFixed(3)}°N,{" "}
-                  {detail.coordinates[0].toFixed(3)}°E)
-                </div>
+              </div>
+
+              <figure className="print-map-figure">
+                {printSnapshot?.dataUrl ? (
+                  <img
+                    src={printSnapshot.dataUrl}
+                    alt={`Carte figée de ${shortTitle} (${printSnapshot.basemapLabel}, zoom ${printSnapshot.zoom})`}
+                    className="print-map-img"
+                  />
+                ) : (
+                  <div className="print-map-fallback">
+                    Carte de localisation : {shortTitle} ({detail.coordinates[1].toFixed(3)}°N,{" "}
+                    {detail.coordinates[0].toFixed(3)}°E)
+                  </div>
+                )}
+                <figcaption className="print-map-caption">
+                  <strong>Repère cartographique (▲ N)</strong> —{" "}
+                  {printSnapshot
+                    ? `${printSnapshot.basemapLabel} · zoom ${printSnapshot.zoom} · centre ${printSnapshot.center[1]}°N, ${printSnapshot.center[0]}°E · ${printSnapshot.attribution}`
+                    : `${detail.coordinates[1].toFixed(3)}°N, ${detail.coordinates[0].toFixed(3)}°E`}
+                </figcaption>
+              </figure>
+            </div>
+          )}
+
+          {s1Col1Docs.length > 0 && (
+            <div className="cs-col cs-s1-doc1">
+              {s1Col1Docs.map((d) => (
+                <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+              ))}
+            </div>
+          )}
+
+          {s1Col2Docs.length > 0 && (
+            <div className="cs-col cs-s1-doc2">
+              {s1Col2Docs.map((d) => (
+                <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+              ))}
+            </div>
+          )}
+
+          {(s1Col3Docs.length > 0 || printPlan.guidelinesOnSheet1) && (
+            <div
+              className={
+                printPlan.guidelinesOnSheet1
+                  ? "cs-col cs-s1-right-col cs-s2-guide-col"
+                  : "cs-col cs-s1-right-col"
+              }
+            >
+              {s1Col3Docs.map((d) => (
+                <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+              ))}
+              {printPlan.guidelinesOnSheet1 && (
+                <GuidelinesPanel guidelines={effectiveGuidelines} />
               )}
-              <figcaption className="print-map-caption">
-                <strong>Repère cartographique (▲ N)</strong> —{" "}
-                {printSnapshot
-                  ? `${printSnapshot.basemapLabel} · zoom ${printSnapshot.zoom} · centre ${printSnapshot.center[1]}°N, ${printSnapshot.center[0]}°E · ${printSnapshot.attribution}`
-                  : `${detail.coordinates[1].toFixed(3)}°N, ${detail.coordinates[0].toFixed(3)}°E`}
-              </figcaption>
-            </figure>
-          </div>
-
-          {/* Colonne 1 sous la carte : Doc 1 */}
-          <div className="cs-s1-doc1">
-            {doc1 && <DocCard doc={doc1} dimmed={!matchesScale(doc1.scale, scaleFilter)} />}
-          </div>
-
-          {/* Colonne 2 sous la carte : Doc 2 */}
-          <div className="cs-s1-doc2">
-            {doc2 && <DocCard doc={doc2} dimmed={!matchesScale(doc2.scale, scaleFilter)} />}
-          </div>
-
-          {/* Colonne 3 pleine hauteur : Docs 3 & 4 */}
-          <div className="cs-col cs-s1-right-col">
-            {doc3 && <DocCard doc={doc3} dimmed={!matchesScale(doc3.scale, scaleFilter)} />}
-            {doc4 && <DocCard doc={doc4} dimmed={!matchesScale(doc4.scale, scaleFilter)} />}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* =================================================================
-          FEUILLE 2 A3 PAYSAGE : Grille équilibrée 2 × 2 (Docs 5 à 8)
+          FEUILLE 2 A3 PAYSAGE (rendue uniquement si pageCount === 2)
           ================================================================= */}
-      <div className="cs-sheet cs-sheet-2">
-        <header className="cs-sheet-header cs-sheet-header-compact">
-          <div className="cs-sheet-title-row">
-            <span className="cs-sheet-badge">Étude de cas n°{detail.number} · Feuille 2/2 (suite)</span>
-            <span className="cs-sheet-metric-tag">Projet Delambre · Géographie Seconde</span>
-          </div>
-          <h2>{shortTitle} — documents complémentaires (5 à 8)</h2>
-        </header>
+      {printPlan.pageCount === 2 && (
+        <div className="cs-sheet cs-sheet-2">
+          <header className="cs-sheet-header cs-sheet-header-compact">
+            <div className="cs-sheet-title-row">
+              <span className="cs-sheet-badge">Étude de cas n°{detail.number} · Feuille 2/2 (suite)</span>
+              <span className="cs-sheet-metric-tag">Projet Delambre · Géographie Seconde</span>
+            </div>
+            <h2>{shortTitle} — documents complémentaires &amp; consignes</h2>
+          </header>
 
-        <div className="cs-sheet2-grid">
-          <div className="cs-col cs-s2-docs-col">
-            {doc5 && <DocCard doc={doc5} dimmed={!matchesScale(doc5.scale, scaleFilter)} />}
-            {doc6 && <DocCard doc={doc6} dimmed={!matchesScale(doc6.scale, scaleFilter)} />}
-          </div>
-          <div className="cs-col cs-s2-docs-col">
-            {doc7 && <DocCard doc={doc7} dimmed={!matchesScale(doc7.scale, scaleFilter)} />}
-            {doc8 && <DocCard doc={doc8} dimmed={!matchesScale(doc8.scale, scaleFilter)} />}
-          </div>
-          <div className="cs-col cs-s2-guide-col">
-            <GuidelinesPanel guidelines={detail.guidelines} />
+          <div className="cs-sheet2-grid">
+            {s2Col1Docs.length > 0 && (
+              <div className="cs-col cs-s2-docs-col">
+                {s2Col1Docs.map((d) => (
+                  <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+                ))}
+              </div>
+            )}
+            {s2Col2Docs.length > 0 && (
+              <div className="cs-col cs-s2-docs-col">
+                {s2Col2Docs.map((d) => (
+                  <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+                ))}
+              </div>
+            )}
+            {s2Col3Docs.length > 0 && !printPlan.sheet2.hasGuidelines && (
+              <div className="cs-col cs-s2-docs-col">
+                {s2Col3Docs.map((d) => (
+                  <DocCard key={d.num} doc={d} dimmed={!matchesScale(d.scale, scaleFilter)} />
+                ))}
+              </div>
+            )}
+            {printPlan.sheet2.hasGuidelines && (
+              <div className="cs-col cs-s2-guide-col">
+                <GuidelinesPanel guidelines={effectiveGuidelines} />
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      )}
       {bulkItems && <BulkPrintBundle items={bulkItems} />}
     </section>
   );
