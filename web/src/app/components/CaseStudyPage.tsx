@@ -817,6 +817,8 @@ export const CaseStudyPage: React.FC<Props> = ({ zoneId, onSelectCase, onOpenOnG
     "--cs-s2-font-pt": `${printPlan.sheet2.fontPt}pt`,
     "--cs-s1-cols": printPlan.sheet1.colsTemplate,
     "--cs-s2-cols": printPlan.sheet2.colsTemplate,
+    "--cs-guide-font-pt": `${printPlan.guideFontPt}pt`,
+    "--cs-write-zone-mm": `${printPlan.writeZoneMm}mm`,
   } as React.CSSProperties;
 
   const isCustomised =

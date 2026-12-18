@@ -2538,7 +2538,7 @@ h3 {
   text-decoration: underline;
 }
 
-@media (max-width: 1200px) {
+@media screen and (max-width: 1200px) {
   .cs-sheet1-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2574,7 +2574,7 @@ h3 {
   }
 }
 
-@media (max-width: 820px) {
+@media screen and (max-width: 820px) {
   .cs-container {
     padding: 0.75rem 0.75rem 2rem;
   }
@@ -2772,8 +2772,12 @@ h3 {
   .cs-sheet2-grid {
     display: grid !important;
     grid-template-columns: var(--cs-s2-cols, 1fr 1fr 1.2fr) !important;
-    gap: 3.2mm !important;
+    gap: 3.5mm !important;
     align-items: start !important;
+  }
+
+  .cs-sheet2-grid > .cs-col:last-child {
+    grid-column: auto !important;
   }
 
   .cs-question-banner {
@@ -2823,29 +2827,29 @@ h3 {
 
   .cs-guide-step p {
     color: #0f172a !important;
-    font-size: 6.6pt !important;
-    line-height: 1.22 !important;
+    font-size: var(--cs-guide-font-pt, 6.9pt) !important;
+    line-height: 1.24 !important;
   }
 
   .cs-guide-delambre {
     background: #f0f9ff !important;
     border: 0.5pt solid #7dd3fc !important;
-    padding: 1.1mm 1.6mm !important;
+    padding: 1.2mm 1.8mm !important;
   }
 
   .cs-guide-proof {
     color: #334155 !important;
-    font-size: 6.2pt !important;
+    font-size: 6.4pt !important;
   }
 
   .cs-guide-table {
-    font-size: 6.4pt !important;
+    font-size: var(--cs-guide-font-pt, 6.8pt) !important;
   }
 
   .cs-guide-table th,
   .cs-guide-table td {
     border: 0.5pt solid #94a3b8 !important;
-    padding: 0.75mm 1.2mm !important;
+    padding: 0.85mm 1.3mm !important;
   }
 
   .cs-guide-table th {
@@ -2856,16 +2860,16 @@ h3 {
 
   .cs-guide-table td p {
     color: #0f172a !important;
-    font-size: 6.4pt !important;
-    line-height: 1.2 !important;
+    font-size: var(--cs-guide-font-pt, 6.7pt) !important;
+    line-height: 1.22 !important;
     margin: 0 0 0.5mm !important;
   }
 
   .cs-write-zone {
-    height: 7.2mm !important;
+    height: var(--cs-write-zone-mm, 8.5mm) !important;
     border: 0.5pt dashed #94a3b8 !important;
     background: #fafafa !important;
-    margin-top: 0.4mm !important;
+    margin-top: 0.45mm !important;
   }
 
   .cs-col {
