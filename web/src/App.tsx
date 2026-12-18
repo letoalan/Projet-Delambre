@@ -719,7 +719,12 @@ export const App: React.FC = () => {
           type="button"
           className={mobileTab === "params" ? "bottom-nav-btn active" : "bottom-nav-btn"}
           aria-current={mobileTab === "params" ? "page" : undefined}
-          onClick={() => setMobileTab("params")}
+          onClick={() => {
+            if (viewMode === "landing" || viewMode === "case_studies" || viewMode === "methodology") {
+              setViewMode("globe");
+            }
+            setMobileTab("params");
+          }}
         >
           <span aria-hidden="true" className="bottom-nav-icon">🎛</span>
           <span>Paramètres</span>
@@ -728,7 +733,12 @@ export const App: React.FC = () => {
           type="button"
           className={mobileTab === "docs" ? "bottom-nav-btn active" : "bottom-nav-btn"}
           aria-current={mobileTab === "docs" ? "page" : undefined}
-          onClick={() => setMobileTab("docs")}
+          onClick={() => {
+            if (viewMode === "landing" || viewMode === "case_studies" || viewMode === "methodology") {
+              setViewMode("globe");
+            }
+            setMobileTab("docs");
+          }}
         >
           <span aria-hidden="true" className="bottom-nav-icon">📚</span>
           <span>Dossiers</span>

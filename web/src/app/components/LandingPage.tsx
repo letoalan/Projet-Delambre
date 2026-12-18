@@ -186,6 +186,19 @@ export const LandingPage: React.FC<Props> = ({
               })}
             </div>
             <figcaption className="land-shot-active-caption" aria-live="polite">
+              <div className="land-mobile-pin-bar" role="group" aria-label="Choisir une zone de l'interface">
+                {INTERFACE_HOTSPOTS.map((spot) => (
+                  <button
+                    key={`m-${spot.num}`}
+                    type="button"
+                    className={spot.num === activeSpot ? "land-mpin-btn active" : "land-mpin-btn"}
+                    onClick={() => setActiveSpot(spot.num)}
+                    aria-pressed={spot.num === activeSpot}
+                  >
+                    {spot.num}
+                  </button>
+                ))}
+              </div>
               <div className="land-active-head">
                 <span className="land-active-num">{currentSpot.num}</span>
                 <div>
