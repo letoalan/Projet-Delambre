@@ -22,32 +22,90 @@ interface Props {
 }
 
 const SOURCE_ROLE_LABELS: Record<string, string> = {
-  "src:ml-energy": "Énergie d'inférence par token (benchmarks GPU ouverts)",
-  "src:ecologits": "Modélisation énergie / tokens pour modèles propriétaires & MoE",
-  "src:ember-grid-2025": "Intensité carbone annuelle des réseaux électriques (location-based)",
-  "src:wue-literature-2025": "PUE régional, WUE sur site et facteur eau réseau (EWIF)",
-  "src:era5-1991-2020": "Normales climatiques et diagrammes ombrothermiques 1991–2020",
-  "src:wri-aqueduct-4": "Catégories et scores de stress hydrique par bassin versant",
-  "src:ademe-emprinte": "Facteurs d'équivalents comparatifs (usages quotidiens & numériques)",
-  "src:iea-energy-ai-2025": "Cadrage mondial E0 — électricité et centres de données IA",
+  "src:ml-energy": "Électricité consommée par les modèles d'IA ouverts (mesures publiques)",
+  "src:ecologits": "Ordres de grandeur énergétiques des grands modèles commerciaux",
+  "src:ember-grid-2025": "Part de charbon, gaz, nucléaire et renouvelables dans l'électricité par pays",
+  "src:wue-literature-2025": "Eau utilisée pour refroidir les salles serveurs et produire l'électricité",
+  "src:era5-1991-2020": "Températures, pluies et saisons sèches moyennes (1991–2020)",
+  "src:wri-aqueduct-4": "Niveau de stress hydrique (tension sur l'eau) par bassin versant",
+  "src:ademe-emprinte": "Équivalents du quotidien et du numérique pour comparer les ordres de grandeur",
+  "src:iea-energy-ai-2025": "Cadrage mondial : poids des centres de données dans l'électricité mondiale",
 };
 
-function inferSourceRole(id: string, title: string): string {
+const GLOSSARY = [
+  {
+    term: "Token (jeton de texte)",
+    plain:
+      "Un petit morceau de mot traité par l'IA. En français, 1 000 tokens correspondent à peu près à 700–750 mots (environ une page et demie).",
+  },
+  {
+    term: "PUE (efficacité du bâtiment)",
+    plain:
+      "Indique le supplément d'électricité nécessaire pour refroidir et alimenter le centre de données. Un PUE de 1,30 signifie qu'il faut 30 % d'électricité en plus que ce que consomment les seuls ordinateurs.",
+  },
+  {
+    term: "Eau sur site (WUE) & Eau du réseau",
+    plain:
+      "L'eau sur site sert à refroidir les serveurs (évaporation dans des tours ou climatisation). L'eau du réseau est celle consommée par les centrales électriques (thermiques, nucléaires, barrages) qui fabriquent le courant.",
+  },
+  {
+    term: "Comptabilité réelle du réseau (location-based)",
+    plain:
+      "On calcule le CO₂ à partir du vrai mélange d'électricité produit sur le territoire (charbon, gaz, nucléaire, éolien…), et non à partir de contrats « verts » achetés sur le papier ailleurs.",
+  },
+  {
+    term: "Fourchette [min – max · central]",
+    plain:
+      "Parce que plusieurs paramètres restent incertains ou non publiés par les entreprises, Delambre n'affiche jamais un chiffre unique trompeur, mais un encadrement honnête.",
+  },
+  {
+    term: "Contexte ≠ effet",
+    plain:
+      "Dire qu'un centre de données est installé dans une région sèche décrit le territoire d'accueil ; cela ne permet jamais d'affirmer qu'une question posée par un élève provoque une sécheresse locale.",
+  },
+];
+
+function inferSourceRole(id: string, name: string): string {
   if (SOURCE_ROLE_LABELS[id]) return SOURCE_ROLE_LABELS[id];
-  const low = `${id} ${title}`.toLowerCase();
-  if (low.includes("e3") || low.includes("mrae") || low.includes("planning") || low.includes("loudoun") || low.includes("pleanala") || low.includes("georisques") || low.includes("mpcb")) {
-    return "Dossier administratif local (palier E3 Site)";
+  const low = `${id} ${name}`.toLowerCase();
+  if (
+    low.includes("e3") ||
+    low.includes("mrae") ||
+    low.includes("planning") ||
+    low.includes("loudoun") ||
+    low.includes("pleanala") ||
+    low.includes("georisques") ||
+    low.includes("mpcb")
+  ) {
+    return "Dossier administratif ou d'enquête publique local (échelle du site E3)";
   }
-  if (low.includes("eirgrid") || low.includes("ercot") || low.includes("pjm") || low.includes("rte") || low.includes("neso") || low.includes("ema") || low.includes("aemo")) {
-    return "Données réseau électrique et raccordement (palier E1)";
+  if (
+    low.includes("eirgrid") ||
+    low.includes("ercot") ||
+    low.includes("pjm") ||
+    low.includes("rte") ||
+    low.includes("neso") ||
+    low.includes("ema") ||
+    low.includes("aemo")
+  ) {
+    return "Données officielles du gestionnaire de réseau électrique (échelle E1)";
   }
   if (low.includes("water") || low.includes("eau") || low.includes("aqueduct")) {
-    return "Ressource en eau et stress hydrique";
+    return "Ressource en eau et tension hydrique du bassin";
   }
-  if (low.includes("openai") || low.includes("anthropic") || low.includes("google") || low.includes("mistral") || low.includes("deepseek") || low.includes("qwen") || low.includes("meta") || low.includes("xai")) {
-    return "Documentation modèle, régions cloud ou architecture";
+  if (
+    low.includes("openai") ||
+    low.includes("anthropic") ||
+    low.includes("google") ||
+    low.includes("mistral") ||
+    low.includes("deepseek") ||
+    low.includes("qwen") ||
+    low.includes("meta") ||
+    low.includes("xai")
+  ) {
+    return "Documentation éditeur (régions cloud déclarées ou caractéristiques du modèle)";
   }
-  return "Source documentaire / contexte territorial (E0–E2)";
+  return "Source documentaire ou contexte territorial (échelles E0–E2)";
 }
 
 export const MethodologyView: React.FC<Props> = ({
@@ -105,173 +163,218 @@ export const MethodologyView: React.FC<Props> = ({
   return (
     <section className="meth-container" aria-label="Méthode de calcul, pondérations et sources">
       <header className="meth-hero">
-        <span className="cs-kicker">Transparence scientifique · Sans boîte noire</span>
-        <h2>Algorithmes de calcul, pondérations et registre des sources</h2>
+        <span className="cs-kicker">Guide méthodologique · Accessible à tous</span>
+        <h2>Comment Delambre estime-t-il l'empreinte d'une requête IA ?</h2>
         <p className="hint">
-          Delambre calcule exclusivement par <strong>intervalles sourcés [min · central · max]</strong>{" "}
-          en propageant les incertitudes de bout en bout. Toute donnée absente reste{" "}
-          <code>non_determinable</code> sans jamais être remplacée par une valeur fictive.
+          Cette page explique <strong>en français courant</strong> d'où viennent les ordres de
+          grandeur affichés dans Delambre, pourquoi ils sont présentés sous forme de{" "}
+          <strong>fourchettes</strong>, comment les régions du monde sont pondérées, et quelles
+          sources publiques alimentent chaque chiffre.
         </p>
 
-        <nav className="meth-anchors" aria-label="Navigation dans la page méthode">
-          <a href="#meth-algos" className="chip-btn">1. Algorithmes &amp; calcul en direct</a>
-          <a href="#meth-variance" className="chip-btn">2. Sensibilité &amp; incertitude</a>
-          <a href="#meth-weights" className="chip-btn">3. Pondérations &amp; preuves</a>
+        {/* Résumé 30 secondes sans jargon */}
+        <div className="meth-tldr">
+          <div className="meth-tldr-step">
+            <span className="meth-tldr-num">1</span>
+            <div>
+              <strong>De votre question à l'électricité</strong>
+              <p>
+                Plus la demande est longue (texte, PDF, conversation) et plus le modèle d'IA est
+                puissant, plus les serveurs consomment d'électricité — à laquelle s'ajoute
+                l'énergie de climatisation du bâtiment.
+              </p>
+            </div>
+          </div>
+          <div className="meth-tldr-step">
+            <span className="meth-tldr-num">2</span>
+            <div>
+              <strong>De l'électricité au CO₂ : le rôle clé de la géographie</strong>
+              <p>
+                La même requête n'émet pas le même CO₂ selon l'endroit où elle est calculée : un
+                réseau alimenté par le charbon émet beaucoup plus qu'un réseau nucléaire, hydraulique
+                ou éolien.
+              </p>
+            </div>
+          </div>
+          <div className="meth-tldr-step">
+            <span className="meth-tldr-num">3</span>
+            <div>
+              <strong>L'eau et le territoire d'accueil</strong>
+              <p>
+                Le calcul mobilise de l'eau sur place (refroidissement) et en amont (centrales
+                électriques). Delambre replace toujours ces chiffres dans le climat et le stress
+                hydrique du bassin versant.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav className="meth-anchors" aria-label="Accès rapide aux rubriques">
+          <a href="#meth-glossary" className="chip-btn">Repères &amp; vocabulaire</a>
+          <a href="#meth-algos" className="chip-btn">1. Les 3 étapes du calcul</a>
+          <a href="#meth-variance" className="chip-btn">2. Ce qui fait varier la fourchette</a>
+          <a href="#meth-weights" className="chip-btn">3. Pondérations &amp; critique des sources</a>
           <a href="#meth-sources" className="chip-btn">
-            4. Sources ({dataset.manifest.sources.length})
+            4. Toutes les sources ({dataset.manifest.sources.length})
           </a>
         </nav>
       </header>
 
       {/* =====================================================================
-          1. ALGORITHMES DE CALCUL PAR INTERVALLES + TRACE EN DIRECT
+          GLOSSAIRE EXPRESS POUR NON-SPÉCIALISTES
+          ===================================================================== */}
+      <article id="meth-glossary" className="meth-section">
+        <h3>Repères utiles : 6 notions expliquées simplement</h3>
+        <div className="meth-grid-3">
+          {GLOSSARY.map((item) => (
+            <div key={item.term} className="meth-card">
+              <h4>{item.term}</h4>
+              <p className="meth-plain">{item.plain}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      {/* =====================================================================
+          1. LES 3 ÉTAPES DU CALCUL (EN FRANÇAIS COURANT + FORMULE DÉPLIABLE)
           ===================================================================== */}
       <article id="meth-algos" className="meth-section">
-        <h3>1. Algorithmes de calcul par intervalles (énergie, CO₂, eau)</h3>
+        <h3>1. Les trois étapes du calcul (en fourchettes)</h3>
         <p className="subtext">
-          Implémentés de manière identique côté Python (<code>builder/delambre_builder/compute/intervals.py</code>)
-          et côté navigateur (<code>web/src/core/calc.ts</code>).
+          Plutôt que d'inventer une précision illusoire, Delambre mène chaque étape trois fois :
+          avec les hypothèses <strong>basses (min)</strong>, <strong>intermédiaires (central)</strong>{" "}
+          et <strong>hautes (max)</strong>. Si une donnée manque, l'application affiche{" "}
+          <strong>Non déterminable</strong> au lieu de combler le vide.
         </p>
 
         <div className="meth-grid-3">
           <div className="meth-card">
-            <span className="meth-step-tag">Étape A · Énergie</span>
-            <h4>Énergie d'une requête (Wh, PUE inclus)</h4>
-            <div className="meth-formula">
-              <code>
-                E = (T<sub>in</sub> × m<sub>ctx</sub> × e<sub>in</sub> + T<sub>out</sub> × e
-                <sub>out</sub> + E<sub>mod</sub>) × PUE
-              </code>
-            </div>
-            <ul className="meth-list">
-              <li>
-                <strong>T<sub>in</sub>, T<sub>out</sub></strong> : nombre de tokens d'entrée et de sortie
-                associés à l'usage (fourchette <code>[min, central, max]</code>).
-              </li>
-              <li>
-                <strong>m<sub>ctx</sub></strong> : multiplicateur de longueur de contexte (<code>×1</code>{" "}
-                à <code>×4</code>, majore les tokens d'entrée).
-              </li>
-              <li>
-                <strong>e<sub>in</sub>, e<sub>out</sub></strong> : énergie IT par token (Wh/token) selon
-                la famille de modèle et son architecture (dense, MoE, raisonnement).
-              </li>
-              <li>
-                <strong>E<sub>mod</sub></strong> : surcoût modalité éventuel (ex. génération d'image).
-              </li>
-              <li>
-                <strong>PUE</strong> : <em>Power Usage Effectiveness</em> régional (refroidissement,
-                pertes électriques du bâtiment).
-              </li>
-            </ul>
+            <span className="meth-step-tag">Étape 1 · Électricité</span>
+            <h4>Combien d'électricité pour répondre ?</h4>
+            <p className="meth-plain">
+              On multiplie le <strong>volume de texte lu et rédigé</strong> par l'
+              <strong>appétit énergétique du modèle</strong> (un petit modèle ouvert consomme bien
+              moins qu'un grand modèle à raisonnement), puis on applique le{" "}
+              <strong>surcoût du bâtiment (PUE)</strong> qui inclut la climatisation et les pertes
+              électriques.
+            </p>
+            <p className="meth-plain">
+              Si vous allongez le contexte (pièces jointes, long historique ×2 à ×4), la part de
+              texte lu augmente d'autant.
+            </p>
+            <details className="meth-details">
+              <summary>Voir la formule mathématique exacte</summary>
+              <div className="meth-formula">
+                <code>
+                  Énergie (Wh) = (Tokens lus × contexte × e<sub>entrée</sub> + Tokens produits × e
+                  <sub>sortie</sub> + surcoût image) × PUE
+                </code>
+              </div>
+            </details>
           </div>
 
           <div className="meth-card">
-            <span className="meth-step-tag">Étape B · Carbone</span>
-            <h4>Émissions de CO₂ (gCO₂eq, location-based)</h4>
-            <div className="meth-formula">
-              <code>
-                CO₂ = (E<sub>Wh</sub> / 1 000) × I<sub>réseau</sub>
-              </code>
-            </div>
-            <ul className="meth-list">
-              <li>
-                <strong>Comptabilité location-based</strong> : reflète le mix physique réel du réseau
-                électrique de la zone (et non les certificats <em>market-based</em> / PPA).
-              </li>
-              <li>
-                <strong>I<sub>réseau</sub></strong> : intensité carbone annuelle moyenne en{" "}
-                <code>gCO₂eq/kWh</code> (Ember Yearly Electricity Data).
-              </li>
-              <li>
-                <strong>Propagation stricte</strong> : si <code>I<sub>réseau</sub></code> est{" "}
-                <code>non_determinable</code> sur une zone, le CO₂ de cette zone reste{" "}
-                <code>null</code> (aucune valeur par défaut silencieuse).
-              </li>
-            </ul>
+            <span className="meth-step-tag">Étape 2 · Carbone</span>
+            <h4>Combien de CO₂ selon le lieu de calcul ?</h4>
+            <p className="meth-plain">
+              On multiplie l'électricité consommée par le <strong>contenu carbone réel du réseau</strong>{" "}
+              du territoire où tourne le centre de données (mesuré en grammes de CO₂ par
+              kilowattheure).
+            </p>
+            <p className="meth-plain">
+              C'est ici que la géographie joue un rôle décisif : un même calcul pèse beaucoup plus
+              lourd sur un réseau dominé par le charbon (Inde, Chine du Nord, Australie) que sur le
+              réseau français très bas-carbone.
+            </p>
+            <details className="meth-details">
+              <summary>Voir la formule mathématique exacte</summary>
+              <div className="meth-formula">
+                <code>CO₂ (gCO₂eq) = (Énergie en Wh ÷ 1 000) × Intensité du réseau (gCO₂eq/kWh)</code>
+              </div>
+            </details>
           </div>
 
           <div className="meth-card">
-            <span className="meth-step-tag">Étape C · Eau</span>
-            <h4>Eau totale (mL, site + réseau électrique)</h4>
-            <div className="meth-formula">
-              <code>
-                Eau<sub>site</sub> = (E<sub>IT</sub>) × WUE<sub>site</sub>
-                <br />
-                Eau<sub>réseau</sub> = E<sub>Wh</sub> × EWIF<sub>réseau</sub>
-                <br />
-                Eau<sub>totale</sub> = Eau<sub>site</sub> + Eau<sub>réseau</sub>
-              </code>
-            </div>
+            <span className="meth-step-tag">Étape 3 · Eau</span>
+            <h4>Combien d'eau mobilisée sur place et en amont ?</h4>
+            <p className="meth-plain">
+              Delambre additionne deux consommations distinctes :
+            </p>
             <ul className="meth-list">
               <li>
-                <strong>Conversion directe</strong> : <code>1 Wh × 1 L/kWh = 1 mL</code>.
+                <strong>L'eau du centre de données</strong> : utilisée sur place pour évacuer la
+                chaleur des serveurs (très variable selon le climat et la technique de
+                refroidissement).
               </li>
               <li>
-                <strong>Eau sur site (WUE)</strong> : refroidissement évaporatif ou boucle fermée ;
-                <code>E<sub>IT</sub></code> est encadré prudemment par{" "}
-                <code>[E<sub>min</sub>/PUE<sub>max</sub>, E<sub>max</sub>/PUE<sub>min</sub>]</code>.
-              </li>
-              <li>
-                <strong>Eau réseau (EWIF)</strong> : évaporation et refroidissement liés à la
-                production d'électricité (centrales thermiques, nucléaires, hydroélectricité).
+                <strong>L'eau du réseau électrique</strong> : consommée par les centrales qui
+                produisent l'électricité envoyée au centre de données.
               </li>
             </ul>
+            <details className="meth-details">
+              <summary>Voir la formule mathématique exacte</summary>
+              <div className="meth-formula">
+                <code>
+                  Eau totale (mL) = (Énergie informatique × WUE<sub>site</sub>) + (Énergie totale ×
+                  Eau<sub>réseau</sub>)
+                </code>
+              </div>
+            </details>
           </div>
         </div>
 
-        {/* Trace numérique en direct sur le scénario courant */}
+        {/* Exemple concret branché en direct sur les réglages de l'utilisateur */}
         <div className="meth-live-box">
-          <h4>Application en direct à votre scénario actif</h4>
+          <h4>Exemple concret avec vos réglages actuels</h4>
           <p className="subtext">
-            Usage : <strong>{usage.label}</strong> (contexte <strong>×{contextMultiplier}</strong>) ·
-            Modèle : <strong>{model.label}</strong> · Zone inspectée :{" "}
-            <strong>{activeZone.name}</strong> ({activeZone.grid_zone})
+            Usage choisi : <strong>{usage.label}</strong> (contexte <strong>×{contextMultiplier}</strong>) ·
+            Modèle : <strong>{model.label}</strong> · Zone observée :{" "}
+            <strong>{activeZone.name}</strong>
           </p>
           <div className="cs-table-wrap">
             <table className="data-table compact-table">
               <thead>
                 <tr>
-                  <th scope="col">Paramètre / Sortie</th>
-                  <th scope="col">Fourchette [min – max · central]</th>
-                  <th scope="col">Rôle dans le calcul</th>
+                  <th scope="col">Ingrédient du calcul</th>
+                  <th scope="col">Fourchette retenue</th>
+                  <th scope="col">Ce que cela représente</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Tokens entrée (×{contextMultiplier}) / sortie</th>
+                  <th scope="row">Volume de texte lu / rédigé</th>
                   <td>
-                    {formatRange(tIn, "tok", 2)} / {formatRange(tOut, "tok", 2)}
+                    {formatRange(tIn, "tokens", 2)} / {formatRange(tOut, "tokens", 2)}
                   </td>
-                  <td>Volume de calcul demandé par l'usage</td>
+                  <td>Longueur typique de la demande et de la réponse</td>
                 </tr>
                 <tr>
-                  <th scope="row">Énergie IT / token (entrée · sortie)</th>
+                  <th scope="row">Appétit énergétique du modèle</th>
                   <td>
-                    {eIn ? `${formatSigFr(eIn.central * 1000, 2)} mWh/ktok` : "N/D"} ·{" "}
-                    {eOut ? `${formatSigFr(eOut.central * 1000, 2)} mWh/ktok` : "N/D"}
+                    {eIn ? `${formatSigFr(eIn.central * 1000, 2)} mWh` : "N/D"} /{" "}
+                    {eOut ? `${formatSigFr(eOut.central * 1000, 2)} mWh` : "N/D"} (pour 1 000 tokens)
                   </td>
-                  <td>Profil énergétique de la famille de modèle</td>
+                  <td>Consommation électrique des serveurs selon la taille du modèle</td>
                 </tr>
                 <tr>
-                  <th scope="row">PUE de la zone ({activeZone.name})</th>
+                  <th scope="row">Efficacité du bâtiment (PUE)</th>
                   <td>{formatRange(pue, "", 3)}</td>
-                  <td>Surcoût d'infrastructure et refroidissement</td>
+                  <td>Surcoût de climatisation et d'alimentation dans la zone</td>
                 </tr>
                 <tr>
-                  <th scope="row">Intensité carbone réseau ({activeZone.grid_zone})</th>
+                  <th scope="row">Contenu carbone du réseau ({activeZone.grid_zone})</th>
                   <td>{formatRange(gridI, "gCO₂eq/kWh", 2)}</td>
-                  <td>Facteur d'émission location-based</td>
+                  <td>Émissions moyennes du réseau électrique local</td>
                 </tr>
                 <tr>
-                  <th scope="row">WUE site · EWIF réseau</th>
+                  <th scope="row">Eau sur site · Eau du réseau</th>
                   <td>
                     {formatRange(wue, "L/kWh", 2)} · {formatRange(ewif, "L/kWh", 2)}
                   </td>
-                  <td>Eau directe (refroidissement) + eau amont (électricité)</td>
+                  <td>Refroidissement local + eau liée à la production électrique</td>
                 </tr>
                 <tr className="row-selected">
-                  <th scope="row">Résultat sur {activeZone.name}</th>
+                  <th scope="row">Ordre de grandeur sur {activeZone.name}</th>
                   <td>
                     <strong>
                       {formatRange(activeCalc?.energyWh ?? null, "Wh", 2)} ·{" "}
@@ -279,10 +382,10 @@ export const MethodologyView: React.FC<Props> = ({
                       {formatRange(activeCalc?.waterTotalMl ?? null, "mL", 2)}
                     </strong>
                   </td>
-                  <td>Avant pondération multi-zones</td>
+                  <td>Si 100 % du calcul avait lieu dans cette seule zone</td>
                 </tr>
                 <tr className="row-selected">
-                  <th scope="row">Résultat pondéré global ({activeWeights.length} zone(s))</th>
+                  <th scope="row">Ordre de grandeur pondéré ({activeWeights.length} zone(s))</th>
                   <td>
                     <strong>
                       {formatRange(weighted.energyWh, "Wh", 2)} ·{" "}
@@ -291,7 +394,9 @@ export const MethodologyView: React.FC<Props> = ({
                     </strong>
                   </td>
                   <td>
-                    {weightMode === "sourced" ? "Pondération sourcée (non calibrée)" : "Scénario manuel"}
+                    {weightMode === "sourced"
+                      ? "Répartition géographique plausible (non calibrée)"
+                      : "Votre scénario géographique manuel"}
                   </td>
                 </tr>
               </tbody>
@@ -300,57 +405,64 @@ export const MethodologyView: React.FC<Props> = ({
         </div>
 
         <div className="callout callout-warn">
-          <strong>Périmètre explicitement exclu :</strong> fabrication du matériel informatique
-          (<em>embodied carbon</em>), entraînement initial des modèles, transport réseau (fibre,
-          câbles sous-marins, 4G/5G), consommation du terminal élève/enseignant et comptabilité
-          électrique <em>market-based</em>.
+          <strong>Ce qui n'est volontairement PAS compté ici :</strong> la fabrication des serveurs
+          et des puces, l'entraînement initial de l'IA (fait une seule fois avant sa mise en
+          service), le transport des données par les câbles et antennes, ainsi que l'électricité de
+          l'ordinateur ou du smartphone de l'élève.
         </div>
       </article>
 
       {/* =====================================================================
-          2. MÉTHODE DE SENSIBILITÉ / DÉCOMPOSITION DE L'INCERTITUDE
+          2. POURQUOI UNE FOURCHETTE EST-ELLE LARGE ? (SENSIBILITÉ)
           ===================================================================== */}
       <article id="meth-variance" className="meth-section">
-        <h3>2. Méthode de décomposition de l'incertitude (« Ce qui domine »)</h3>
+        <h3>2. « Ce qui domine l'incertitude » : comment lire le graphique ?</h3>
         <div className="meth-grid-2">
           <div className="meth-card">
-            <h4>Analyse de sensibilité univariée (OAT — One-At-a-Time)</h4>
-            <p className="subtext">
-              Pour déterminer quel facteur explique le plus l'amplitude de la fourchette finale (en
-              CO₂), Delambre évalue la fonction <code>f(modèle, usage, PUE, réseau)</code> en faisant
-              varier <strong>un seul groupe de paramètres à la fois</strong> entre sa borne{" "}
-              <code>min</code> et sa borne <code>max</code>, les trois autres restant fixés à leur
-              valeur centrale :
+            <h4>Une méthode simple : faire bouger un ingrédient à la fois</h4>
+            <p className="meth-plain">
+              Quand une fourchette va par exemple de 1 à 10, un élève peut se demander :{" "}
+              <em>« Qu'est-ce qu'on connaît le moins bien ? »</em>
             </p>
-            <div className="meth-formula">
-              <code>
-                span<sub>k</sub> = | f(max<sub>k</sub>) − f(min<sub>k</sub>) |
-                <br />
-                Part<sub>k</sub> (%) = 100 × span<sub>k</sub> / (span<sub>modèle</sub> + span
-                <sub>usage</sub> + span<sub>PUE</sub> + span<sub>réseau</sub>)
-              </code>
-            </div>
+            <p className="meth-plain">
+              Pour répondre, Delambre teste tour à tour chacun des quatre ingrédients (le{" "}
+              <strong>modèle</strong>, la <strong>longueur de l'usage</strong>, l'
+              <strong>efficacité du bâtiment</strong> et le <strong>réseau électrique</strong>) :
+              il fait varier un seul ingrédient de son minimum à son maximum pendant que les trois
+              autres restent au milieu, puis transforme l'écart obtenu en pourcentage sur 100 %.
+            </p>
+            <details className="meth-details">
+              <summary>Voir le détail mathématique (analyse univariée)</summary>
+              <div className="meth-formula">
+                <code>
+                  Écart<sub>facteur</sub> = | résultat(max<sub>facteur</sub>) − résultat(min
+                  <sub>facteur</sub>) |
+                  <br />
+                  Part (%) = 100 × Écart<sub>facteur</sub> ÷ somme des 4 écarts
+                </code>
+              </div>
+            </details>
           </div>
 
           <div className="meth-card">
-            <h4>Pourquoi ces 4 facteurs et comment les lire ?</h4>
+            <h4>Ce que cela permet de discuter en classe</h4>
             <ul className="meth-list">
               <li>
-                <strong>Modèle (taille / architecture)</strong> : domine fortement pour les modèles
-                propriétaires dont le nombre de paramètres actifs n'est pas divulgué (fourchette
-                élargie assumée).
+                <strong>Quand « Modèle » domine</strong> : les grands acteurs privés ne publient
+                pas la taille exacte de leurs modèles récents. L'incertitude reflète directement ce
+                manque de transparence industrielle.
               </li>
               <li>
-                <strong>Usage (tokens &amp; contexte)</strong> : domine sur les sessions longues
-                (<em>vibe coding</em>, RAG sur dossier, contexte ×4).
+                <strong>Quand « Usage » domine</strong> : la façon dont on utilise l'IA (une
+                question brève vs un long dossier PDF ou 10 échanges de suite) compte énormément.
               </li>
               <li>
-                <strong>Réseau électrique (gCO₂eq/kWh)</strong> : pèse davantage sur les réseaux à
-                forte variabilité ou incertitude régionale (ex. Chine du Nord, ERCOT).
+                <strong>Quand « Réseau électrique » domine</strong> : la localisation géographique
+                et la composition du mix électrique (ou son opacité régionale) pèsent lourd.
               </li>
               <li>
-                <strong>PUE</strong> : varie typiquement entre 1,10 et 1,55 selon le climat et l'âge
-                des campus.
+                <strong>Quand « Bâtiment (PUE) » pèse</strong> : le climat local et l'âge des
+                installations de refroidissement font varier la facture.
               </li>
             </ul>
           </div>
@@ -358,52 +470,54 @@ export const MethodologyView: React.FC<Props> = ({
       </article>
 
       {/* =====================================================================
-          3. CHOIX DE PONDÉRATION DES ZONES & ÉCHELLE DES NIVEAUX DE PREUVE
+          3. CHOIX DE PONDÉRATION GÉOGRAPHIQUE & CRITIQUE DES SOURCES
           ===================================================================== */}
       <article id="meth-weights" className="meth-section">
-        <h3>3. Choix de pondération des zones et règles de preuve</h3>
+        <h3>3. Comment les zones géographiques sont-elles pondérées — et comment critiquer les chiffres ?</h3>
 
         <div className="meth-grid-2">
           <div className="meth-card">
-            <h4>Pondération des zones plausibles (somme = 100 %)</h4>
+            <h4>Pourquoi pondérer plusieurs territoires ?</h4>
+            <p className="meth-plain">
+              Lorsqu'un élève envoie une requête à un service d'IA, aucune entreprise ne publie
+              publiquement dans quel centre de données précis elle a été traitée à la seconde près.
+              Delambre propose donc deux façons transparentes d'explorer cette incertitude
+              géographique :
+            </p>
             <ul className="meth-list">
               <li>
-                <strong>Mode « Pondération sourcée » (lecture seule)</strong> : chaque modèle possède
-                une répartition par défaut (<code>default_zone_weights</code>) construite à partir
-                des régions cloud officiellement déclarées par l'éditeur (ex. AWS us-east-1 Ashburn,
-                Azure East US, eu-west-1 Dublin, Alibaba Singapour/Zhangjiakou). Cette pondération
-                est explicitement étiquetée <strong>« non calibrée »</strong> car aucun éditeur ne
-                publie le routage géographique réel en temps réel des requêtes.
+                <strong>Pondération sourcée (par défaut, « non calibrée »)</strong> : chaque modèle
+                est réparti entre les grandes régions cloud officiellement déclarées par son
+                éditeur (par ex. Virginie du Nord, Texas, Irlande, France, Singapour ou Chine du
+                Nord). C'est une hypothèse documentée, pas une mesure de trafic réel.
               </li>
               <li>
-                <strong>Mode « Scénario manuel »</strong> : l'utilisateur fixe librement le poids
-                d'une zone (<code>0–100 %</code>). L'algorithme{" "}
-                <code>normalizeWeightsWithEdit</code> verrouille la zone modifiée et rééquilibre
-                proportionnellement les autres zones afin de garantir exactement{" "}
-                <code>∑ wᵢ = 1</code>.
-              </li>
-              <li>
-                <strong>Agrégation</strong> : chaque borne globale est la combinaison linéaire{" "}
-                <code>∑ wᵢ × borneᵢ</code>. Si une zone pondérée a un CO₂{" "}
-                <code>non_determinable</code>, le total signale explicitement la part manquante.
+                <strong>Scénario manuel (pour tester des hypothèses en classe)</strong> : vous
+                pouvez déplacer librement les curseurs pour comparer « Et si 100 % du calcul se
+                faisait en France ? au Texas ? en Inde ? ». Les autres curseurs s'ajustent
+                automatiquement pour que le total reste toujours égal à <strong>100 %</strong>.
               </li>
             </ul>
             {activeWeights.length > 0 && (
               <p className="subtext">
-                <strong>Répartition active :</strong>{" "}
+                <strong>Répartition active en ce moment :</strong>{" "}
                 {activeWeights.map((w) => `${w.name} (${w.pct} %)`).join(" · ")}
               </p>
             )}
           </div>
 
           <div className="meth-card">
-            <h4>Échelle des 6 niveaux de preuve &amp; « Contexte ≠ effet »</h4>
+            <h4>Une grille de critique de sources en 6 niveaux de preuve</h4>
+            <p className="meth-plain">
+              Comme en histoire-géographie face à un document, chaque chiffre de Delambre porte un
+              badge indiquant son degré de solidité :
+            </p>
             <div className="cs-table-wrap">
               <table className="data-table compact-table">
                 <thead>
                   <tr>
-                    <th scope="col">Niveau</th>
-                    <th scope="col">Signification</th>
+                    <th scope="col">Badge</th>
+                    <th scope="col">Ce que cela signifie</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -416,37 +530,29 @@ export const MethodologyView: React.FC<Props> = ({
                 </tbody>
               </table>
             </div>
-            <p className="subtext" style={{ marginTop: "0.45rem" }}>
-              <strong>Principe « Contexte ≠ effet » :</strong> les diagrammes ombrothermiques
-              (ERA5) et le stress hydrique (Aqueduct 4.0) décrivent le territoire d'accueil ; une
-              requête individuelle d'IA ne peut jamais être présentée comme la cause d'une sécheresse
-              locale.
-            </p>
           </div>
         </div>
       </article>
 
       {/* =====================================================================
-          4. REGISTRE COMPLET DES SOURCES ET INTÉGRITÉ DU BUILD
+          4. REGISTRE COMPLET DES SOURCES
           ===================================================================== */}
       <article id="meth-sources" className="meth-section">
         <div className="meth-sources-head">
           <div>
-            <h3>4. Registre complet des sources ({dataset.manifest.sources.length})</h3>
+            <h3>4. Toutes les sources publiques utilisées ({dataset.manifest.sources.length})</h3>
             <p className="subtext">
-              Build <code>v{dataset.manifest.version}</code> · généré le{" "}
-              <code>{dataset.manifest.built_at}</code> · <strong>{fileCount} fichiers JSON</strong>{" "}
-              validés par JSON Schema Draft 2020-12 et empreintes SHA-256 ·{" "}
-              <strong>{dataset.manifest.non_determinable_fields.length}</strong> champ(s) non
-              déterminable(s).
+              Version des données <code>v{dataset.manifest.version}</code> · mise à jour le{" "}
+              <code>{dataset.manifest.built_at.slice(0, 10)}</code> · {fileCount} fichiers contrôlés
+              automatiquement · chaque source ci-dessous est directement consultable.
             </p>
           </div>
           <label className="meth-search-wrap">
-            <span className="sr-only">Filtrer les sources</span>
+            <span className="sr-only">Rechercher une source</span>
             <input
               type="search"
               className="meth-search-input"
-              placeholder="Filtrer par organisme, usage, licence…"
+              placeholder="Rechercher (eau, Ember, ADEME, climat, MRAe…)"
               value={sourceQuery}
               onChange={(e) => setSourceQuery(e.target.value)}
             />
@@ -456,15 +562,14 @@ export const MethodologyView: React.FC<Props> = ({
         <div className="cs-table-wrap">
           <table className="data-table">
             <caption>
-              Sources datées et licences enregistrées dans manifest.json ({filteredSources.length}{" "}
+              Sources datées et licences enregistrées dans Delambre ({filteredSources.length}{" "}
               affichées)
             </caption>
             <thead>
               <tr>
-                <th scope="col">Source &amp; lien</th>
-                <th scope="col">Usage dans Delambre</th>
-                <th scope="col">Collecte</th>
-                <th scope="col">Fraîcheur max</th>
+                <th scope="col">Source (lien direct)</th>
+                <th scope="col">À quoi elle sert dans Delambre</th>
+                <th scope="col">Date de collecte</th>
                 <th scope="col">Licence</th>
               </tr>
             </thead>
@@ -475,13 +580,9 @@ export const MethodologyView: React.FC<Props> = ({
                     <a href={src.url} target="_blank" rel="noopener noreferrer">
                       <strong>{src.name}</strong>
                     </a>
-                    <div className="subtext">
-                      <code>{src.id}</code>
-                    </div>
                   </td>
                   <td>{inferSourceRole(src.id, src.name)}</td>
                   <td>{src.retrieved}</td>
-                  <td>{src.max_age_days} j</td>
                   <td>{src.license}</td>
                 </tr>
               ))}
